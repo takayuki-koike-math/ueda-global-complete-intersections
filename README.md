@@ -4,7 +4,7 @@ This repository contains a Lean 4 formalization in progress. It is private durin
 
 ## Mathematical status
 
-The principal target is Proposition 4.1. The latest reduction, [uniform_of_panels](lean/PanelEstimate.lean), proves the uniform estimate conditionally. It no longer assumes the exterior tube comparison or an identification of boundary integrals with radial integrals.
+The principal target is Proposition 4.1. The current reduction, [uniform_of_laurent_charts](lean/LaurentEstimate.lean), proves the uniform estimate conditionally. It constructs the regularized tests on the shrinking tubes from local data for the deformed sequence. The [previous reduction](lean/PanelEstimate.lean) supplies the Stokes and Serre comparison.
 
 - [PatchRule](lean/PatchRule.lean) derives the residue of the local generator with the differential of the defining equation in the first slot.
 - [MetricExponential](lean/MetricExponential.lean) gives local smooth normal coordinates over a uniform disk. [MetricSides](lean/MetricSides.lean) identifies the two Stokes boundaries.
@@ -16,7 +16,11 @@ The principal target is Proposition 4.1. The latest reduction, [uniform_of_panel
 - [PanelCurrents](lean/PanelCurrents.lean) identifies the intrinsic boundary currents for both orientations. [PanelStokes](lean/PanelStokes.lean) evaluates them on the polar forms and applies Stokes. [PanelCancel](lean/PanelCancel.lean) gives cancellation on a common test.
 - [PanelSheafResidue](lean/PanelSheafResidue.lean) identifies the exterior center with the pairing of the sheaf residue. [PanelExteriorBulk](lean/PanelExteriorBulk.lean) computes the corresponding volume integral on the complement of the tube. [PanelTranspose](lean/PanelTranspose.lean) proves that the connecting map is the Serre transpose of restriction multiplied by $(-2\pi i)(-1)^q$. [PanelNormalization](lean/PanelNormalization.lean) constructs normalized residue representatives.
 - [PanelProjectedTest](lean/PanelProjectedTest.lean) and [PanelMixedLimit](lean/PanelMixedLimit.lean) handle the projected test at the zero section, including vanishing of the holomorphic term. [PanelStepThree](lean/PanelStepThree.lean) derives the contradiction given the fixed-radius input. [PanelTubeData](lean/PanelTubeData.lean) derives that input from regularized forms and a coefficient model.
-- Work remains on the analytic realization of the twisted family, the cotangent charts and the construction of the regularized forms and coefficient model in the Step 2 hypothesis. The current reduction also retains the assumption excluding flat extensions.
+- [ProjectionMixed](lean/ProjectionMixed.lean) constructs the real-linear connection form by pullback and cutoff and proves its restriction at the zero section. [ProjectedFamily](lean/ProjectedFamily.lean) constructs parallel frames on a common ball. [StepTwoWeights](lean/StepTwoWeights.lean) supplies a partition and local balls for small tubes.
+- [PoleTwistedNumerator](lean/PoleTwistedNumerator.lean) and [PoleNumeratorDegree](lean/PoleNumeratorDegree.lean) derive the covariant equation and full holomorphic degree of the actual local numerator. [RotatedParallel](lean/RotatedParallel.lean) uses the normalized Laurent coefficients.
+- [PointedFrames](lean/PointedFrames.lean) propagates an initial phase match across a connected overlap. [RegularizedGluing](lean/RegularizedGluing.lean) extends the derivative comparison by density. [RegularizedCutoff](lean/RegularizedCutoff.lean) constructs tests preserving the boundary germ of the primitive and the germ of its regularized derivative throughout the closed tube.
+- [RotatedSequence](lean/RotatedSequence.lean) uses the same subsequence and twisted representatives as the analytic argument. [ParallelPatchLimits](lean/ParallelPatchLimits.lean) and [ParallelFamily](lean/ParallelFamily.lean) prove local convergence results.
+- Remaining inputs include compatible adapted charts with holomorphic overlap quotients and initial frame phases, the integral coefficient model, the analytic realization of the twisted family, the cotangent charts and the assumption excluding flat extensions.
 - [Audit](Audit.lean) lists the compiled modules and the declarations checked for axioms.
 
 ## Checking the proofs
