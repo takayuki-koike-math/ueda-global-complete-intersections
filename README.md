@@ -10,8 +10,10 @@ The principal target is Proposition 4.1. The proof of the uniform estimate in [M
 - [MetricExponential](lean/MetricExponential.lean) gives local smooth normal coordinates over a uniform disk. [MetricSides](lean/MetricSides.lean) identifies the two Stokes boundaries.
 - [MetricTubes](lean/MetricTubes.lean) and [MetricCircle](lean/MetricCircle.lean) specify the data required for the integral comparisons.
 - [NormalCover](lean/UniformOriented.lean) constructs finitely many positive normal panels with a uniform radius. [MetricOrientation](lean/MetricOrientation.lean) controls the polar Jacobian on each panel.
-- [CompactField](lean/CompactField.lean) builds a local field on a compact piece given the first normal jet and the horizontal velocities. [MovingIntegral](lean/MovingIntegral.lean) proves signed integral limits for the local pole coefficients.
-- Global comparison of the panels, the integral formulas for the ambient forms and the realization of the twisted family remain open.
+- [ComplexSlope](lean/ComplexSlope.lean) and [SlopeNonzero](lean/SlopeNonzero.lean) prove that the first normal derivative of a local equation is complex-linear and nonzero. [LinearCover](lean/LinearCover.lean) supplies real-linear frames, and [NormalCocycle](lean/NormalCocycle.lean) computes their unitary transitions.
+- [PanelEvaluation](lean/PanelEvaluation.lean) derives the horizontal and angular vectors with the volume normalization. [PanelSphere](lean/PanelSphere.lean) parametrizes the metric boundary using disjoint measurable pieces of compact panels. [PanelOneForm](lean/PanelOneForm.lean) gives the signed limits with the Hodge volume on the base.
+- [MetricBoundaryLimits](lean/MetricBoundaryLimits.lean) combines the two signed limits for a common geometric choice of charts, partition and radius.
+- Work remains to identify the selected densities with the intrinsic boundary and residue integrals, realize the twisted family, and discharge the remaining hypotheses of the uniform estimate.
 - [Audit](Audit.lean) lists the compiled modules and the declarations checked for axioms.
 
 ## Checking the proofs
