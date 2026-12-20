@@ -1,0 +1,10 @@
+.build/
+.lake/
+__pycache__/
+*.olean*
+*.ilean
+*.tex
+*.pdf
+*.zip
+.env
+*.log
