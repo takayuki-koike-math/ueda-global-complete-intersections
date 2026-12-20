@@ -1,0 +1,1507 @@
+import ActualPole
+import AdaptedPrimitives
+import AdjunctionVolume
+import AdjunctionVolumeChart
+import AnalyticTail
+import AngularInterval
+import AngularRotation
+import AnnsDolbeaultExact
+import AnnsElliptic
+import AnnsSobolevScale
+import BorelFrames
+import BorelSpin
+import BoundaryReading
+import BulkAtlas
+import BulkJacobian
+import BulkMeasure
+import BulkOrientation
+import CanonicalDual
+import CanonicalExt
+import CanonicalUntwist
+import CartesianPatch
+import CentralFiber
+import CentralLeading
+import CentralTest
+import CentralTestFirst
+import ChartProjection
+import ChosenPolar
+import ClosedImageComparison
+import ClosedPrimitives
+import ClosedPushExact
+import CoeffNorm
+import CohomologyRestriction
+import CompactDiscs
+import CompactField
+import ComplexNormalEmbedding
+import ContinuousTransition
+import Convergence
+import CotangentCharts
+import Countersequence
+import CoverSpin
+import DeformedSequence
+import DenseForm
+import DenseInjection
+import DirectLimit
+import Directions
+import DiscExtension
+import DiskAngular
+import DiskBoundary
+import DiskExponential
+import DiskFootprint
+import DiskForms
+import DiskInverse
+import DiskLocalAtlas
+import DiskNeighborhoods
+import DiskOriented
+import DiskPanel
+import DiskRotation
+import DiskShrunk
+import DiskTube
+import DolbeaultBoundary
+import DolbeaultDivision
+import DolbeaultExt
+import DolbeaultMapCycle
+import DolbeaultMapNatural
+import DolbeaultPull
+import EmbeddingEstimate
+import EmbeddingPolar
+import ExactPoleClass
+import ExponentialField
+import ExteriorCharts
+import ExteriorCollar
+import ExteriorCutoff
+import ExteriorDensity
+import ExteriorDolbeault
+import ExteriorEquation
+import ExteriorFrame
+import ExteriorGlue
+import ExteriorGluedCharts
+import ExteriorKahler
+import ExteriorLocal
+import ExteriorNormalizedCharts
+import ExteriorPairedFrames
+import ExteriorPolarCharts
+import ExteriorPolarCover
+import ExteriorPrimitive
+import ExteriorProductGlue
+import ExteriorPullChange
+import ExteriorPullback
+import ExteriorReading
+import ExteriorStandardFrames
+import ExtractLimit
+import FaceApplications
+import FaceAtlas
+import FaceDensity
+import FaceDensityChange
+import FaceJacobian
+import FaceLocalApplications
+import FaceLocalAtlas
+import FaceMeasure
+import FacePullback
+import FaceReindex
+import FaceSignedAtlas
+import FaceSignedBasis
+import FaceStrip
+import FaceTransport
+import FaceWindow
+import FiberRotation
+import FiniteMontel
+import FixedTube
+import FlatGerm
+import FormIdentity
+import FrameMatch
+import GaugeDirection
+import GeneralCounter
+import GeneralReduction
+import GeometricCircle
+import GeometricLaurent
+import GeometricScale
+import GeometricTubes
+import GlobalEstimate
+import GlobalGeometry
+import GlobalResidue
+import GlobalSerre
+import GlobalStepOne
+import GreenCorrection
+import HermitianDisk
+import HermitianNativeMetric
+import HermitianPolar
+import HodgeCanonical
+import HodgeGauge
+import HodgePullNaturality
+import HolSectionIdentity
+import HolomorphicCoefficient
+import HypersurfaceGradient
+import IdealDuality
+import IdealFrameGradient
+import IdealRank
+import IdealSequence
+import ImageComparison
+import InnerPanelMatch
+import Inverse
+import KahlerClosed
+import KahlerEstimate
+import KahlerOne
+import KahlerPull
+import KahlerPullback
+import KahlerRestriction
+import LaurentGluing
+import LaurentInverse
+import LaurentUpdate
+import LeadingClass
+import Lemma42
+import Lemma43
+import Lemma44
+import LevelBoundary
+import LevelBox
+import LevelFootprint
+import LevelOrientation
+import LevelParam
+import LevelPolar
+import LineCokernel
+import LineIdeal
+import LineReduction
+import LineStalkCoordinates
+import Linearize
+import LocalCoefficient
+import LocalDisk
+import LocalLimit
+import LocalSerreLifts
+import LogCoeff
+import Majorant
+import MeasuredCharts
+import MeasuredEstimate
+import MeasuredReadings
+import MetricCenter
+import MetricCircle
+import MetricDisk
+import MetricDomains
+import MetricEstimate
+import MetricExponential
+import MetricFaceAtlas
+import MetricInnerMatch
+import MetricInterior
+import MetricOrientation
+import MetricPanels
+import MetricPatchRead
+import MetricPole
+import MetricPoleChart
+import MetricPoleTube
+import MetricRead
+import MetricSides
+import MetricSpherePatch
+import MetricTubes
+import MixedConnected
+import MixedDisc
+import MontelClass
+import MontelLimit
+import MovingChart
+import MovingDisk
+import MovingEquation
+import MovingIntegral
+import NaturalEstimate
+import NormalCartesian
+import NormalCircle
+import NormalCoordinates
+import NormalDisk
+import NormalDivision
+import NormalExponentialInverse
+import NormalJacobian
+import NormalLocalPair
+import NormalLocalPlane
+import NormalMovingKernel
+import NormalPlane
+import NormalPlaneCoord
+import NormalRadius
+import NormalRead
+import NormalReflection
+import NormalWord
+import Normalize
+import OrientedCartesianData
+import OrientedField
+import OrientedSpin
+import OrthogonalLimit
+import OscillationLimit
+import PaperOrder
+import ParallelPatch
+import ParallelRealization
+import PartitionEstimate
+import PartitionExtension
+import PatchBoundary
+import PatchChartDerivative
+import PatchContinuity
+import PatchContraction
+import PatchFaceRead
+import PatchFaceValue
+import PatchGenerator
+import PatchPoleFactor
+import PatchProjection
+import PatchRead
+import PatchRule
+import PatchTensor
+import PhaseLimit
+import PolarBoundary
+import PolarCenter
+import PolarFace
+import PolarFactor
+import PolarJacobian
+import PolarPoleGlue
+import PolarTrace
+import PolarWedge
+import PoleFrame
+import PoleInclusion
+import PoleMatching
+import PoleProductContinuity
+import PoleRepresentatives
+import PoleTrace
+import PositiveFace
+import PowerBound
+import PowerReduction
+import PrimitiveVanishing
+import PrincipalPart
+import Proposition41
+import PurePositiveAtlas
+import PushCohomology
+import PushResolution
+import QuotientDisc
+import RealMajorant
+import RealizedBoundary
+import RegularEstimate
+import RegularLevel
+import RegularizedTube
+import ResidueAdjoint
+import ResidueAtlas
+import ResidueAtlasIso
+import ResidueAtlasStalk
+import ResidueBoundaryLift
+import ResidueChange
+import ResidueCohomology
+import ResidueComparison
+import ResidueComplex
+import ResidueExact
+import ResidueImage
+import ResidueIntegral
+import ResidueLogFormula
+import ResiduePairing
+import ResiduePatch
+import ResiduePatchCover
+import ResidueSegment
+import ResidueStalks
+import ResidueTransformation
+import RestrictionCharts
+import RotatedLaurent
+import ScalarPull
+import SerreAdjunction
+import SerreBoundary
+import SerreDenseLift
+import SerreDolbeaultLift
+import SerreExact
+import SerreExcision
+import SerreFactor
+import SerreIntegral
+import SerreRestriction
+import SerreTube
+import SmallSpherePatches
+import SmoothBallExtension
+import SmoothEmbeddingCriterion
+import SobolevGreen
+import Solution
+import Step2Flat
+import Step2Limit
+import StepOneClasses
+import StokesGeometry
+import StokesLimit
+import StructureDual
+import TopChange
+import TopExtension
+import TopLocal
+import TopSlot
+import TopSlotPull
+import TopSlotSign
+import TransverseEstimate
+import TransverseFormula
+import TransversePoint
+import TransverseSerre
+import TransverseStep
+import Truncation
+import TubeCoordinates
+import TubeFrame
+import TubeFrameLimit
+import TubeIntegration
+import TwistCoefficient
+import TwistComposition
+import TwistExtends
+import TwistGenerator
+import TwistPoleInclusion
+import TwistPolePoint
+import TwistSend
+import TwistTensorPoint
+import TwistedAdjoints
+import TwistedDolbeault
+import TwistedElliptic
+import TwistedEstimate
+import TwistedExterior
+import TwistedKahler
+import TwistedNative
+import TwistedOperators
+import TwistedStep
+import TwistedSymbols
+import TwistedWedge
+import UniformEstimate
+import UniformOriented
+import UnitLimit
+import VanishingIdeal
+import VolumeFrame
+import VolumePoint
+#print axioms KT3.Leading.actual_pole
+#print axioms KT3.Leading.negative_no_sections
+#print axioms KT3.Leading.general_direction
+#print axioms KT3.Primitive.normalCoord_zero
+#print axioms KT3.Primitive.adapted_of_axis
+#print axioms KT3.Primitive.primitives_of_pullback
+#print axioms KT3.Primitive.primitives_of_restriction
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Adjunction.Volume.ratio_ne
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Adjunction.Volume.change
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Adjunction.Volume.density_ne
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Adjunction.Volume.density_good
+#print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Adjunction.Volume.density_change
+#print axioms KT3.Gluing.AnalyticPolynomial.eval_dvd
+#print axioms KT3.Gluing.cancel_numerator
+#print axioms KT3.Gluing.analytic_tail
+#print axioms KT3.Gluing.analytic_changePoly
+#print axioms KT3.Gluing.changePoly_coe
+#print axioms KT3.Gluing.previous_tail
+#print axioms KT3.Gluing.analytic_principalCoeff
+#print axioms KT3.Gluing.analytic_constantTerm
+#print axioms KT3.Gluing.analytic_known
+#print axioms KT3.Normal.dir_Ico_inj
+#print axioms KT3.Normal.dir_Ico_onto
+#print axioms KT3.Normal.angular_inj
+#print axioms KT3.Normal.dir_shift
+#print axioms KT3.Normal.dir_rotate
+#print axioms KT3.Normal.arg_preserving
+#print axioms KT3.DolbeaultRead.readCycles
+#print axioms KT3.DolbeaultRead.classOf
+#print axioms KT3.DolbeaultRead.onto
+#print axioms KT3.DolbeaultRead.exactness
+#print axioms KT3.DolbeaultRead.closed
+#print axioms KT3.DolbeaultComplex.laplacian_symmetric
+#print axioms KT3.AnnsElliptic.kernel
+#print axioms KT3.AnnsElliptic.index
+#print axioms KT3.AnnsElliptic.model
+#print axioms KT3.AnnsElliptic.regular
+#print axioms KT3.AnnsElliptic.symmetry
+#print axioms KT3.AnnsElliptic.continuous_of_expansion
+#print axioms KT3.AnnsElliptic.elliptic_of_fixed_principal
+#print axioms KT3.EllipticFamily.ofANNS
+#print axioms KT3.AnnsElliptic.diagonal_closed
+#print axioms KT3.AnnsElliptic.inducing
+#print axioms ANNS.FiberRotation.FrameChoice.ofCompact
+#print axioms ANNS.FiberRotation.FrameChoice.measurable_piece
+#print axioms ANNS.FiberRotation.FrameChoice.measurable_index
+#print axioms ANNS.FiberRotation.FrameChoice.frame_eq
+#print axioms ANNS.FiberRotation.FrameChoice.rotation_preserving
+#print axioms ANNS.NormalTube.AngularFrame.joint_local
+#print axioms ANNS.NormalTube.AngularFrame.joint_agrees
+#print axioms ANNS.NormalTube.AngularFrame.joint_cont
+#print axioms KT3.LaurentFamily.OnCircle.integral
+#print axioms KT3.LaurentFamily.centerModel
+#print axioms KT3.LaurentFamily.CircleRealization.toParallel
+#print axioms KT3.SerreTube.Bulk.Cover.integral
+#print axioms KT3.SerreTube.BulkData.read
+#print axioms KT3.SerreTube.Measured.charts
+#print axioms KT3.SerreTube.Bulk.patch_volume
+#print axioms KT3.SerreTube.Bulk.coord_aemeasurable
+#print axioms KT3.SerreTube.Bulk.patch_change
+#print axioms KT3.SerreTube.Bulk.integrable
+#print axioms KT3.SerreTube.Bulk.change_basis
+#print axioms KT3.SerreTube.Bulk.Transport.pointwise
+#print axioms KT3.SerreTube.Bulk.Transport.change
+#print axioms KT3.SerreTube.Bulk.det_first
+#print axioms KT3.SerreTube.Bulk.Transport.of_chart
+#print axioms KT3.CanonicalDual.twist_zero
+#print axioms KT3.CanonicalDual.represents
+#print axioms KT3.CanonicalDual.closed
+#print axioms KT3.CanonicalDual.integral_eq
+#print axioms KT3.DolbeaultExt.project_apply
+#print axioms KT3.DolbeaultExt.project_ext
+#print axioms KT3.ResidueStalks.canonicalIso
+#print axioms ANNS.NormalTube.AngularFrame.CartesianPatch.toBase
+#print axioms KT3.LaurentFamily.Transverse.Fiber.center
+#print axioms KT3.LaurentFamily.Transverse.pull_tangent
+#print axioms KT3.LaurentFamily.Transverse.leading
+#print axioms KT3.SerreTube.DisplayRead.test_restrict
+#print axioms KT3.SerreTube.DisplayRead.test_cycle
+#print axioms KT3.LaurentFamily.Transverse.test_density
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.coord_retraction
+#print axioms KT3.LaurentFamily.Transverse.central_identity
+#print axioms KT3.LaurentFamily.Transverse.polar
+#print axioms KT3.ImageComparison.equivalence
+#print axioms KT3.ImageComparison.apply_compare
+#print axioms KT3.ImageComparison.onCanonical
+#print axioms KT3.Primitive.transverseIntegral_zero
+#print axioms KT3.Primitive.transverseIntegral_derivative
+#print axioms KT3.Primitive.germ_eq_of_derivative
+#print axioms KT3.Primitive.normalized_glues
+#print axioms KT3.Primitive.primitive
+#print axioms KT3.ClosedPush.epi
+#print axioms KT3.ClosedPush.exact
+#print axioms KT3.Laurent.norm_coeff_pow_le
+#print axioms KT3.Laurent.norm_principalCoeff_le
+#print axioms KT3.Laurent.norm_known_le
+#print axioms KT3.Laurent.norm_principal_circle_le
+#print axioms KT3.IdealSequence.pull_turn
+#print axioms KT3.IdealSequence.compare_restrict
+#print axioms KT3.IdealSequence.pull_real
+#print axioms KT3.IdealSequence.holLinear
+#print axioms KT3.Leading.BaseAnalyticAt.pull
+#print axioms KT3.Leading.compact_tube
+#print axioms KT3.Leading.CompactChanges.representative
+#print axioms KT3.Leading.CompactChanges.center
+#print axioms KT3.Leading.CompactChanges.radius
+#print axioms KT3.Leading.CompactChanges.discs
+#print axioms KT3.Leading.CompactChanges.uniform
+#print axioms KT3.LaurentFamily.ofCompactChanges
+#print axioms KT3.SerreRestriction.NormalCover.common_disk
+#print axioms KT3.SerreRestriction.NormalCover.tangent_of_curve
+#print axioms KT3.SerreRestriction.NormalCover.realize
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Embedding.real
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Embedding.normal
+#print axioms ANNS.FiberRotation.continuous_factor
+#print axioms KT3.Laurent.UniformEstimate.bound
+#print axioms KT3.Laurent.UniformEstimate.exponential_bound
+#print axioms KT3.Laurent.UniformEstimate.uniform_radius
+#print axioms KT3.Laurent.UniformEstimate.operator_inverse
+#print axioms KT3.Laurent.UniformEstimate.scalar_inverse
+#print axioms KT3.LaurentFamily.CotangentCharts.toFormCharts
+#print axioms KT3.Laurent.InnerBound.toPowerBound
+#print axioms KT3.Laurent.example_at
+#print axioms KT3.Laurent.countersequence
+#print axioms KT3.Laurent.exterior_decay
+#print axioms KT3.Laurent.power_bound_of_no_sequence
+#print axioms KT3.SerreRestriction.NormalCover.change_unit
+#print axioms KT3.SerreRestriction.NormalCover.unit_measurable
+#print axioms KT3.SerreRestriction.NormalCover.adjusted_oriented
+#print axioms KT3.OrthogonalLimit.parameter_limit
+#print axioms KT3.EllipticFamily.sequence
+#print axioms KT3.CoefficientModel.toData
+#print axioms KT3.IdealSequence.dense_outside
+#print axioms KT3.IdealSequence.dense_outside_pure
+#print axioms KT3.DenseForm.continuous_coordinate
+#print axioms KT3.DenseForm.ext
+#print axioms KT3.DolbeaultExt.FormMap.injective_of_dense
+#print axioms KT3.DolbeaultExt.FormMap.ScalarAt.injective
+#print axioms KT3.DirectLimit.uniform
+#print axioms KT3.DirectLimit.small_lift
+#print axioms KT3.DirectLimit.normalized_limit
+#print axioms KT3.Directions.block_extrapolation
+#print axioms KT3.Directions.uniform_blocks
+#print axioms KT3.Directions.uniform_coefficients
+#print axioms KT3.Directions.of_directional_circles
+#print axioms KT3.Directions.of_affine_directions
+#print axioms KT3.Directions.component_coefficient
+#print axioms KT3.Directions.uniform_series
+#print axioms KT3.Normal.Disc.exists_extension_on
+#print axioms KT3.Normal.Disc.exists_extension
+#print axioms ANNS.NormalTube.AngularFrame.radius
+#print axioms ANNS.NormalTube.AngularFrame.continuousAt
+#print axioms ANNS.NormalTube.AngularFrame.injective
+#print axioms ANNS.NormalTube.AngularFrame.onto
+#print axioms ANNS.NormalTube.DiskTube.regular
+#print axioms ANNS.NormalTube.DiskTube.innerChart
+#print axioms ANNS.NormalTube.DiskTube.outerChart
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_smoothAt
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_injective
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_zero
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_projection
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_radius
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_image
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_open_image
+#print axioms ANNS.NormalTube.DiskTube.exists_local_exponential
+#print axioms ANNS.NormalTube.AngularFrame.projection_circle
+#print axioms ANNS.NormalTube.AngularFrame.footprint
+#print axioms ANNS.NormalTube.AngularFrame.localRead_of
+#print axioms KT3.Normal.DiskForms.patch
+#print axioms KT3.Normal.DiskForms.trace
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_left
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_right
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_left_germ
+#print axioms ANNS.NormalTube.DiskTube.exists_local_inverse_closed
+#print axioms ANNS.NormalTube.DiskTube.exists_local_inverse
+#print axioms ANNS.NormalTube.AngularFrame.LocalPatch.panel
+#print axioms ANNS.NormalTube.AngularFrame.vacant
+#print axioms ANNS.NormalTube.AngularFrame.localAtlas
+#print axioms ANNS.NormalTube.AngularFrame.innerAtlas
+#print axioms ANNS.NormalTube.AngularFrame.outerAtlas
+#print axioms ANNS.NormalTube.DiskTube.patch_near
+#print axioms ANNS.NormalTube.DiskTube.patch_cover
+#print axioms ANNS.NormalTube.DiskTube.patch_selection
+#print axioms ANNS.NormalTube.AngularFrame.cart_polar
+#print axioms ANNS.NormalTube.DiskTube.oriented_exponential
+#print axioms ANNS.NormalTube.AngularFrame.window
+#print axioms ANNS.NormalTube.AngularFrame.radial
+#print axioms ANNS.NormalTube.AngularFrame.polar_cont
+#print axioms ANNS.NormalTube.AngularFrame.coordinates
+#print axioms ANNS.NormalTube.AngularFrame.nonempty
+#print axioms ANNS.NormalTube.AngularFrame.spin_circle
+#print axioms ANNS.NormalTube.AngularFrame.circle_spin
+#print axioms ANNS.NormalTube.AngularFrame.BasePatch.toPatch
+#print axioms ANNS.NormalTube.AngularFrame.innerShrunk
+#print axioms ANNS.NormalTube.AngularFrame.outerShrunk
+#print axioms ANNS.NormalTube.DiskTube.exists_of_neighborhood
+#print axioms ANNS.NormalTube.DiskTube.closed_disk
+#print axioms ANNS.NormalTube.DiskTube.radius_continuous
+#print axioms ANNS.NormalTube.DiskTube.positive
+#print axioms KT3.DolbeaultExt.Sequence.boundary
+#print axioms KT3.DolbeaultExt.FormMap.of_local
+#print axioms KT3.DolbeaultExt.Sequence.closed
+#print axioms KT3.DolbeaultExt.ordinary_ext
+#print axioms KT3.DolbeaultExt.read_ext
+#print axioms KT3.DolbeaultExt.encodeTwist_eq
+#print axioms KT3.DolbeaultExt.FormMap.augments
+#print axioms KT3.DolbeaultExt.FormMap.mapCycle
+#print axioms KT3.DolbeaultExt.FormMap.project_pull
+#print axioms KT3.DolbeaultExt.Sequence.project_incl
+#print axioms KT3.DolbeaultExt.Sequence.project_res
+#print axioms KT3.DolbeaultPull.natural
+#print axioms KT3.DolbeaultPull.natural_one
+#print axioms KT3.LaurentFamily.idealLineIso
+#print axioms KT3.LaurentFamily.uniform_of_embedding
+#print axioms KT3.IdealSequence.image_polar
+#print axioms KT3.IdealSequence.image_ae_outside
+#print axioms KT3.ResidueCohomology.induced_boundary
+#print axioms KT3.CanonicalDual.primitive_of_zero
+#print axioms ANNS.NormalTube.partial_continuousAt
+#print axioms ANNS.NormalTube.AngularFrame.exponentialMap_avoid
+#print axioms ANNS.NormalTube.AngularFrame.field_hasFDerivAt
+#print axioms ANNS.NormalTube.AngularFrame.field_continuousOn
+#print axioms KT3.SerreTube.Charts.comparison
+#print axioms KT3.SerreTube.Charts.primitiveComparison
+#print axioms KT3.SerreRestriction.collar_of_charts
+#print axioms KT3.SerreTube.cutoff_extension
+#print axioms KT3.SerreTube.DisplayRead.density
+#print axioms KT3.SerreTube.DisplayRead.Chart.test_closed
+#print axioms KT3.SerreTube.DisplayRead.Chart.numerator_d
+#print axioms KT3.SerreTube.DisplayRead.Chart.quotient_d
+#print axioms KT3.SerreTube.DisplayRead.Chart.localLift
+#print axioms KT3.IdealSequence.eqn_ne
+#print axioms KT3.IdealSequence.eqn_zero_iff
+#print axioms KT3.SerreTube.readAlt_top
+#print axioms KT3.SerreTube.readAlt_wedge
+#print axioms KT3.SerreTube.readAlt_paired
+#print axioms KT3.SerreTube.LocalBranch.germ
+#print axioms KT3.SerreTube.LocalBranch.smooth_glue
+#print axioms KT3.SerreRestriction.PolarCover.smooth
+#print axioms KT3.SerreRestriction.PolarCover.germ
+#print axioms KT3.SerreRestriction.PolarCover.primitive
+#print axioms KT3.SerreRestriction.GluedPolarCharts.toKahlerPolarCharts
+#print axioms KT3.SerreTube.unitary_test_at
+#print axioms KT3.SerreTube.UnitaryTest.anti
+#print axioms KT3.SerreTube.DisplayRead.Chart.kahlerLift
+#print axioms KT3.SerreTube.LocalLift.density
+#print axioms KT3.SerreRestriction.ReadsInterior.extension
+#print axioms KT3.SerreRestriction.ReadsInterior.primitive
+#print axioms KT3.SerreRestriction.NormalizedCharts.toKahlerPolarCharts
+#print axioms KT3.SerreRestriction.idealValue_change
+#print axioms KT3.SerreRestriction.PolarRead.paired
+#print axioms KT3.SerreRestriction.KahlerPrimitive.toPrimitive
+#print axioms KT3.SerreRestriction.KahlerPolarCharts.toPolarCharts
+#print axioms KT3.SerreRestriction.PolarRead.denominator_eq
+#print axioms KT3.SerreTube.polar_boundary
+#print axioms KT3.SerreTube.polar_differential
+#print axioms KT3.SerreTube.polar_product
+#print axioms KT3.SerreRestriction.PolarRead.product_smooth
+#print axioms KT3.SerreRestriction.PolarRead.agrees
+#print axioms KT3.SerreTube.pullLocal_change
+#print axioms KT3.SerreTube.pullLocal_hol
+#print axioms KT3.SerreTube.pullLocal_d
+#print axioms KT3.SerreTube.pullLocal_top
+#print axioms KT3.SerreRestriction.ReadingFrames.normalized_toRead
+#print axioms KT3.SerreRestriction.ChartComparison.interior
+#print axioms KT3.SerreRestriction.ChartComparison.primitive
+#print axioms KT3.SerreRestriction.ReadingFrames.scalar_at
+#print axioms KT3.SerreRestriction.ReadingFrames.exists_at
+#print axioms KT3.Laurent.extract_limit
+#print axioms KT3.SerreTube.FaceData.ofSigned
+#print axioms KT3.LaurentFamily.PositiveFace.ofSigned
+#print axioms KT3.SerreTube.Face.Cover.integral
+#print axioms KT3.SerreTube.FaceData.oriented
+#print axioms KT3.SerreTube.FaceData.charts
+#print axioms KT3.SerreTube.Face.PolarCoordinates.orientation
+#print axioms KT3.SerreTube.Face.PolarCoordinates.measurable
+#print axioms KT3.SerreTube.Face.PolarCoordinates.determinant
+#print axioms KT3.SerreTube.Face.PolarCoordinates.change
+#print axioms KT3.SerreTube.Face.angular_seam
+#print axioms KT3.SerreTube.Face.jacobian
+#print axioms KT3.SerreTube.Face.product_patch
+#print axioms KT3.SerreTube.FaceData.ofLocal
+#print axioms KT3.LaurentFamily.PositiveFace.ofLocal
+#print axioms KT3.SerreTube.Face.LocalPanel.transport
+#print axioms KT3.SerreTube.Face.LocalAtlas.cover
+#print axioms KT3.SerreTube.Face.Transport.pointwise
+#print axioms KT3.SerreTube.Face.Transport.change
+#print axioms KT3.SerreTube.Face.integrable
+#print axioms KT3.SerreTube.Face.substitution
+#print axioms KT3.SerreTube.Face.Transport.reindex
+#print axioms KT3.SerreTube.Face.Transport.replace
+#print axioms KT3.SerreTube.Face.Cover.ofLocal
+#print axioms KT3.SerreTube.Face.Panel.transport
+#print axioms KT3.SerreTube.Face.vacant
+#print axioms KT3.SerreTube.Face.SignedAtlas.cover
+#print axioms KT3.SerreTube.Face.det_moving
+#print axioms KT3.SerreTube.Face.moving_angle
+#print axioms KT3.SerreTube.Face.moving_base
+#print axioms KT3.SerreTube.Face.orient_moving
+#print axioms KT3.SerreTube.Face.strip_volume
+#print axioms KT3.SerreTube.Face.strip_change
+#print axioms KT3.SerreTube.Face.PolarCoordinates.frame_det
+#print axioms KT3.SerreTube.Face.PolarCoordinates.chain
+#print axioms KT3.SerreTube.Face.PolarCoordinates.transport
+#print axioms KT3.SerreTube.Face.Window.point
+#print axioms KT3.SerreTube.Face.Window.meas_window
+#print axioms KT3.SerreTube.Face.Window.inj
+#print axioms KT3.SerreTube.Face.Window.range_eq
+#print axioms ANNS.FiberRotation.inverse
+#print axioms ANNS.FiberRotation.bijOn
+#print axioms ANNS.FiberRotation.measurePreserving
+#print axioms KT3.finite_montel_compact
+#print axioms KT3.finite_montel
+#print axioms KT3.functional_limit
+#print axioms KT3.tubeFunctional
+#print axioms KT3.FixedTube.toTubeStokes
+#print axioms KT3.FixedTube.eval_eq
+#print axioms KT3.flat_germ_of_cofinal_orders
+#print axioms KT3.flat_germ
+#print axioms KT3.Primitive.localZeroSet_identity
+#print axioms KT3.Primitive.identity_of_frames
+#print axioms KT3.Laurent.phase_ratio_tendsto
+#print axioms KT3.Laurent.match_frames
+#print axioms KT3.Laurent.LocalModel.q_limit
+#print axioms KT3.Laurent.LocalModel.outer_one
+#print axioms KT3.Laurent.LocalModel.power_class
+#print axioms KT3.Laurent.LocalModel.small_forms
+#print axioms KT3.Laurent.LocalModel.direction
+#print axioms KT3.LaurentFamily.bounded
+#print axioms KT3.LaurentFamily.witness
+#print axioms KT3.LaurentFamily.normalize
+#print axioms KT3.general_obstruction
+#print axioms KT3.Leading.value_eq_part_add
+#print axioms KT3.Leading.ChartDisc.raw_limit
+#print axioms KT3.Leading.ChartDisc.raw_analytic
+#print axioms KT3.Leading.ChartDisc.regular_analytic
+#print axioms KT3.Leading.ChartDisc.estimate
+#print axioms KT3.Leading.MixedDiscs.residual
+#print axioms KT3.Leading.GeometricOverlap.traces
+#print axioms KT3.Leading.LaurentData.ofGeometry
+#print axioms KT3.Leading.GeometricOverlap.isBigO_of_quotient
+#print axioms KT3.Leading.GeometricOverlap.glue_of_tails
+#print axioms KT3.Leading.GeometricOverlap.ofAmbient
+#print axioms KT3.Leading.hol_scale
+#print axioms KT3.Leading.HasValue.scale
+#print axioms KT3.Leading.supNorm_scale
+#print axioms KT3.Leading.value_scale
+#print axioms KT3.Leading.CircleBound.scale
+#print axioms KT3.Leading.GeometricOverlap.scale
+#print axioms KT3.Leading.ChartDisc.scale
+#print axioms KT3.Leading.MixedDiscs.scale
+#print axioms KT3.Leading.Trace.scale
+#print axioms KT3.Leading.Trace.eval_scale
+#print axioms KT3.Leading.Samples.scale
+#print axioms KT3.Leading.LaurentData.scale
+#print axioms KT3.Leading.residual_scale
+#print axioms KT3.SerreRestriction.GeometricTubes.tubes
+#print axioms KT3.LaurentFamily.uniform_of_global_residue
+#print axioms KT3.LaurentFamily.TubeCharts.read
+#print axioms KT3.LaurentFamily.connecting_transpose
+#print axioms KT3.LaurentFamily.step_one_trace
+#print axioms KT3.ResidueStalks.Global.adjunction_residue
+#print axioms KT3.ResidueStalks.Global.adapted
+#print axioms KT3.ResidueStalks.Global.exact_sequence
+#print axioms KT3.ResidueStalks.Global.quotient_residue
+#print axioms KT3.ResidueStalks.Global.formula
+#print axioms KT3.ResidueStalks.Global.unique
+#print axioms KT3.LaurentFamily.lift_boundary
+#print axioms KT3.LaurentFamily.residue_pairing
+#print axioms KT3.LaurentFamily.residue_transpose
+#print axioms KT3.LaurentFamily.globalDuality
+#print axioms KT3.LaurentFamily.global_normalized_residue
+#print axioms KT3.LaurentFamily.trace_representative
+#print axioms KT3.LaurentFamily.step_one_pole
+#print axioms KT3.LaurentFamily.step_one_form
+#print axioms KT3.L2Pairing.ofEmbedding
+#print axioms KT3.DolbeaultComplex.energy
+#print axioms KT3.DolbeaultComplex.harmonic_iff
+#print axioms KT3.DolbeaultComplex.orthogonal
+#print axioms KT3.DolbeaultComplex.laplacian_injective
+#print axioms KT3.DolbeaultComplex.green_exact
+#print axioms KT3.DolbeaultComplex.correct_closed
+#print axioms KT3.DolbeaultComplex.correct_eq_of_closed
+#print axioms KT3.DolbeaultComplex.tendsto_correct
+#print axioms KT3.DolbeaultComplex.deformation
+#print axioms KT3.DolbeaultComplex.continuous_twist
+#print axioms KT3.DolbeaultComplex.tendsto_twisted_d
+#print axioms KT3.DolbeaultComplex.deformation_twisted
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Embedding.disk
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.paired_dim
+#print axioms ANNS.ChapterIII.ComplexGeometry.Fundamental.Metric.nativeMetric_inner
+#print axioms ANNS.ChapterIII.ComplexGeometry.Fundamental.Metric.nativeMetric_coordinate
+#print axioms ANNS.ChapterIII.ComplexGeometry.Fundamental.Metric.nativeMetric_coordinate_apply
+#print axioms ANNS.ChapterIII.ComplexGeometry.HodgeVolume.ae_outside_polar
+#print axioms ANNS.ChapterIII.DolbeaultPull.canonical
+#print axioms ANNS.ChapterIII.KahlerConjugation.natural_scalar
+#print axioms ANNS.ChapterIII.KahlerConjugation.compat_of_pull
+#print axioms ANNS.ChapterIII.KahlerConjugation.compat_sections
+#print axioms KT3.HodgeGauge.factor_ne
+#print axioms KT3.HodgeGauge.parallel_frame_turn
+#print axioms KT3.HodgeGauge.form
+#print axioms KT3.HodgeGauge.gauge
+#print axioms KT3.HodgeGauge.gaugeX
+#print axioms KT3.HodgeGauge.form_hodge
+#print axioms KT3.HodgeGauge.liftY_form
+#print axioms KT3.HodgeGauge.form_liftY
+#print axioms KT3.HodgeGauge.hodge
+#print axioms KT3.HodgeGauge.lift_restrict
+#print axioms KT3.HodgeGauge.comm
+#print axioms KT3.HodgeGauge.real_coordinates
+#print axioms ANNS.ChapterIII.DolbeaultPull.natural
+#print axioms ANNS.ChapterIII.DolbeaultPull.natural_one
+#print axioms ANNS.ChapterIII.KahlerConjugation.antiCycle_val
+#print axioms ANNS.ChapterIII.KahlerConjugation.conjugate_class
+#print axioms ANNS.ChapterIII.KahlerConjugation.compat
+#print axioms KT3.Primitive.evaluateSection
+#print axioms KT3.Primitive.section_faithful
+#print axioms KT3.Primitive.section_frames
+#print axioms KT3.Primitive.section_identity
+#print axioms KT3.Step2Flat.chart_differential
+#print axioms KT3.Step2Flat.dc_mem_chart
+#print axioms KT3.Step2Flat.holomorphic_top_zero
+#print axioms KT3.Step2Flat.simple_pole_numerator
+#print axioms KT3.IdealSequence.annihilates_germs
+#print axioms KT3.IdealSequence.parameter_grad
+#print axioms KT3.IdealSequence.lifted_parameters
+#print axioms KT3.IdealSequence.equation_grad
+#print axioms KT3.IdealSequence.vanishings
+#print axioms KT3.IdealSequence.eqn_span
+#print axioms KT3.IdealSequence.grad_ne
+#print axioms KT3.IdealSequence.zero
+#print axioms KT3.IdealSequence.zero_eventually
+#print axioms KT3.IdealSequence.op_eq
+#print axioms KT3.IdealSequence.imageIso
+#print axioms KT3.IdealSequence.image_germ_dimension
+#print axioms KT3.IdealSequence.image_hypersurface
+#print axioms KT3.IdealSequence.local_generator
+#print axioms KT3.IdealSequence.rank_of_local_dimension
+#print axioms KT3.IdealSequence.rank_one
+#print axioms KT3.IdealSequence.short
+#print axioms KT3.IdealSequence.global
+#print axioms KT3.IdealSequence.boundary_zero
+#print axioms KT3.IdealSequence.ideal_zero
+#print axioms KT3.ImageComparison.scalars
+#print axioms KT3.ImageComparison.respects
+#print axioms KT3.ImageComparison.comparison
+#print axioms KT3.ImageComparison.comparison_bijective
+#print axioms KT3.FixedTube.readXi_withXi
+#print axioms KT3.FixedTube.readAlpha_withXi
+#print axioms KT3.LaurentFamily.InnerPanel.match_of_chart
+#print axioms KT3.Inverse.shifted_summable
+#print axioms KT3.Inverse.local_inverse
+#print axioms KT3.KahlerClosed.representative_eq
+#print axioms KT3.KahlerClosed.connection_closed
+#print axioms KT3.KahlerClosed.partial_closed
+#print axioms KT3.KahlerClosed.one_form
+#print axioms KT3.LaurentFamily.uniform_of_kahler
+#print axioms KT3.KahlerOne.conjugate
+#print axioms KT3.KahlerOne.holomorphic
+#print axioms KT3.KahlerOne.hodge
+#print axioms KT3.KahlerOne.finite
+#print axioms KT3.KahlerOne.l2_formula
+#print axioms KT3.KahlerOne.antiCycle_val
+#print axioms KT3.KahlerOne.conjugate_class
+#print axioms KT3.KahlerOne.compat
+#print axioms KT3.KahlerOne.compat_of_pull
+#print axioms KT3.KahlerOne.compat_sections
+#print axioms KT3.KahlerOne.cycle
+#print axioms KT3.KahlerOne.closed
+#print axioms KT3.KahlerOne.square
+#print axioms KT3.Gluing.reciprocal_difference
+#print axioms KT3.Gluing.q_difference
+#print axioms KT3.Gluing.inverse_pow_isBigO
+#print axioms KT3.Gluing.isBigO_of_ratio
+#print axioms KT3.Gluing.q_isBigO
+#print axioms KT3.Gluing.glue_isBigO
+#print axioms KT3.Gluing.second_ratio
+#print axioms KT3.Gluing.q_holomorphic_difference
+#print axioms KT3.Gluing.glue_analytic
+#print axioms KT3.Gluing.cech_constant
+#print axioms KT3.Laurent.cleared
+#print axioms KT3.Laurent.principal_formula
+#print axioms KT3.Laurent.constant_formula
+#print axioms KT3.Laurent.formula
+#print axioms KT3.Laurent.principalCoeff_update
+#print axioms KT3.Laurent.known_update
+#print axioms KT3.Laurent.constantTerm_eq
+#print axioms KT3.Laurent.constantTerm_update
+#print axioms KT3.Laurent.coeff_previous
+#print axioms KT3.Laurent.step
+#print axioms KT3.Laurent.first_order
+#print axioms KT3.Laurent.second_order
+#print axioms KT3.Leading.transition_add
+#print axioms KT3.Leading.class_zero_of_section
+#print axioms KT3.Leading.leading_class
+#print axioms KT3.Laurent.jet_eval
+#print axioms KT3.Laurent.FiniteInverse.expand
+#print axioms KT3.Laurent.before_correction
+#print axioms KT3.Laurent.after_correction
+#print axioms KT3.Laurent.overlap
+#print axioms KT3.LaurentFamily.lemma43
+#print axioms KT3.ResidueCohomology.lemma44
+#print axioms ANNS.EmbeddedBoundary.PositiveAtlas.level_boundary
+#print axioms ANNS.EmbeddedBoundary.PositiveAtlas.level_zero_eq_frontier
+#print axioms ANNS.EmbeddedBoundary.PositiveAtlas.level_boundary_eq_frontier
+#print axioms ANNS.EmbeddedBoundary.LevelChart.normal_derivative
+#print axioms ANNS.EmbeddedBoundary.LevelChart.inward_outward
+#print axioms ANNS.EmbeddedBoundary.LevelChart.face_tangent
+#print axioms ANNS.EmbeddedBoundary.Box.jac_comp
+#print axioms ANNS.EmbeddedBoundary.Box.jac_continuous
+#print axioms ANNS.NormalTube.DiskTube.zone_mem
+#print axioms ANNS.NormalTube.DiskTube.footprint
+#print axioms ANNS.EmbeddedBoundary.LevelChart.agrees
+#print axioms ANNS.EmbeddedBoundary.PositiveAtlas.level
+#print axioms ANNS.EmbeddedBoundary.LevelChart.jac_positive
+#print axioms ANNS.EmbeddedBoundary.LevelChart.positive_param
+#print axioms KT3.SerreTube.Face.CircleLevel.window
+#print axioms KT3.SerreTube.Face.CircleLevel.vacant
+#print axioms KT3.SerreTube.Face.LevelPolar.oriented
+#print axioms KT3.SerreTube.Face.LevelPolar.ofWindow
+#print axioms KT3.SerreTube.Face.LevelPolar.coordinates
+#print axioms KT3.SerreTube.Face.SignedAtlas.ofLevel
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.coords
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.inclusion_mono
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.quotient_short
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.range_intoRing
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.equation_span
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.equation_regular
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.quotient_read
+#print axioms ANNS.ChapterIII.ComplexGeometry.DefiningIdeal.reduce_short
+#print axioms ANNS.ChapterII.Ringed.LineStalk.exists_coord
+#print axioms ANNS.ChapterII.Ringed.LineStalk.coeff
+#print axioms ANNS.ChapterII.Ringed.LineStalk.read_precomp
+#print axioms KT3.Laurent.UniformEstimate.exact_transition
+#print axioms KT3.Laurent.reciprocal_frame
+#print axioms KT3.Laurent.PowerBound.linearize_pair
+#print axioms KT3.Step2Flat.topWedge_degree
+#print axioms KT3.Step2Flat.TopDegree.annihilates
+#print axioms KT3.Step2Flat.extDeriv_complex_smul
+#print axioms KT3.Step2Flat.covariant_complex_smul
+#print axioms KT3.Step2Flat.frame_closed
+#print axioms KT3.Step2Flat.local_closed
+#print axioms KT3.Step2Flat.smooth_symbol
+#print axioms KT3.Normal.LocalDisk.reading
+#print axioms KT3.Normal.LocalDisk.Reading.trace
+#print axioms KT3.Normal.LocalDisk.density_limit
+#print axioms KT3.Normal.LocalDisk.Reading.center_eq
+#print axioms KT3.Normal.LocalDisk.Reading.positive_raw
+#print axioms KT3.Normal.LocalDisk.Reading.exterior_raw
+#print axioms KT3.Normal.LocalDisk.Reading.near_zero
+#print axioms KT3.Normal.LocalDisk.positive_limit
+#print axioms KT3.Normal.LocalDisk.exterior_limit
+#print axioms KT3.Normal.LocalDisk.logFirst_limit
+#print axioms KT3.Normal.LocalDisk.Reading.integrable
+#print axioms KT3.Normal.LocalDisk.positive_period_limit
+#print axioms KT3.Normal.LocalDisk.exterior_period_limit
+#print axioms KT3.Normal.LocalDisk.logFirst_period_limit
+#print axioms KT3.SerreRestriction.PolarCharts.collar
+#print axioms KT3.SerreRestriction.LocalLifts.toLifts
+#print axioms KT3.Laurent.log_subst_coeff
+#print axioms KT3.Laurent.log_coeff
+#print axioms KT3.Majorant.summable_of_quadratic_le
+#print axioms KT3.Majorant.coeff_rec
+#print axioms KT3.Majorant.formal_equation
+#print axioms KT3.Majorant.coeff_nonneg
+#print axioms KT3.Majorant.coeff_summable
+#print axioms KT3.Majorant.coeff_exp_bound
+#print axioms KT3.SerreRestriction.MeasuredCharts.toNormalizedCharts
+#print axioms KT3.LaurentFamily.uniform_of_measured_tubes
+#print axioms KT3.SerreRestriction.MeasuredRead.normalized
+#print axioms KT3.SerreRestriction.MeasuredReadings.toMeasuredCharts
+#print axioms KT3.SerreRestriction.MeasuredReadings.toNormalizedCharts
+#print axioms KT3.SerreRestriction.measured_tubes
+#print axioms KT3.SerreRestriction.CenterChart.fiber
+#print axioms KT3.SerreRestriction.CenterChart.first
+#print axioms KT3.LaurentFamily.Tested.chosenAt
+#print axioms KT3.LaurentFamily.MetricCircle
+#print axioms KT3.LaurentFamily.MetricCircle.measured
+#print axioms KT3.SerreRestriction.metricTube
+#print axioms KT3.SerreRestriction.projection_smooth
+#print axioms KT3.SerreRestriction.projection_image
+#print axioms KT3.SerreRestriction.outerDomain
+#print axioms KT3.SerreRestriction.innerDomain
+#print axioms KT3.SerreRestriction.frame
+#print axioms KT3.LaurentFamily.uniform_of_metric_tubes
+#print axioms KT3.SerreRestriction.actualCharts
+#print axioms KT3.SerreRestriction.sphere_projection
+#print axioms KT3.SerreRestriction.BaseReadings.both
+#print axioms KT3.SerreRestriction.CartesianData.innerMatch
+#print axioms KT3.SerreRestriction.CartesianData.innerMatch_extension
+#print axioms KT3.LaurentFamily.InnerPanel.face
+#print axioms KT3.LaurentFamily.InnerPanel.reads
+#print axioms ANNS.NormalTube.AngularFrame.Oriented.reference
+#print axioms ANNS.NormalTube.AngularFrame.Oriented.polar_positive
+#print axioms KT3.SerreRestriction.orientedCharts
+#print axioms KT3.SerreRestriction.CartesianData.exterior
+#print axioms KT3.SerreRestriction.CartesianData.interior
+#print axioms KT3.SerreRestriction.MetricRead.sphere_point
+#print axioms KT3.SerreRestriction.MetricRead.shift
+#print axioms KT3.SerreRestriction.MetricRead.patchFaceRead
+#print axioms KT3.SerreRestriction.MetricRead.extend_pole
+#print axioms KT3.SerreRestriction.MetricRead.extendsPole
+#print axioms KT3.SerreRestriction.MetricRead.pole_on_sphere
+#print axioms KT3.SerreRestriction.MetricRead.patchMeasured
+#print axioms KT3.SerreRestriction.MetricRead.measured_at
+#print axioms KT3.SerreRestriction.CartesianData.innerMatch_boundary
+#print axioms KT3.SerreRestriction.CartesianData.parallel_innerMatch
+#print axioms KT3.SerreRestriction.MetricRead.measured
+#print axioms KT3.SerreRestriction.MetricRead.on_boundary
+#print axioms KT3.SerreRestriction.sameBoundary
+#print axioms KT3.SerreRestriction.sphere_bij
+#print axioms KT3.SerreRestriction.SpherePatch.onFace
+#print axioms KT3.SerreRestriction.SpherePatch.onInner
+#print axioms KT3.SerreRestriction.MetricTubes.geometric
+#print axioms KT3.Laurent.reflTransGen_of_mixed_cover
+#print axioms KT3.Laurent.connectedSlices_of_mixed_cover
+#print axioms KT3.Laurent.transition_limit_of_mixed_cover
+#print axioms KT3.Laurent.poleSum_part
+#print axioms KT3.Laurent.poleSum_exterior
+#print axioms KT3.Laurent.MixedDisc.regular
+#print axioms KT3.Laurent.MixedDisc.gamma_bound
+#print axioms KT3.Laurent.MixedCover.outer
+#print axioms KT3.Laurent.LocalModel.residual
+#print axioms KT3.Laurent.LocalModel.connected
+#print axioms KT3.Laurent.LocalModel.normalize
+#print axioms KT3.Laurent.LocalModel.vanishes
+#print axioms KT3.Laurent.LocalModel.montel_class_limit
+#print axioms KT3.Laurent.mixed_limit
+#print axioms KT3.Laurent.montel_norm_one
+#print axioms KT3.SerreRestriction.MovingChart.linear_continuousOn
+#print axioms KT3.SerreRestriction.MovingChart.products_continuousOn
+#print axioms KT3.SerreRestriction.MetricRead.shift_eq
+#print axioms KT3.SerreRestriction.MovingChart.Field.read
+#print axioms KT3.SerreRestriction.MovingChart.Field.exterior
+#print axioms KT3.SerreRestriction.MovingChart.Field.interior
+#print axioms KT3.SerreRestriction.MovingChart.equation_zero
+#print axioms KT3.SerreRestriction.MovingChart.equation_ne
+#print axioms KT3.SerreRestriction.MovingChart.hasFDerivAt
+#print axioms KT3.SerreRestriction.MovingChart.hasFDerivAt_along
+#print axioms KT3.SerreRestriction.MovingChart.Field.outside_eq
+#print axioms KT3.SerreRestriction.MovingChart.Field.inside_eq
+#print axioms KT3.SerreRestriction.MovingChart.Field.outside_limit
+#print axioms KT3.SerreRestriction.MovingChart.Field.inside_limit
+#print axioms KT3.LaurentFamily.connecting_eq
+#print axioms KT3.LaurentFamily.sequenceDuality
+#print axioms KT3.LaurentFamily.normalized_residue
+#print axioms KT3.LaurentFamily.uniform_of_naturality
+#print axioms ANNS.BoxFormStokes.Polar.angles_volume
+#print axioms ANNS.BoxFormStokes.Polar.cartesian_polar
+#print axioms KT3.Normal.dir_deriv
+#print axioms KT3.Normal.Disc.along
+#print axioms KT3.Normal.Disc.radial
+#print axioms KT3.Normal.Disc.mean_ne
+#print axioms KT3.Normal.Disc.continuous_mean
+#print axioms ANNS.NormalTube.exists_local_coordinates
+#print axioms ANNS.NormalTube.bijective_normal_derivative
+#print axioms ANNS.NormalTube.Neighborhood.uniform_disk
+#print axioms ANNS.NormalTube.Neighborhood.base_injective
+#print axioms ANNS.NormalTube.Neighborhood.disk_compact
+#print axioms ANNS.NormalTube.Neighborhood.closed_sublevel_eq
+#print axioms ANNS.NormalTube.Neighborhood.closed_sublevel_compact
+#print axioms ANNS.NormalTube.Neighborhood.projection_sublevel
+#print axioms ANNS.NormalTube.Neighborhood.projection_smoothAt
+#print axioms ANNS.NormalTube.Neighborhood.projection_image
+#print axioms KT3.Primitive.divide_adapted
+#print axioms KT3.Primitive.no_sections_of_coordinates
+#print axioms ANNS.NormalTube.Neighborhood.normal_left
+#print axioms ANNS.NormalTube.Neighborhood.normal_right
+#print axioms ANNS.NormalTube.Neighborhood.exists_normal_coordinates
+#print axioms KT3.SerreTube.Face.det_tangent
+#print axioms KT3.SerreTube.Face.Defining.row
+#print axioms KT3.SerreTube.Face.Defining.orientation
+#print axioms KT3.SerreTube.Face.Defining.radius_sq
+#print axioms KT3.SerreTube.Face.tangent_hasFDerivAt
+#print axioms ANNS.NormalTube.exists_local_pair
+#print axioms ANNS.NormalTube.exists_local_plane
+#print axioms ANNS.NormalTube.MovingKernel.pair
+#print axioms ANNS.NormalTube.metric_plane
+#print axioms ANNS.NormalTube.finrank_perpendicular
+#print axioms ANNS.NormalTube.normalCore
+#print axioms ANNS.NormalTube.planeEquiv
+#print axioms ANNS.NormalTube.exists_plane
+#print axioms ANNS.NormalTube.LocalPlane.adapted_plane
+#print axioms ANNS.NormalTube.LocalPlane.smooth_read
+#print axioms ANNS.NormalTube.Neighborhood.radius_smoothAt
+#print axioms ANNS.NormalTube.Neighborhood.radius_zero_iff
+#print axioms ANNS.NormalTube.Neighborhood.radius_continuousAt
+#print axioms ANNS.NormalTube.Neighborhood.radius_surjective
+#print axioms ANNS.NormalTube.Neighborhood.radius_section
+#print axioms ANNS.BoxFormStokes.Polar.nonsingular
+#print axioms ANNS.BoxFormStokes.Polar.conj_det
+#print axioms ANNS.BoxFormStokes.Polar.reflect_det
+#print axioms ANNS.BoxFormStokes.Polar.jac_ne_of_local_inverse
+#print axioms ANNS.BoxFormStokes.Polar.choose_orientation
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.normal_type
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.realize_normal
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.normal_first
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.back_tail
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.exists_rows
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.normalized
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.tangent_eq
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.back_tail_matrix
+#print axioms ANNS.ChapterIII.Bidegree.NormalWord.normalized_matrix
+#print axioms KT3.Laurent.ChartPair.Compatible.scale
+#print axioms KT3.Laurent.normalized_counterexample
+#print axioms KT3.SerreRestriction.NormalCover.circle_read
+#print axioms KT3.SerreRestriction.NormalCover.cartesianDataOfIndex
+#print axioms KT3.SerreRestriction.NormalCover.cartesianData
+#print axioms KT3.SerreRestriction.NormalCover.slope_linear
+#print axioms KT3.SerreRestriction.NormalCover.field
+#print axioms ANNS.NormalTube.AngularFrame.Oriented.transfer
+#print axioms ANNS.NormalTube.AngularFrame.Oriented.reference_of_eq
+#print axioms KT3.OrthogonalLimit.norm_b_pos
+#print axioms KT3.OrthogonalLimit.norm_a_zero
+#print axioms KT3.OrthogonalLimit.norm_b_zero
+#print axioms KT3.OrthogonalLimit.unit
+#print axioms KT3.orthogonal_limit
+#print axioms KT3.outside_range_of_inverse_power
+#print axioms KT3.orthogonal_limit_of_no_extension
+#print axioms KT3.LaurentFamily.unit_bound
+#print axioms KT3.LaurentFamily.deficit
+#print axioms KT3.LaurentFamily.rotate
+#print axioms KT3.StructureDual.testFirst_eq
+#print axioms KT3.StructureDual.testFirst_pairing
+#print axioms KT3.ResidueDuality.testFirst
+#print axioms KT3.FullDegree.top
+#print axioms KT3.PoleNumerator.of_log
+#print axioms KT3.ParallelPatch.q_smooth
+#print axioms KT3.ParallelPatch.toRegularized
+#print axioms KT3.ParallelTube.toRegularized
+#print axioms KT3.LaurentFamily.ParallelRealization.toRegularized
+#print axioms KT3.LaurentFamily.PartitionRealization.toCoordinates
+#print axioms KT3.LaurentFamily.uniform_of_partition
+#print axioms KT3.cancel_simple_pole
+#print axioms KT3.RegularizedPatch.closed_a
+#print axioms KT3.RegularizedPatch.smooth_B
+#print axioms KT3.RegularizedPatch.formula
+#print axioms KT3.RegularizedPatch.toPartitionOf
+#print axioms KT3.RegularizedPatch.closed_B
+#print axioms KT3.RegularizedPatch.derivative_A
+#print axioms KT3.ResidueStalks.Patch.differential_apply
+#print axioms KT3.ResidueStalks.Patch.differential_transverse
+#print axioms KT3.ResidueStalks.Patch.frames
+#print axioms KT3.ResidueStalks.Patch.at_center
+#print axioms ANNS.ChartTangentMaps.changeEquiv_eq
+#print axioms KT3.ResidueStalks.Patch.read_continuousOn
+#print axioms KT3.ResidueStalks.Patch.differential_continuousOn
+#print axioms KT3.ResidueStalks.Patch.coefficient_continuousOn
+#print axioms KT3.ResidueStalks.Patch.test_continuousOn
+#print axioms KT3.ResidueStalks.Patch.residue_on_tangents
+#print axioms KT3.ResidueStalks.Patch.quotient_on_tangents
+#print axioms KT3.ResidueStalks.Patch.central
+#print axioms KT3.ResidueStalks.Patch.centralTest
+#print axioms KT3.SerreRestriction.PatchFaceRead.differential
+#print axioms KT3.SerreRestriction.PatchFaceRead.numerator
+#print axioms KT3.SerreRestriction.PatchFaceRead.anti
+#print axioms KT3.SerreRestriction.PatchFaceRead.pole_eq
+#print axioms KT3.SerreRestriction.PatchFaceRead.onFace
+#print axioms KT3.ResidueStalks.Patch.numerator_point
+#print axioms KT3.ResidueStalks.Patch.numerator_one
+#print axioms KT3.ResidueStalks.Patch.scalar_point
+#print axioms KT3.ResidueStalks.Patch.image_point
+#print axioms KT3.ResidueStalks.Patch.coefficient_annihilated
+#print axioms KT3.ResidueStalks.Patch.pole_factor
+#print axioms KT3.ResidueStalks.Patch.project_left
+#print axioms KT3.ResidueStalks.recoveredFrame_write
+#print axioms KT3.ResidueStalks.Patch.holGenerator
+#print axioms KT3.ResidueStalks.Patch.generatorRule
+#print axioms KT3.ResidueStalks.Patch.transverse_vector
+#print axioms KT3.ResidueStalks.Patch.horizontal_vector
+#print axioms KT3.ResidueStalks.canonical_pure_apply
+#print axioms KT3.ResidueStalks.pure_at_frame
+#print axioms KT3.Phases.of_sections
+#print axioms KT3.Phases.Vanishes.adjusted
+#print axioms KT3.Phases.Vanishes.real_lifts
+#print axioms KT3.Phases.Vanishes.class_limit
+#print axioms KT3.Normal.swap_reindex
+#print axioms KT3.Normal.Trace.read
+#print axioms KT3.BoundaryCharts.value
+#print axioms KT3.SerreTube.DisplayRead.volumeFactor_pos
+#print axioms KT3.SerreTube.DisplayRead.normalized_apply
+#print axioms KT3.SerreTube.Center.density
+#print axioms KT3.SerreTube.center_density
+#print axioms KT3.SerreRestriction.PolarRead.face
+#print axioms KT3.SerreTube.insert_left
+#print axioms KT3.SerreTube.factor_normal
+#print axioms KT3.SerreTube.quotient_horizontal
+#print axioms KT3.SerreTube.DisplayRead.Chart.numerator_factor
+#print axioms ANNS.BoxFormStokes.Polar.polar_apply
+#print axioms ANNS.BoxFormStokes.Polar.smooth
+#print axioms ANNS.BoxFormStokes.Polar.jac
+#print axioms ANNS.BoxFormStokes.Polar.jac_comp
+#print axioms ANNS.BoxFormStokes.Polar.jac_comp_pos
+#print axioms KT3.SerreRestriction.PolarRead.pole_agrees
+#print axioms KT3.SerreRestriction.pole_extension
+#print axioms KT3.Normal.Trace.positive_raw
+#print axioms KT3.Normal.oriented_circle
+#print axioms KT3.Normal.Trace.exterior_raw
+#print axioms KT3.Normal.Trace.positive_integral
+#print axioms KT3.Normal.Trace.exterior_integral
+#print axioms KT3.Normal.left_sum
+#print axioms KT3.Normal.mixed_scale
+#print axioms KT3.Normal.angular_expansion
+#print axioms KT3.Normal.swap_log
+#print axioms KT3.PoleFrame.simple
+#print axioms KT3.PoleFrame.val_simple
+#print axioms KT3.PoleFrame.coeff_simple
+#print axioms KT3.ResidueStalks.includePole
+#print axioms KT3.ResidueStalks.changeEquation
+#print axioms KT3.ResidueStalks.Adapted.frames
+#print axioms KT3.ResidueStalks.ResidueAtlas.ofFrames
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.ofFrames_unique
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.ofFrames
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.ofFrames_residue
+#print axioms KT3.ResidueStalks.Patch.inverse_continuousOn
+#print axioms KT3.ResidueStalks.Patch.quotient_continuousOn
+#print axioms KT3.ResidueStalks.Patch.divided_continuousOn
+#print axioms KT3.ResidueStalks.Patch.exterior_continuousOn
+#print axioms KT3.ResidueStalks.Patch.interior_continuousOn
+#print axioms KT3.DolbeaultExt.Sequence.primitive_of_class
+#print axioms KT3.DolbeaultExt.Sequence.repair
+#print axioms KT3.Leading.Trace.scaled
+#print axioms KT3.Leading.compare
+#print axioms KT3.LaurentFamily.PositiveFace.charts
+#print axioms KT3.LaurentFamily.ReadsCircle.integral
+#print axioms KT3.Laurent.regular_data
+#print axioms KT3.Laurent.ChartPair.Stage.compatible
+#print axioms KT3.Laurent.ChartPair.Stage.principal_difference
+#print axioms KT3.Laurent.PowerBound.apply_stages
+#print axioms KT3.residue_obstruction
+#print axioms KT3.Laurent.power_bound_reduction
+#print axioms KT3.Primitive.normal_section
+#print axioms KT3.Primitive.all_orders
+#print axioms KT3.Primitive.vanishing
+#print axioms KT3.Primitive.restriction_injective
+#print axioms KT3.PrincipalPart.exterior
+#print axioms KT3.PrincipalPart.constant_term
+#print axioms KT3.PrincipalPart.overlap_bound
+#print axioms KT3.PrincipalPart.inner_to_outer
+#print axioms KT3.LaurentFamily.uniform_of_primitives
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_apply
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_symm
+#print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.positiveAtlas
+#print axioms KT3.ClosedPush.injective_obj
+#print axioms KT3.ClosedPush.bijective_zero
+#print axioms KT3.ClosedPush.bijective
+#print axioms KT3.ClosedPush.acyclic
+#print axioms KT3.ClosedPush.resolution
+#print axioms KT3.ClosedPush.comparison_pull
+#print axioms KT3.Laurent.quotient_disc_bound
+#print axioms KT3.Laurent.quotient_disc_limit
+#print axioms KT3.Laurent.disc_iteratedDeriv_bound
+#print axioms KT3.Laurent.quotient_disc_iteratedDeriv_limit
+#print axioms KT3.Laurent.quotient_disc_multiD_limit
+#print axioms KT3.Laurent.cancel_simple_pole_sum
+#print axioms KT3.Laurent.extend_simple_pole_sum
+#print axioms KT3.Laurent.regular_sum_limit
+#print axioms KT3.Majorant.nonneg_of_mul_one_sub
+#print axioms KT3.Majorant.finite_laurent_le
+#print axioms KT3.Majorant.laurent_majorant
+#print axioms KT3.DolbeaultExt.Sequence.realize_with
+#print axioms KT3.DolbeaultExt.Sequence.realize
+#print axioms KT3.LaurentFamily.RegularizedRealization.toCoordinates
+#print axioms KT3.LaurentFamily.uniform_of_regular
+#print axioms ANNS.EmbeddedBoundary.PositiveAtlas.level_cover
+#print axioms KT3.RegularizedPatch.agree
+#print axioms KT3.RegularizedTube.toChart
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.adjunctionIso
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.adjunctionIso_residue
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.adjoint_isIso
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.residue
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.residue_unique
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.via_unit
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.ofIso
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.ofIso_residue
+#print axioms KT3.ResidueStalks.ScalarRestriction.Matching.ofIso_adjoint
+#print axioms KT3.ResidueStalks.ResidueAtlas.surjective
+#print axioms KT3.ResidueStalks.ResidueAtlas.ker_iff
+#print axioms KT3.ResidueBoundaryLift.Augments.square
+#print axioms KT3.ResidueBoundaryLift.compose_zero
+#print axioms KT3.ResidueBoundaryLift.compared_lift
+#print axioms KT3.Residue.change_variable
+#print axioms KT3.Residue.positive
+#print axioms KT3.ResidueCohomology.exact
+#print axioms KT3.ResidueCohomology.transported
+#print axioms KT3.ResidueCohomology.ofSequence
+#print axioms KT3.LaurentFamily.residueComplex
+#print axioms KT3.LaurentFamily.actual_lift
+#print axioms KT3.ResidueStalks.pole_rank
+#print axioms KT3.ResidueStalks.pole_quotient
+#print axioms KT3.ResidueStalks.ResidueAtlas.adapted
+#print axioms KT3.ResidueStalks.ResidueAtlas.exact_residue
+#print axioms KT3.LaurentFamily.global_exact
+#print axioms KT3.LaurentFamily.global_segment
+#print axioms KT3.LaurentFamily.residue_annihilator
+#print axioms KT3.Normal.Excess.vanish
+#print axioms KT3.Normal.Patch.raw_eq
+#print axioms KT3.Normal.Patch.scaled_zero
+#print axioms KT3.Normal.Patch.continuous_scaled
+#print axioms KT3.Normal.Patch.continuous_regular
+#print axioms KT3.Normal.Patch.regular_zero
+#print axioms KT3.Normal.Patch.residue_limit
+#print axioms KT3.ResidueStalks.LogForm.normal_first
+#print axioms KT3.ResidueStalks.Global.unscaled
+#print axioms KT3.ResidueStalks.Global.df_first
+#print axioms KT3.HodgeRestriction.classes_injective
+#print axioms KT3.HodgeRestriction.classes_range
+#print axioms KT3.HodgeRestriction.unique_lift
+#print axioms KT3.HodgeRestriction.vanishing
+#print axioms KT3.ResidueDuality.boundary_surjective
+#print axioms KT3.ResidueDuality.mem_range_iff
+#print axioms KT3.ResidueDuality.serreY_surjective
+#print axioms KT3.ResidueDuality.range_eq
+#print axioms KT3.HodgeRestriction.testFunctional_hodge
+#print axioms KT3.HodgeRestriction.testFunctional_mem_iff
+#print axioms KT3.HodgeRestriction.residue_range
+#print axioms KT3.HodgeRestriction.residue_inner
+#print axioms KT3.HodgeRestriction.residue_pairing
+#print axioms KT3.HodgeRestriction.residue_representatives
+#print axioms KT3.HodgeRestriction.residue_of_stokes
+#print axioms KT3.ResidueStalks.immersion
+#print axioms KT3.ResidueStalks.Patch.grad_shrink
+#print axioms KT3.ResidueStalks.Patch.transverse_at
+#print axioms KT3.ResidueStalks.Patch.exists_at
+#print axioms KT3.ResidueCohomology.onto_boundary
+#print axioms KT3.ResidueCohomology.residue_segment
+#print axioms KT3.ResidueStalks.stalk_exact
+#print axioms KT3.ResidueStalks.composite
+#print axioms KT3.ResidueStalks.short
+#print axioms KT3.ResidueStalks.Patch.ne
+#print axioms KT3.ResidueStalks.Patch.good
+#print axioms KT3.ResidueStalks.Patch.law
+#print axioms KT3.LaurentFamily.oneForms_injective
+#print axioms KT3.LaurentFamily.LocalRate.locally
+#print axioms KT3.LaurentFamily.LocalRate.exterior
+#print axioms KT3.LaurentFamily.LocalRate.transition_error
+#print axioms KT3.DolbeaultPull.canonical
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.right_apply
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.right_metric
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_apply
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_unique
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_id
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_comp
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_surjective
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_injective
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_metric
+#print axioms KT3.SerreRestriction.integral_of_collar
+#print axioms KT3.SerreRestriction.boundary_pairing
+#print axioms KT3.SerreRestriction.boundary_transpose
+#print axioms KT3.SerreRestriction.exterior_of_scalar
+#print axioms KT3.SerreRestriction.lifts_of_exterior
+#print axioms KT3.SerreRestriction.idealIso
+#print axioms KT3.SerreRestriction.lifts_of_dbar
+#print axioms KT3.SerreRestriction.exact_transpose
+#print axioms KT3.SerreRestriction.duality
+#print axioms KT3.SerreRestriction.exact_of_scaled
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Excision.limit
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.compare_onto
+#print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.exact_of_onto
+#print axioms KT3.StructureDual.anti_surjective
+#print axioms KT3.StructureDual.integral_pairing
+#print axioms KT3.StructureDual.normalized
+#print axioms KT3.SerreRestriction.transpose_apply
+#print axioms KT3.SerreRestriction.onto
+#print axioms KT3.SerreRestriction.transpose_zero
+#print axioms KT3.SerreRestriction.dol_eq
+#print axioms KT3.SerreRestriction.transpose_iff_integral
+#print axioms KT3.SerreTube.stokes
+#print axioms KT3.SerreTube.exhausts
+#print axioms KT3.SerreTube.factor_ne
+#print axioms KT3.SerreTube.residue
+#print axioms KT3.SerreTube.integral
+#print axioms KT3.ResidueStalks.Patch.transverse_near
+#print axioms KT3.SerreRestriction.select_sphere_patches
+#print axioms KT3.SerreRestriction.small_sphere_patches
+#print axioms ANNS.SmoothBall.exists_cutoff
+#print axioms ANNS.SmoothBall.exists_extension
+#print axioms ANNS.GreeneWu.smooth_embedding_of_derivative
+#print axioms KT3.DolbeaultComplex.continuousAt_banach_inverse
+#print axioms KT3.DolbeaultComplex.banach_inverse
+#print axioms KT3.DolbeaultComplex.continuous_flat_laplacian
+#print axioms KT3.DolbeaultComplex.SobolevModel.invertible_zero
+#print axioms KT3.DolbeaultComplex.SobolevModel.smooth_green
+#print axioms KT3.DolbeaultComplex.SobolevModel.continuous_green
+#print axioms KT3.DolbeaultComplex.local_green_of_sobolev
+#print axioms KT3.DolbeaultComplex.deformation_sobolev
+#print axioms KT3.DolbeaultComplex.continuous_flat_adjoint
+#print axioms KT3.DolbeaultComplex.deformation_flat
+#print axioms KT3.Laurent.ChartPair.right_coordinate
+#print axioms KT3.Laurent.ChartPair.Stage.approximation
+#print axioms KT3.Laurent.analytic_of_smooth_germ
+#print axioms KT3.Laurent.UniformEstimate.solution
+#print axioms KT3.Step2Flat.left_apply
+#print axioms KT3.Step2Flat.left_square
+#print axioms KT3.Step2Flat.d_left_closed
+#print axioms KT3.Step2Flat.covariant_square
+#print axioms KT3.Step2Flat.covariant_closed_extension
+#print axioms KT3.Step2Flat.covariant_partition
+#print axioms KT3.Step2Flat.partition_closed_extension
+#print axioms KT3.Step2Flat.nabla_square
+#print axioms KT3.Step2Flat.nabla_closed_extension
+#print axioms KT3.Step2Weight.localLimit_of_disc
+#print axioms KT3.Step2Weight.product_limit
+#print axioms KT3.Step2Weight.boundary_limit
+#print axioms KT3.Step2Weight.bulk_limit
+#print axioms KT3.step2_smooth_factor
+#print axioms KT3.step2_deformed_factors
+#print axioms KT3.Step2Data.limitA
+#print axioms KT3.Step2Data.limitB
+#print axioms KT3.Step2Data.moving_limits
+#print axioms KT3.Step2Data.limits
+#print axioms KT3.LaurentFamily.vanishings_and_segment
+#print axioms KT3.LaurentFamily.normalized_classes
+#print axioms KT3.boundary_exact_zero
+#print axioms KT3.TubeIntegrals.of_anns
+#print axioms KT3.bulk_vanishes
+#print axioms KT3.boundary_equation
+#print axioms KT3.bulk_equation
+#print axioms KT3.wedgeOne
+#print axioms KT3.TubeStokes.of_forms
+#print axioms KT3.TubeStokes.balance
+#print axioms KT3.TubeStokes.normalized_balance
+#print axioms KT3.TubeStokes.boundary_zero
+#print axioms KT3.boundary_residue_value
+#print axioms KT3.OrthogonalLimit.boundary_zero
+#print axioms KT3.OrthogonalLimit.stokes_contradiction
+#print axioms KT3.StructureDual.nondeg
+#print axioms KT3.DolbeaultExt.pull_left
+#print axioms KT3.DolbeaultExt.pull_right
+#print axioms KT3.DolbeaultExt.Extension.commutes
+#print axioms KT3.DolbeaultExt.Extension.extends_map
+#print axioms KT3.DolbeaultExt.Extension.unique
+#print axioms KT3.DolbeaultExt.Extension.at_section
+#print axioms KT3.DolbeaultExt.Extension.shrink
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.pack_unpack
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.unpack_pack
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_dbar
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_zero
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_wedge
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_hol_first
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_hol_drop
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_hol_same
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_hol_succ
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_dz_same
+#print axioms ANNS.ChapterIII.Bidegree.WithFrame.TopSlot.send_dz_succ
+#print axioms KT3.LaurentFamily.uniform_of_transverse
+#print axioms KT3.DolbeaultExt.Extension.on_wedge
+#print axioms KT3.LaurentFamily.Transverse.trace_wedge
+#print axioms KT3.LaurentFamily.Transverse.factor
+#print axioms KT3.LaurentFamily.Transverse.smooth_point
+#print axioms KT3.LaurentFamily.Transverse.residue_pairing
+#print axioms KT3.LaurentFamily.Transverse.residue_transpose
+#print axioms KT3.LaurentFamily.Transverse.cohomologyDuality
+#print axioms KT3.LaurentFamily.Transverse.trace_project
+#print axioms KT3.LaurentFamily.Transverse.normalized_sheaf_residue
+#print axioms KT3.LaurentFamily.Transverse.normalized_trace
+#print axioms KT3.Laurent.UniformEstimate.tail_bound
+#print axioms KT3.Laurent.UniformEstimate.inverse_sub_finite_pow
+#print axioms KT3.Laurent.UniformEstimate.inverse_sub_finite
+#print axioms KT3.coordinate_wedgeOne
+#print axioms KT3.transport_covariant
+#print axioms KT3.PartitionPatch.closed_B
+#print axioms KT3.PartitionPatch.derivative_A
+#print axioms KT3.ChartTube.toFixed
+#print axioms KT3.dc_skew
+#print axioms KT3.dc_pull
+#print axioms KT3.dc_closed
+#print axioms KT3.segment_primitive
+#print axioms KT3.TubeFrame.unit_ε
+#print axioms KT3.TubeFrame.flat
+#print axioms KT3.TubeFrame.frame
+#print axioms KT3.TubeFrame.normal_transport
+#print axioms KT3.TubeFrame.transition
+#print axioms KT3.potential_limit
+#print axioms KT3.phase_potential_limit
+#print axioms KT3.FrameEvaluation.limit
+#print axioms KT3.Step2Weight.of_parallel
+#print axioms KT3.fixed_zero
+#print axioms KT3.zero_at_small_radii
+#print axioms KT3.pair_zero
+#print axioms KT3.tube_data
+#print axioms KT3.DolbeaultExt.expand
+#print axioms KT3.DolbeaultExt.coefficient_unique
+#print axioms KT3.DolbeaultExt.FormMap.Extends.composite
+#print axioms KT3.DolbeaultExt.Sequence.ofExtends
+#print axioms KT3.DolbeaultExt.FormMap.Extends
+#print axioms KT3.DolbeaultExt.FormMap.Extends.onHolomorphic
+#print axioms KT3.DolbeaultExt.twistKernel
+#print axioms KT3.DolbeaultExt.encodeTwist_res
+#print axioms KT3.DolbeaultExt.encodeTwist_smul
+#print axioms KT3.DolbeaultExt.exists_generator
+#print axioms KT3.DolbeaultExt.generator_point
+#print axioms KT3.SerreRestriction.ReadingFrames.included_point
+#print axioms KT3.SerreRestriction.ReadingFrames.inclusion
+#print axioms KT3.SerreRestriction.ReadingFrames.dual_inclusion
+#print axioms KT3.DolbeaultExt.send_value
+#print axioms KT3.DolbeaultExt.send_section
+#print axioms KT3.DolbeaultExt.dualValue_apply
+#print axioms KT3.DolbeaultExt.encodeTwist_pure
+#print axioms KT3.DolbeaultExt.canonical_pure
+#print axioms KT3.FlatLocal.Weight.separate
+#print axioms KT3.FlatLocal.Tests.adjoint
+#print axioms KT3.TwistedFrames.ofTests
+#print axioms KT3.FlatTwist.twisted
+#print axioms KT3.FlatTwist.adjoint_variation
+#print axioms KT3.FlatTwist.continuous_mixed
+#print axioms KT3.L2Pairing.continuous_adjoint
+#print axioms KT3.AnnsElliptic.continuous_pair
+#print axioms KT3.TwistedFrames.continuous_sobolev
+#print axioms KT3.TwistedFrames.family
+#print axioms KT3.LaurentFamily.formLift_eq
+#print axioms KT3.LaurentFamily.poleParameter
+#print axioms KT3.LaurentFamily.uniform_of_twisted_frames
+#print axioms KT3.FlatLocal.antiPart_ne
+#print axioms KT3.FlatLocal.anti_primitive
+#print axioms KT3.FlatLocal.ExteriorRead.exact
+#print axioms KT3.FlatLocal.Model.ofExterior
+#print axioms KT3.AntiParameter.section_closed
+#print axioms KT3.AntiParameter.section_class
+#print axioms KT3.AntiParameter.ofKahler
+#print axioms KT3.NativeDolbeault.middle_pair
+#print axioms KT3.NativeDolbeault.stage_continuous
+#print axioms KT3.NativeDolbeault.complex
+#print axioms KT3.NativeDolbeault.read
+#print axioms KT3.TwistedFrames.pde_map
+#print axioms KT3.TwistedFrames.pde_symbol
+#print axioms KT3.TwistedFrames.elliptic
+#print axioms KT3.TwistedFrames.serreFamily
+#print axioms KT3.TwistedFrames.deform
+#print axioms KT3.AntiParameter.stepOne
+#print axioms KT3.FlatLocal.Model.fixed_principal
+#print axioms KT3.FlatLocal.Model.principal_kernel
+#print axioms KT3.AntiParameter.wedge
+#print axioms KT3.AntiParameter.wedge_closed
+#print axioms KT3.AntiParameter.wedge_square
+#print axioms KT3.AntiParameter.twist
+#print axioms KT3.deformed_tube
+#print axioms KT3.LaurentFamily.uniform_of_charts
+#print axioms KT3.LaurentFamily.uniform_of_exact
+#print axioms KT3.SerreRestriction.NormalCover.choose
+#print axioms KT3.SerreRestriction.NormalCover.neighborhood
+#print axioms KT3.SerreRestriction.NormalCover.frame
+#print axioms KT3.Laurent.transition_limit
+#print axioms KT3.Laurent.Linked.equal_norm
+#print axioms KT3.Laurent.unit_constants
+#print axioms KT3.Laurent.rotate_limit
+#print axioms KT3.IdealSequence.mem
+#print axioms KT3.IdealSequence.kernelIso
+#print axioms KT3.IdealSequence.defining_zero
+#print axioms KT3.ResidueStalks.VolumeFrame.balance
+#print axioms KT3.ResidueStalks.VolumeFrame.top_change
+#print axioms KT3.ResidueStalks.VolumeFrame.topPoint_eq

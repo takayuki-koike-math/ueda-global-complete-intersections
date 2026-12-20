@@ -9,6 +9,9 @@ The principal target is Proposition 4.1. The proof of the uniform estimate in [M
 - [PatchRule](lean/PatchRule.lean) derives the residue of the local generator with the differential of the defining equation in the first slot.
 - [MetricExponential](lean/MetricExponential.lean) gives local smooth normal coordinates over a uniform disk. [MetricSides](lean/MetricSides.lean) identifies the two Stokes boundaries.
 - [MetricTubes](lean/MetricTubes.lean) and [MetricCircle](lean/MetricCircle.lean) specify the data required for the integral comparisons.
+- [NormalCover](lean/UniformOriented.lean) constructs finitely many positive normal panels with a uniform radius. [MetricOrientation](lean/MetricOrientation.lean) controls the polar Jacobian on each panel.
+- [CompactField](lean/CompactField.lean) builds a local field on a compact piece given the first normal jet and the horizontal velocities. [MovingIntegral](lean/MovingIntegral.lean) proves signed integral limits for the local pole coefficients.
+- Global comparison of the panels, the integral formulas for the ambient forms and the realization of the twisted family remain open.
 - [Audit](Audit.lean) lists the compiled modules and the declarations checked for axioms.
 
 ## Checking the proofs

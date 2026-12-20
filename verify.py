@@ -11,7 +11,7 @@ from graphlib import TopologicalSorter
 
 root = Path(__file__).resolve().parent
 src = root / "lean"
-sources = {p.stem: p for p in sorted(src.glob("*.lean"))}
+sources = {p.stem: p for p in sorted(src.glob("*.lean"), key=lambda p: p.stem)}
 graph, checks, hashes = {}, [], []
 for name, path in sources.items():
     text = path.read_text(encoding="utf-8")
