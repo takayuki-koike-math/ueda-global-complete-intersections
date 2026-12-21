@@ -1,37 +1,53 @@
-# Ueda theory and global complete intersections
+# Ueda-type linearization of global complete intersections in compact Kähler manifolds
 
-This repository contains a Lean 4 formalization in progress. It is private during development. The manuscript, research notes and build caches are kept separately.
+This repository contains supplementary Lean 4 code for the manuscript *Ueda-type linearization of global complete intersections in compact Kähler manifolds* by Takayuki Koike and Masakazu Takakura. The manuscript is the primary reference for the mathematics. The repository is private while the formalization is in progress.
 
-## Mathematical status
+OpenAI Codex generated the Lean code from the manuscript and the author's guidance. ChatGPT and Codex helped prepare the documentation. The checks below concern the formal statements. Their correspondence with the manuscript requires mathematical review.
 
-The principal target is Proposition 4.1. The conditional theorem [uniform_of_native_equations](lean/NativeGermEstimate.lean) uses the ANNS Dolbeault complex with its integral pairings. It constructs local potentials on coordinate balls, the tube atlas from fixed holomorphic data and the two zero-order adjoints. It applies the [previous convergence argument](lean/AxisEstimate.lean) through the [Stokes and Serre comparison](lean/CompactStokes.lean).
+## From the manuscript to the code
 
-- [PatchRule](lean/PatchRule.lean) derives the residue of the local generator with the differential of the defining equation in the first slot.
-- [MetricExponential](lean/MetricExponential.lean) gives local smooth normal coordinates over a uniform disk. [MetricSides](lean/MetricSides.lean) identifies the two Stokes boundaries.
-- [MetricTubes](lean/MetricTubes.lean) and [MetricCircle](lean/MetricCircle.lean) specify the data required for the integral comparisons.
-- [NormalCover](lean/UniformOriented.lean) constructs finitely many positive normal panels with a uniform radius. [MetricOrientation](lean/MetricOrientation.lean) controls the polar Jacobian on each panel.
-- [ComplexSlope](lean/ComplexSlope.lean) and [SlopeNonzero](lean/SlopeNonzero.lean) prove that the first normal derivative of a local equation is complex-linear and nonzero. [LinearCover](lean/LinearCover.lean) supplies real-linear frames, and [NormalCocycle](lean/NormalCocycle.lean) computes their unitary transitions.
-- [PanelEvaluation](lean/PanelEvaluation.lean) derives the horizontal and angular vectors with the volume normalization. [PanelSphere](lean/PanelSphere.lean) parametrizes the metric boundary using disjoint measurable pieces of compact panels. [PanelOneForm](lean/PanelOneForm.lean) gives the signed limits with the Hodge volume on the base.
-- [MetricBoundaryLimits](lean/MetricBoundaryLimits.lean) combines the two signed limits for a common geometric choice of charts, partition and radius.
-- [PanelCurrents](lean/PanelCurrents.lean) identifies the intrinsic boundary currents for both orientations. [PanelStokes](lean/PanelStokes.lean) evaluates them on the polar forms and applies Stokes. [PanelCancel](lean/PanelCancel.lean) gives cancellation on a common test.
-- [PanelSheafResidue](lean/PanelSheafResidue.lean) identifies the exterior center with the pairing of the sheaf residue. [PanelExteriorBulk](lean/PanelExteriorBulk.lean) computes the corresponding volume integral on the complement of the tube. [PanelTranspose](lean/PanelTranspose.lean) proves that the connecting map is the Serre transpose of restriction multiplied by $(-2\pi i)(-1)^q$. [PanelNormalization](lean/PanelNormalization.lean) constructs normalized residue representatives.
-- [PanelProjectedTest](lean/PanelProjectedTest.lean) and [PanelMixedLimit](lean/PanelMixedLimit.lean) handle the projected test at the zero section, including vanishing of the holomorphic term. [PanelStepThree](lean/PanelStepThree.lean) derives the contradiction given the fixed-radius input. [PanelTubeData](lean/PanelTubeData.lean) derives that input from regularized forms and a coefficient model.
-- [ProjectionMixed](lean/ProjectionMixed.lean) constructs the real-linear connection form by pullback and cutoff and proves its restriction at the zero section. [ProjectedFamily](lean/ProjectedFamily.lean) constructs parallel frames on a common ball. [StepTwoWeights](lean/StepTwoWeights.lean) supplies a partition and local balls for small tubes.
-- [PoleTwistedNumerator](lean/PoleTwistedNumerator.lean) and [PoleNumeratorDegree](lean/PoleNumeratorDegree.lean) derive the covariant equation and full holomorphic degree of the actual local numerator. [RotatedParallel](lean/RotatedParallel.lean) uses the normalized Laurent coefficients.
-- [PointedFrames](lean/PointedFrames.lean) propagates an initial phase match across a connected overlap. [RegularizedGluing](lean/RegularizedGluing.lean) extends the derivative comparison by density. [RegularizedCutoff](lean/RegularizedCutoff.lean) constructs tests preserving the boundary germ of the primitive and the germ of its regularized derivative throughout the closed tube.
-- [RotatedSequence](lean/RotatedSequence.lean) uses the same subsequence and twisted representatives as the analytic argument. [ParallelPatchLimits](lean/ParallelPatchLimits.lean) and [ParallelFamily](lean/ParallelFamily.lean) prove local convergence results.
-- [ScalarDegreeSign](lean/ScalarDegreeSign.lean) tracks the sign of the degree-one comparison. [LinearTurns](lean/LinearTurns.lean) extends real potentials from a basis. [PhaseAlignment](lean/PhaseAlignment.lean) normalizes the sequence over a connected cover. [AxisFrames](lean/AxisFrames.lean) proves overlap agreement from the differential equation on connected slices.
-- [OpenWindows](lean/OpenWindows.lean) constructs the compact sets used for the estimates from open charts and transverse coordinates. [PoleCompactLimit](lean/PoleCompactLimit.lean) obtains uniform convergence of numerators from point evaluations. [NativeAxis](lean/NativeAxis.lean) applies this to the ANNS form topology.
-- [AxisFormLimits](lean/AxisFormLimits.lean) treats the boundary primitive away from the pole and the regularized derivative on the closed tube. [BoundaryLimit](lean/BoundaryLimit.lean) and [BulkLimit](lean/BulkLimit.lean) pass from these local estimates to the two integrals at fixed radius.
-- [RealPotentialAdmissible](lean/RealPotentialAdmissible.lean) produces real primitives by integration in a convex chart. [DescentMixed](lean/DescentMixed.lean) verifies both the Čech and Dolbeault equations. [AxisConnection](lean/AxisConnection.lean) identifies the pulled-back connection on the divisor.
-- [NormalRay](lean/NormalRay.lean) and [NormalCylinder](lean/NormalCylinder.lean) give a neighborhood basis compatible with radial contraction. [BandFrame](lean/BandFrame.lean), [BandAtlas](lean/BandAtlas.lean) and [BandSupply](lean/BandSupply.lean) assemble charts on a common neighborhood from [fixed local data](lean/LaurentGerm.lean).
-- [StarWedgeAdjoint](lean/StarWedgeAdjoint.lean) constructs the smooth adjoint of left wedge by a scalar (0,1)-form in every admissible bidegree. [NativePairings](lean/NativePairings.lean) and [NativeTwist](lean/NativeTwist.lean) apply it to the three stages of the ANNS complex. [AnnsElliptic](lean/AnnsElliptic.lean) uses elliptic regularity and orthogonal decomposition from ANNS I §8.
-- Remaining inputs include a finite cover with convex coordinate images, the holomorphic germs of the equations and overlap quotients, cotangent charts and the assumption excluding flat extensions. The analytic inputs include the identification of middle-degree forms with smooth bundle sections, local coordinate formulas for the twisted operators and the equality of the Sobolev and integral pairings.
-- [Audit](Audit.lean) lists the compiled modules and the declarations checked for axioms.
+**The current target is Proposition 4.1.** A meromorphic section in a flat frame has a Laurent principal part $P_j$ and a constant term $h_j$. When the differences on overlaps vanish to first order along the divisor, the goal is an estimate
 
-## Checking the proofs
+$$
+\|h\|_{\mathcal U}\le C\,\|P\|_{\mathcal U\times S^1_\rho}
+$$
 
-Use the Lean version in `lean-toolchain` and Python 3.10 or later. The verifier uses prebuilt dependencies. Provide the directories containing their compiled module trees in `LEAN_PATH`, including the transitive packages of mathlib. It makes no downloads.
+with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and every positive pole order. The [current theorem](lean/AllSections.lean) establishes the bound **conditionally** for all flat cocycles and meromorphic data in the formal model. [Remaining mathematical inputs](#mathematical-inputs) · [Manuscript mapping](MANUSCRIPT_MAPPING.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
+
+| Manuscript | What the code establishes | Lean source |
+| --- | --- | --- |
+| §4, Laurent expansion | Normal division recovers the coefficients and the positive-order remainder from the holomorphic numerator. | [LaurentDivideChart](lean/LaurentDivideChart.lean) · [LaurentDivideSections](lean/LaurentDivideSections.lean) |
+| Step 1, twisted forms | Local frames identify smooth sections with bundle-valued forms and determine the metric and the integral pairing. | [SobolevForms](lean/SobolevForms.lean) · [SobolevMatchMetric](lean/SobolevMatchMetric.lean) |
+| Step 2, regularization | The order-one overlap bound gives a holomorphic difference quotient. The given local equation becomes a transverse coordinate. | [AmbientQuotient](lean/AmbientQuotient.lean) · [IdealSubmersion](lean/IdealSubmersion.lean) · [DivisorGerm](lean/DivisorGerm.lean) |
+| Step 3, contradiction | Stokes' theorem and the residue pairing compare the two limits on a fixed tube. | [AxisFormLimits](lean/AxisFormLimits.lean) · [CompactStokes](lean/CompactStokes.lean) |
+| Proposition 4.1 | The conditional estimate combines these steps for a family of Laurent coefficients. | [AllSections](lean/AllSections.lean) |
+
+After compiling the modules, add their output directory to `LEAN_PATH` and inspect the assumptions of the theorem with
+
+```lean
+import AllSections
+
+#check KT3.LaurentFamily.uniform_all_sections
+#print axioms KT3.LaurentFamily.uniform_all_sections
+```
+
+For the precise quantifiers, [`ProductCover.Bound`](lean/ProductInput.lean) takes the two constants as parameters. A datum then specifies a cocycle of nonzero class, a positive pole cap and local meromorphic sections. The premise `CircleBound` permits any nonnegative upper bound on the principal parts on the circle.
+
+## Mathematical inputs
+
+The proof uses the elliptic estimates, regularity and orthogonal decomposition of [ANNS](https://github.com/takayuki-koike-math/anns-lean) Chapter I §8, the Dolbeault complex and integral pairings of Chapter III, and the Riemann extension theorem in the Oka library.
+
+The theorem retains the manuscript’s nonextension condition. It constructs the [family of all local data](lean/ProductFamily.lean) from [meromorphic sections](lean/ProductInput.lean) in adapted charts. This includes the common transverse radii and the identification of the Laurent coefficients. The proof still assumes the geometric realization of the charts and ideal frames, the cotangent formulas, the bundle frames and the local operator formulas. The [proof map](MANUSCRIPT_MAPPING.md) distinguishes these hypotheses from the constructions already checked.
+
+## Reproducing the checks
+
+Use Python 3.10 or later. The following command checks the source hashes and audit list without downloading dependencies.
+
+```sh
+python3 verify.py --check
+```
+
+To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [lean-toolchain](lean-toolchain). Set `LEAN_PATH` to the prebuilt module trees of the libraries below and their transitive dependencies. The verifier expects those libraries to be installed separately.
 
 | Library | Reference version |
 | --- | --- |
@@ -39,6 +55,27 @@ Use the Lean version in `lean-toolchain` and Python 3.10 or later. The verifier 
 | [SiegelMajorant and UedaTypeLinearization](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/tree/93f9337745c16a3e8a3b735a3163d0e5160443fc/LeanProjects) | Round 84 |
 | [mathlib](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8) | ANNS dependency revision |
 
-Run `python3 verify.py --check` to check the source inventory and audit list without Lean. Run `python3 verify.py` to compile the modules serially in dependency order and check every axiom report. The build goes to `.build/`. The optional `LEAN` environment variable selects the Lean executable. This is a source checkpoint with a separate dependency setup. A self-contained Lake distribution is still pending.
+```sh
+python3 verify.py
+```
 
-The axiom audit allows only `propext`, `Classical.choice` and `Quot.sound`. It is a consistency check on the proof files. In particular, conditional results retain all mathematical hypotheses shown in their statements.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **576 modules** and verified **1,801 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+## Manuscript checksums
+
+These SHA-256 digests identify the v5 files used for this checkpoint. The manuscript files are kept separately.
+
+| File | SHA-256 |
+| --- | --- |
+| Manuscript PDF | `b73723186094e6724cbe7315349a5e4b68ab93c3a05f7671b0a865ee60cf62f8` |
+| TeX source | `1878d157377d354cf2c440fb2194a30f2647ec379ddc0f9fdd38f4005eca4715` |
+
+## Funding
+
+The manuscript acknowledges support for Takayuki Koike from JSPS KAKENHI Grant Number JP23K03119 and for Masakazu Takakura from JST SPRING, Japan Grant Number JPMJSP2156.
+
+The Lean formalization also acknowledges support from MEXT Supporting Pioneering Research through AI for 1,000 Discovery challenges Program (SPReAD) Japan Grant Number JPMXP1726263378.
+
+## License
+
+The original Lean and Python source files in this repository are licensed under the [Apache License, Version 2.0](LICENSE). External dependencies retain their respective licenses.
