@@ -5,6 +5,8 @@ import AdaptedPrimitives
 import AdjunctionVolume
 import AdjunctionVolumeChart
 import AllSections
+import AmbientIdeal
+import AmbientIdealCoordinates
 import AmbientQuotient
 import AnalyticTail
 import AngularInterval
@@ -19,6 +21,13 @@ import AxisDet
 import AxisEstimate
 import AxisFormLimits
 import AxisFrames
+import AxisIdeal
+import AxisIdealDiscs
+import AxisIdealDiscsTube
+import AxisIdealImmersion
+import AxisIdealOrder
+import AxisIdealOrderCorrection
+import AxisIdealOrderFactor
 import AxisLocalCover
 import AxisRestriction
 import AxisRestrictionHol
@@ -70,6 +79,10 @@ import ComplexNormalEmbedding
 import ComplexSlope
 import ContinuousTransition
 import Convergence
+import CoordinateChoice
+import CoordinateNested
+import CoordinateWindow
+import Coordinates23
 import CotangentCharts
 import CotangentClosed
 import CotangentEncoding
@@ -168,6 +181,13 @@ import FlatExtensionProduct
 import FlatExtensionRadius
 import FlatExtensionTube
 import FlatGerm
+import FlatIdeal
+import FlatIdealAdapted
+import FlatIdealChange
+import FlatIdealConormal
+import FlatIdealLift
+import FlatIdealRestrict
+import FlatIdealUnit
 import FlatLineExtension
 import FlatPicardPull
 import FlatPower
@@ -220,11 +240,17 @@ import HolomorphicCoefficient
 import HorizontalEstimate
 import HorizontalField
 import HypersurfaceGradient
+import IdealAmbientPhase
 import IdealDuality
 import IdealFrameGradient
+import IdealOverlapRadii
+import IdealProduct
+import IdealProductClosure
 import IdealRank
+import IdealSelection
 import IdealSequence
 import IdealSubmersion
+import IdealWindow
 import ImageComparison
 import InducedLocal
 import InducedMetric
@@ -520,6 +546,7 @@ import Proposition41
 import Proposition41Bundles
 import Proposition41Framed
 import Proposition41Geometric
+import Proposition41Intrinsic
 import PurePositiveAtlas
 import PushCohomology
 import PushResolution
@@ -677,6 +704,10 @@ import VolumePoint
 #print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Adjunction.Volume.density_good
 #print axioms ANNS.ChapterIII.ComplexGeometry.AnalyticGeometry.Adjunction.Volume.density_change
 #print axioms KT3.LaurentFamily.uniform_all_sections
+#print axioms KT3.LocalChoice.ambient_source
+#print axioms KT3.LocalChoice.ambient_chart
+#print axioms KT3.LocalChoice.vector_chart
+#print axioms KT3.LocalChoice.scalar_chart
 #print axioms KT3.SerreRestriction.StepTwo.DivisorSystem.quotient_at
 #print axioms KT3.SerreRestriction.StepTwo.DivisorSystem.glue_at
 #print axioms KT3.Gluing.AnalyticPolynomial.eval_dvd
@@ -729,6 +760,23 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.at_axis
 #print axioms KT3.SerreRestriction.StepTwo.match_of_axis
 #print axioms KT3.SerreRestriction.StepTwo.AxisAtlas.pointed
+#print axioms KT3.LocalChoice.axisChart_full
+#print axioms KT3.LocalChoice.axisChart
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.OverlapDiscs.mono
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.overlap_discs
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.product_ray
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.Extension.ratio_center
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.Extension.mixed_tube
+#print axioms KT3.LocalChoice.projected_deriv
+#print axioms KT3.LocalChoice.immersion_axis
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.order_of_normalized
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.normalized_iff_order
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.unique_order
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.correction_at
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.firstOrder_of_unit
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.firstOrder_iff_unit
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.quadratic_at
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.divides_at
 #print axioms KT3.SerreRestriction.StepTwo.RawSequence.window_at_axis
 #print axioms KT3.SerreRestriction.StepTwo.axis_smooth
 #print axioms KT3.SerreRestriction.StepTwo.mixed_axis
@@ -854,6 +902,24 @@ import VolumePoint
 #print axioms KT3.Laurent.UniformEstimate.uniform_radius
 #print axioms KT3.Laurent.UniformEstimate.operator_inverse
 #print axioms KT3.Laurent.UniformEstimate.scalar_inverse
+#print axioms KT3.CoordinateChoice.radius
+#print axioms KT3.CoordinateChoice.patch_mem
+#print axioms KT3.CoordinateChoice.patch_image
+#print axioms KT3.CoordinateChoice.patch_closure
+#print axioms KT3.CoordinateChoice.box_closed
+#print axioms KT3.CoordinateChoice.on_branch
+#print axioms KT3.CoordinateChoice.Window.center_inner
+#print axioms KT3.CoordinateChoice.Window.image_base
+#print axioms KT3.CoordinateChoice.Window.closed_inner
+#print axioms KT3.CoordinateChoice.Window.closed_base
+#print axioms KT3.CoordinateChoice.Window.closed_product
+#print axioms KT3.CoordinateChoice.Window.image_outer
+#print axioms KT3.CoordinateChoice.Window.closed_outer
+#print axioms KT3.CoordinateChoice.Window.footprint
+#print axioms KT3.CoordinateChoice.window
+#print axioms KT3.CoordinateChoice.finite_selection
+#print axioms KT3.LocalChoice.Selection.equations
+#print axioms KT3.LocalChoice.coordinates_2_3
 #print axioms KT3.LaurentFamily.CotangentCharts.toFormCharts
 #print axioms KT3.Covectors.real_value
 #print axioms KT3.Covectors.real_closed
@@ -1120,6 +1186,27 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.projection_on_tube
 #print axioms KT3.flat_germ_of_cofinal_orders
 #print axioms KT3.flat_germ
+#print axioms KT3.FlatIdeal.conormal
+#print axioms KT3.FlatIdeal.choose
+#print axioms KT3.FlatIdeal.adapted
+#print axioms KT3.FlatIdeal.unit
+#print axioms KT3.FlatIdeal.ambient
+#print axioms KT3.FlatIdeal.ambient_of_flat
+#print axioms KT3.FlatIdeal.prescribed
+#print axioms KT3.FlatIdeal.narrow
+#print axioms KT3.FlatIdeal.same
+#print axioms KT3.FlatIdeal.matched
+#print axioms KT3.IntrinsicNormal.conormalFrame
+#print axioms KT3.IntrinsicNormal.conormal_eq
+#print axioms KT3.IntrinsicNormal.conormal_good
+#print axioms KT3.IntrinsicNormal.conormal_project
+#print axioms KT3.IntrinsicNormal.conormal_change
+#print axioms KT3.FlatIdeal.along_coeff
+#print axioms KT3.FlatIdeal.liftFrame
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.inherit_unit
+#print axioms KT3.FlatIdeal.small
+#print axioms KT3.FlatIdeal.unit_near
+#print axioms KT3.FlatIdeal.liftUnit
 #print axioms KT3.FlatPicard.extend
 #print axioms KT3.FlatPicard.Parallel.picard
 #print axioms KT3.FlatPicard.Parallel.transition
@@ -1313,24 +1400,52 @@ import VolumePoint
 #print axioms KT3.IdealSequence.parameter_grad
 #print axioms KT3.IdealSequence.lifted_parameters
 #print axioms KT3.IdealSequence.equation_grad
+#print axioms KT3.LocalChoice.Selection.connected
+#print axioms KT3.LocalChoice.Selection.extend_phases
+#print axioms KT3.LocalChoice.Selection.phase_local
+#print axioms KT3.LocalChoice.Selection.correction_good
+#print axioms KT3.LocalChoice.Selection.correction_zero
+#print axioms KT3.LocalChoice.Selection.coordinate_identity
 #print axioms KT3.IdealSequence.vanishings
 #print axioms KT3.IdealSequence.eqn_span
 #print axioms KT3.IdealSequence.grad_ne
 #print axioms KT3.IdealSequence.zero
 #print axioms KT3.IdealSequence.zero_eventually
 #print axioms KT3.IdealSequence.op_eq
+#print axioms KT3.LocalChoice.Selection.phases
+#print axioms KT3.LocalChoice.Selection.quadratic
+#print axioms KT3.LocalChoice.Selection.radii
+#print axioms KT3.LocalChoice.Selection.split_image
+#print axioms KT3.LocalChoice.Selection.product
+#print axioms KT3.LocalChoice.Selection.extension
+#print axioms KT3.LocalChoice.Selection.hasProducts
+#print axioms KT3.LocalChoice.Selection.unitFrames
+#print axioms KT3.LocalChoice.Selection.firstOrder
+#print axioms KT3.LocalChoice.Selection.center_zero
+#print axioms KT3.LocalChoice.Selection.base_centered
+#print axioms KT3.LocalChoice.Selection.inner_centered
+#print axioms KT3.LocalChoice.Selection.closure_inside
+#print axioms KT3.LocalChoice.Selection.closed_image
+#print axioms KT3.LocalChoice.Selection.closed_base
+#print axioms KT3.LocalChoice.Selection.larger_equation
+#print axioms KT3.LocalChoice.Selection.convex
 #print axioms KT3.IdealSequence.imageIso
 #print axioms KT3.IdealSequence.image_germ_dimension
 #print axioms KT3.IdealSequence.image_hypersurface
 #print axioms KT3.IdealSequence.local_generator
 #print axioms KT3.IdealSequence.rank_of_local_dimension
 #print axioms KT3.IdealSequence.rank_one
+#print axioms KT3.LocalChoice.select
+#print axioms KT3.LocalChoice.Selection.cover_inner
+#print axioms KT3.LocalChoice.Selection.inside
+#print axioms KT3.LocalChoice.Selection.cover
 #print axioms KT3.IdealSequence.short
 #print axioms KT3.IdealSequence.global
 #print axioms KT3.IdealSequence.boundary_zero
 #print axioms KT3.IdealSequence.ideal_zero
 #print axioms KT3.SerreRestriction.StepTwo.chart_grad
 #print axioms KT3.SerreRestriction.StepTwo.transverse_frame
+#print axioms KT3.LocalChoice.data_at
 #print axioms KT3.ImageComparison.scalars
 #print axioms KT3.ImageComparison.respects
 #print axioms KT3.ImageComparison.comparison
@@ -2270,6 +2385,9 @@ import VolumePoint
 #print axioms KT3.LaurentFamily.Supremum.estimate
 #print axioms KT3.LaurentFamily.proposition_4_1
 #print axioms KT3.LaurentFamily.proposition_4_1_geometric
+#print axioms KT3.LaurentFamily.estimate_on_selection
+#print axioms KT3.LaurentFamily.proposition_4_1_within
+#print axioms KT3.LaurentFamily.proposition_4_1_intrinsic
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_apply
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_symm
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.positiveAtlas

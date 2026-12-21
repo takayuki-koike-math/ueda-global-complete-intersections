@@ -4,6 +4,8 @@
 
 ## どの定理を見るか
 
+[proposition_4_1_intrinsic](lean/Proposition41Intrinsic.lean) は、正の次元の連結な滑らかな超曲面の閉埋め込み、連結コンパクトな周囲の多様体の Kähler 計量、法束のユニタリ平坦性、正のテンソル冪の非延長条件から始めます。§2.3 の局所データを選び、この被覆で命題4.1の評価を証明します。定数を選ぶ順序は [BundleEstimate](lean/Proposition41Bundles.lean) で確認できます。
+
 [KT3.LaurentFamily.proposition_4_1_geometric](lean/Proposition41Geometric.lean) は §2 の積座標被覆を固定し、法束の平坦性、係数線束の平坦延長と局所枠の存在、一様評価をまとめて与えます。任意の $\rho_0>0$ に対して $C>0$ と $0<\rho\leq\rho_0$ を選び、$\rho$ を積座標の半径より小さくできます。
 
 $$
@@ -13,6 +15,15 @@ $$
 定数を選んだ後で、任意の非自明なユニタリ平坦線束 $E$、その平坦延長と平行単位枠、正の極次数 $\nu$、[局所切断](lean/ProductPoleSections.lean) を取ります。重なりで $\tau_{jk}q_k-q_j=O(w_j)$ を仮定します。[ProductPoleOverlap](lean/ProductPoleOverlap.lean) は、これがテンソル積の枠で比較した正則な分子の差が $\nu+1$ 次以上で消えることと同値だと示します。
 
 [上限の定義](lean/ProductSupremum.lean) は開集合上で最大値の存在を要求しません。無限大を許す上限で不等式を証明し、右辺の主部のノルムが有限なら、左辺も有限で通常の実数として不等式が成り立つことを示します。
+
+## §2.3 の被覆の選び方
+
+超曲面の場合の [coordinates_2_3](lean/Coordinates23.lean) には非延長条件が不要です。
+
+1. [余法束の平坦性](lean/FlatIdeal.lean) から出発し、[正則単元の持ち上げ](lean/FlatIdealUnit.lean) で周囲のイデアルの生成元を調整します。[FlatIdealConormal](lean/FlatIdealConormal.lean) で $dw_j|_Y$ を法束の双対の正則局所枠と同定します。
+2. [周囲の正則座標](lean/AmbientIdeal.lean) の最後の座標をこの生成元に指定し、[底の座標](lean/AxisIdeal.lean) を残りの成分から得ます。[IdealWindow](lean/IdealWindow.lean) は両方の座標が有効な範囲に閉球が入るようにします。
+3. [IdealSelection](lean/IdealSelection.lean) は半径を半分にした内側の球で有限部分被覆を選びます。[IdealProductClosure](lean/IdealProductClosure.lean) では共通半径の積領域の閉包が延長領域に入ることと、延長した枠の定義関数がそこで最後の座標に一致することを確認できます。
+4. [IdealAmbientPhase](lean/IdealAmbientPhase.lean) で重なり全体に局所定数の位相と正則な補正項を作ります。[AxisIdealOrder](lean/AxisIdealOrder.lean) が二次の遷移式を与えます。[AxisIdealDiscs](lean/AxisIdealDiscs.lean) では $U_j\cap U_k^*$ 上で共通の閉円板を取り、$|w_k|\geq |w_j|/2$ を証明します。
 
 ## 線束から局所表示へ
 
@@ -33,11 +44,11 @@ $$
 
 [束値形式の座標被覆](lean/FrameCoordinates.lean) と [捩った Dolbeault 作用素](lean/LocalOperatorsFromForms.lean) を構成し、[AdaptedEstimate](lean/AdaptedEstimate.lean) で評価に代入します。主記号の完全性、三つの局所積分の式、外積の行列表示はこの段階で証明済みです。
 
-## 固定するデータ
+## 定理の使い分け
 
-[適合座標とイデアル枠](lean/ProductCover.lean)、[内側の被覆と延長領域](lean/ProductExtension.lean)、底の非空な凸座標像、共通半径の積領域、[一次の座標変換式](lean/FirstOrderCoordinates.lean) を用います。法束の正の冪に関する非延長条件は命題の仮定です。閉埋め込みだけを入力にして、これらの局所データを一括して選ぶ定理は含みません。
+[固定被覆版](lean/Proposition41Geometric.lean) は §2.3 に従って既に選んだ被覆に使えます。[被覆を選ぶ版](lean/Proposition41Intrinsic.lean) では、積領域の半径 $\rho_*$ が `D.R`、重なりの閉円板の半径が $R$ です。$0<\rho_0<\min(R,R/2)$ を確保します。指定した開近傍内に各積領域の閉包まで入れたい場合には `proposition_4_1_within` を使えます。
 
-元の被覆を保つ場合は、合併上連続で $Y$ 上恒等となる写像を使います。[proposition_4_1_tube](lean/Proposition41Bundles.lean) では、底の被覆を保って法方向の半径だけを一度縮め、計量から作った管近傍の射影を用います。
+ここでの局所データの選択は命題4.1に必要な余次元1の場合を扱います。一般の余次元で複数の切断に対し同時に共通の枠を選ぶ問題は、この定理の範囲外です。
 
 ## 検証
 

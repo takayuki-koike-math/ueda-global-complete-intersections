@@ -4,10 +4,15 @@
 
 ## Reading Proposition 4.1
 
-Start at [`KT3.LaurentFamily.proposition_4_1_geometric`](lean/Proposition41Geometric.lean). Its first two conclusions are flatness of the geometric normal line and existence of flat extensions and parallel frames. It then chooses $C>0$ and $0<\rho\leq\rho_0$ with $\rho<\rho_*$ for all nontrivial flat coefficient lines, extensions, frames, positive pole orders and local sections satisfying the overlap condition. [Proposition41Framed](lean/Proposition41Framed.lean) is the intermediate estimate with a specified cocycle. [UniformSupremum](lean/UniformSupremum.lean) also covers data given directly on the divisor with the order-one overlap relation. [ProductSupremum](lean/ProductSupremum.lean) relates the supremum inequality to the bound by an arbitrary constant $M$.
+For the construction from a closed embedding, start at [`KT3.LaurentFamily.proposition_4_1_intrinsic`](lean/Proposition41Intrinsic.lean). This theorem uses [`coordinates_2_3`](lean/Coordinates23.lean) to select the local data. [`BundleEstimate`](lean/Proposition41Bundles.lean) spells out the quantifiers over coefficient lines and sections. The variant `proposition_4_1_within` puts all the closed products inside any prescribed open neighborhood of the hypersurface.
+
+For a cover fixed as in the proposition, use [`KT3.LaurentFamily.proposition_4_1_geometric`](lean/Proposition41Geometric.lean). Its first two conclusions are flatness of the geometric normal line and existence of flat extensions and parallel frames. It then chooses $C>0$ and $0<\rho\leq\rho_0$ with $\rho<\rho_*$ for all nontrivial flat coefficient lines, extensions, frames, positive pole orders and local sections satisfying the overlap condition. [Proposition41Framed](lean/Proposition41Framed.lean) is the intermediate estimate with a specified cocycle. [UniformSupremum](lean/UniformSupremum.lean) also covers data given directly on the divisor with the order-one overlap relation. [ProductSupremum](lean/ProductSupremum.lean) relates the supremum inequality to the bound by an arbitrary constant $M$.
 
 | Input or step | Implementation |
 | --- | --- |
+| Defining equations | [FlatIdeal](lean/FlatIdeal.lean) obtains the flat conormal line. [FlatIdealUnit](lean/FlatIdealUnit.lean) lifts a unit along the closed embedding and [FlatIdealLift](lean/FlatIdealLift.lean) matches the prescribed frame on restriction. [FlatIdealConormal](lean/FlatIdealConormal.lean) identifies the differential with a frame of the dual of the tangent quotient. |
+| Local charts | [AmbientIdeal](lean/AmbientIdeal.lean) puts the generator in the last coordinate. [AxisIdeal](lean/AxisIdeal.lean) constructs the chart on the hypersurface. [IdealWindow](lean/IdealWindow.lean) controls the ambient and base charts simultaneously. |
+| Nested covers | [CoordinateNested](lean/CoordinateNested.lean) uses concentric balls. [IdealSelection](lean/IdealSelection.lean) chooses finitely many using the inner balls. [IdealProduct](lean/IdealProduct.lean) gives the product cover and extension. [IdealProductClosure](lean/IdealProductClosure.lean) places each closed product in the chart domain with the extended frame. |
 | Initial coordinates | [ProductCover](lean/ProductCover.lean) constructs the holomorphic base projection. [ProductChanges](lean/ProductChanges.lean) and [ProductCharts](lean/ProductCharts.lean) derive the normal coordinate and its change on the zero section. |
 | Geometric normal line | [IntrinsicNormal](lean/IntrinsicNormal.lean) constructs the holomorphic quotient and exact sequence. [IntrinsicNormalParallel](lean/IntrinsicNormalParallel.lean) computes the transition using the normal derivatives. [IntrinsicNormalSlope](lean/IntrinsicNormalSlope.lean) relates these derivatives to velocities in the metric tube. |
 | Nonextension | [NormalPicard](lean/NormalPicard.lean) compares the inverse transition with the dual ideal. [NormalCharacter](lean/NormalCharacter.lean) identifies the class of the quotient and proves both directions of the nonextension criterion via [FlatPower](lean/FlatPower.lean). |
@@ -35,7 +40,13 @@ The fixed-cover theorem uses [ProductCover](lean/ProductCover.lean), [Extension]
 
 The map $r$ need only be continuous on the union and restrict to the identity on $Y$. It acts on locally constant coefficients. The extension comes with an isomorphism upon restriction. There is no assertion of uniqueness on an arbitrary union. In [Proposition41Bundles](lean/Proposition41Bundles.lean), `proposition_4_1_tube` obtains a retraction from the metric tube after one common reduction of the transverse radius. The fixed-cover version keeps the original patches.
 
-The local setup is supplied as in §2. The theorem does not construct a finite adapted cover with extended ideal frames from a bare closed immersion. Its correspondence to the paper should be checked with these inputs in mind.
+## Construction of the local data in §2.3
+
+[Coordinates23](lean/Coordinates23.lean) treats the hypersurface case. Its inputs include the metric, closed embedding, dimensions and unitary flatness of the geometric normal line. [FlatIdealRestrict](lean/FlatIdealRestrict.lean) preserves the unit norm of transition coefficients on the divisor under restriction. [AxisIdealOrder](lean/AxisIdealOrder.lean) identifies the normalized cocycle with the one from the quadratic coordinate relation. [IdealAmbientPhase](lean/IdealAmbientPhase.lean) extends this representative to the actual ambient patches and gives the holomorphic correction $a_{jk}$ there. The ambient phase can depend on the connected component of the overlap.
+
+The common product radius $\rho_*$ is called `D.R` in Lean. For the smaller radius $R$ in [AxisIdealDiscs](lean/AxisIdealDiscs.lean), each closed transverse disc over $U_j\cap U_k^*$ stays in both patches. On this disc the second normal coordinate satisfies $|w_k|\geq |w_j|/2$. [IdealOverlapRadii](lean/IdealOverlapRadii.lean) chooses $0<\rho_0<\min(R,R/2)$ before the estimate. The compactness argument is independent of the coefficient line, pole order and section.
+
+The choice theorem establishes existence. The fixed-cover result retains the original quantification for any supplied cover satisfying its hypotheses. Neither theorem addresses the full simultaneous construction for arbitrary codimension.
 
 
 ## Further proof details
