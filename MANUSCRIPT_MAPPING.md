@@ -2,11 +2,26 @@
 
 [Overview](README.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
+## Infinite type and Lemma 2.4
+
+The [product-coordinate statement](lean/Lemma24Ideal.lean) treats any finite positive normal dimension. Its inputs are a compact connected base with a holomorphic atlas, a cover, a locally constant unitary cocycle representing a non-torsion line, and [holomorphic changes of coordinates](lean/JetVectorChartsData.lean) fixing the zero section with the prescribed scalar normal derivative. The base component may depend on the normal variable. These are local overlap data. Constructing them from an arbitrary embedding in higher codimension is a separate geometric problem.
+
+| Manuscript | Lean implementation |
+| --- | --- |
+| Definition 2.3 | [IdealInfinite](lean/JetVectorIdeal.lean) asks for independent normalized systems of type $m+1$ for every $m\ge0$. The error lies componentwise in the $(m+2)$-nd power of the ideal of the normal coordinates in the analytic germ ring. [JetIdealPower](lean/JetIdealPower.lean) proves equivalence with the joint order estimate. |
+| Uniqueness of the first differing term | [JetVectorForward](lean/JetVectorForward.lean) compares homogeneous coefficients on overlaps. Their degree-$\mu$ differences give sections of copies of $L^{1-\mu}$ on the base. [JetVanish](lean/JetVanish.lean) applies the vanishing theorem for a nontrivial unitary flat line. |
+| Constructing the formal inverse | [JetVectorSelection](lean/JetVectorSelection.lean) selects a degree-$d+2$ block from the local inverse of a system of type $d+2$. It proves independence of the choice and uniqueness of the whole family. Formal equality means equality through every finite order. |
+| Finite inverses | [OpenStage](lean/Lemma24Vector.lean) gives the inverse equations on open product neighborhoods. [IdealStages](lean/JetVectorIdeal.lean) gives the ideal congruence and agreement with any system of sufficiently high type. The empty truncation gives the original normal coordinates. |
+| Extension across patch closures | [lemma_2_4_ideal_extended](lean/Lemma24Ideal.lean) starts with infinite type on the larger cover and restricts to a cover with each closure inside its original patch. Uniqueness holds among all solutions on the smaller cover. |
+| Hypersurface in the ambient manifold | [Lemma24](lean/Lemma24.lean) uses the geometric normal line of a closed embedding and the powers of its actual defining ideal at each point. [Lemma24Extended](lean/Lemma24Extended.lean) treats restriction. |
+
+[Section4InfiniteType](lean/Section4InfiniteType.lean) applies the hypersurface result on the chosen cover. Under the nonextension hypothesis the normal line is [non-torsion](lean/JetVanishNormal.lean). The input on that cover is infinite type. Independence under arbitrary changes of the cover is outside this statement.
+
 ## Applying the estimate in §§4.1 and 4.3
 
 [Section41Fixed](lean/Section41Fixed.lean) works on a given cover. [Section41Intrinsic](lean/Section41Intrinsic.lean) chooses the cover, the ambient transitions, the constants $C,\rho$ and a radius $r>0$ for the inverse series. All these choices precede the quantifier over the coefficients.
 
-The hypothesis `FiniteSystem` in [CorrectionStages](lean/CorrectionStages.lean) isolates the part of Lemma 2.4 used here. Each positive slot $m$ is $F_{j,m+1}$, indexed by a chart and a point on its base. Each truncation has holomorphic inverse germs and the transition error is $O(w_j^{m+2})$. Neither a bound on the coefficients nor a common domain for the truncated inverses is assumed. The construction of these data from infinite type and the uniqueness assertion of Lemma 2.4 remain separate.
+The hypothesis `FiniteSystem` in [CorrectionStages](lean/CorrectionStages.lean) isolates the part of Lemma 2.4 used here. Each positive slot $m$ is $F_{j,m+1}$, indexed by a chart and a point on its base. Each truncation has holomorphic inverse germs and the transition error is $O(w_j^{m+2})$. Neither a bound on the coefficients nor a common domain for the truncated inverses is assumed. [Lemma24](lean/Lemma24.lean) constructs these data and proves uniqueness, with the unused slot zero set to zero.
 
 | Step | Lean implementation |
 | --- | --- |

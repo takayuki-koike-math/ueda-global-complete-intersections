@@ -1,12 +1,24 @@
-# 命題4.1 と補正級数の収束
+# 補題2.4、命題4.1 と補正級数の収束
 
 [英語の概要](README.md)　[原稿と Lean の対応表](MANUSCRIPT_MAPPING.md)　[検査対象](Audit.lean)
+
+## 補題2.4　無限型から形式補正係数を作る
+
+[lemma_2_4_ideal_extended](lean/Lemma24Ideal.lean) は、任意の正の余次元で、共通のスカラー遷移をもつ固定積座標を扱います。コンパクト連結な $Y$ の被覆、$L|_Y$ を表すユニタリな Čech コサイクル、その非捩れ性、[正則な座標変換と法方向の一次項](lean/JetVectorChartsData.lean) を与えます。座標変換の基底成分は法変数に依存して構いません。
+
+1. [IdealInfinite](lean/JetVectorIdeal.lean) は各 $m\ge0$ に対して型 $m+1$ の系が存在するという条件です。各次数の系は独立に選びます。積座標の正則関数の芽について、[法座標のイデアルの $d$ 乗と $O(\lVert w\rVert^d)$ の同値性](lean/JetIdealPower.lean) を証明しています。
+2. 二つの系が次数 $\mu-1$ まで一致するとき、[次数 $\mu$ の差の変換則](lean/JetVectorForward.lean) を示します。差の各成分は $(L|_Y)^{1-\mu}$ の大域切断を与え、[ANNS の消滅定理](lean/JetVanish.lean) により零です。
+3. [select_coefficients](lean/JetVectorSelection.lean) は型 $\mu$ の系の局所逆関数から $F_{j,\mu}$ を取り出します。任意のより高い型の系でも同じ係数を得るので、一つの係数族が全次数を同時に満たします。ベクトル版の添字 $d$ は次数 $d+2$ です。
+4. [OpenStage](lean/Lemma24Vector.lean) は次数 $m+1$ までの打ち切りに対し、開近傍で両側の逆関数の等式を与えます。[IdealStages](lean/JetVectorIdeal.lean) は遷移差と、任意の型 $m+1$ 以上の系との差がともに $\mathcal I_Y^{m+2}$ に成分ごとに入ることを表します。$m=0$ では $u_j^{[0]}=w_j$ です。
+5. 大きい被覆で無限型を仮定し、各閉包が元のパッチに入る被覆に制限して正則延長を得ます。一意性は小さい被覆だけで定義された解にも及びます。
+
+超曲面の場合は [lemma_2_4_hypersurface](lean/Lemma24.lean) が閉埋め込みの定義イデアルの茎と幾何的な法束を使います。[section_4_from_infinite_type](lean/Section4InfiniteType.lean) は、§4 の仮定から選んだ被覆で無限型を仮定すると、係数の一意存在、共通半径での収束、厳密な貼り合わせ、[全有限ジェットとの一致](lean/JetRealization.lean) をまとめて与えます。一般の被覆変更による無限型の不変性と、高余次元で埋め込みから積座標を選ぶ過程は、この定理の範囲外です。
 
 ## 命題4.1を各次数に適用する
 
 [section_4_1_intrinsic](lean/Section41Intrinsic.lean) が §4.1 と §4.3 の接続点です。被覆と遷移関数を選び、命題4.1 の定数 $C,\rho$ と補正級数の収束半径 $r>0$ を固定してから、係数族を与えます。すでに被覆がある場合は [section_4_1_fixed](lean/Section41Fixed.lean) が使えます。
 
-1. [FiniteSystem](lean/CorrectionStages.lean) は、補題2.4 のうちここで使う条件です。正の添字 $m$ は $F_{j,m+1}$ に対応し、各打ち切りの逆関数は $t_{jk}u_k^{[m]}-u_j^{[m]}=O(w_j^{m+2})$ を満たします。定義域は次数ごとに変わって構いません。無限型からこのデータの存在・一意性を導く部分は別途必要です。
+1. [FiniteSystem](lean/CorrectionStages.lean) は、補題2.4 のうちここで使う条件です。正の添字 $m$ は $F_{j,m+1}$ に対応し、各打ち切りの逆関数は $t_{jk}u_k^{[m]}-u_j^{[m]}=O(w_j^{m+2})$ を満たします。定義域は次数ごとに変わって構いません。[形式補正の構成](lean/Lemma24.lean) からこの条件が従います。
 2. [CorrectionPower](lean/CorrectionPower.lean) は、非自明な $N_{Y/X}^{-m}$ の延長と有限 Laurent 多項式に対応する切断を構成し、命題4.1 を適用します。半径 $\rho$ の円上で評価するのは有限主部です。
 3. [CorrectionBounds](lean/CorrectionBounds.lean) は $M_1,M_2$、分母 $1/\ell,1/k$ を残した漸化不等式、$M_m\le B_m$ と指数上界をまとめます。[CommonDisk](lean/CorrectionBoundsDisk.lean) は全パッチの全基点と $\lvert u\rvert\le r$ にわたる一様収束、および絶対値の和の上界 $\lvert u\rvert B(\lvert u\rvert)$ を与えます。
 4. [DefiningSystem](lean/CorrectionDefining.lean) は、内側の被覆を保って縮めた一つの開被覆上で、逆関数の方程式と $t_{jk}u_k=u_j$ を与えます。$w_j/u_j$ は $Y$ 上で値1の正則な単元になり、$Y$ の外で $1/u_k=t_{jk}/u_j$ が成り立ちます。

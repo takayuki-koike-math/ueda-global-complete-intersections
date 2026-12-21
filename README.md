@@ -14,7 +14,9 @@ $$
 
 with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and every positive pole order. The [fixed-cover theorem](lean/Proposition41Geometric.lean) applies to the adapted coordinates of §2.3. The [intrinsic theorem](lean/Proposition41Intrinsic.lean) constructs such a cover from the geometric hypotheses, supplies flat extensions and parallel frames, and proves the estimate on that cover.
 
-**Application in §§4.1 and 4.3.** The [convergence theorem](lean/Section41Intrinsic.lean) applies Proposition 4.1 to $N_{Y/X}^{-m}$ for all $m\ge1$. It chooses one positive radius for the correction series before the coefficient family is specified. Given the [finite inverse data](lean/CorrectionStages.lean) from Lemma 2.4, it proves absolute and uniform convergence and constructs [holomorphic defining functions](lean/CorrectionDefining.lean) satisfying $t_{jk}u_k=u_j$ throughout the smaller overlaps. The existence of the finite data from infinite type is a separate step.
+**Lemma 2.4.** On a fixed product cover with scalar unitary normal transitions and a non-torsion line, [the formal correction](lean/Lemma24Ideal.lean) exists and is unique in every positive codimension. Infinite type supplies one system at each order. These systems can be chosen independently. The proof shows that their lower jets agree, constructs the coefficients of the inverse series, and proves that the inverse of the truncation through degree $m+1$ glues modulo $\mathcal I_Y^{m+2}$. Starting on a larger cover gives extension across the closures of the smaller patches.
+
+**Application in §§4.1 and 4.3.** In the hypersurface case, [the combined theorem](lean/Section4InfiniteType.lean) chooses the cover and a positive radius using Proposition 4.1. Assuming infinite type on that cover, it constructs the unique coefficients, proves absolute and uniform convergence, and obtains [holomorphic defining functions](lean/CorrectionDefining.lean) satisfying $t_{jk}u_k=u_j$ on the smaller overlaps. The solution [realizes every finite jet](lean/JetRealization.lean).
 
 [Mathematical inputs](#mathematical-inputs) · [Manuscript mapping](MANUSCRIPT_MAPPING.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
@@ -37,7 +39,14 @@ with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and e
 After compiling the modules, add their output directory to `LEAN_PATH` and inspect the hypotheses and the order of the quantifiers with
 
 ```lean
-import Section41Intrinsic
+import Lemma24Ideal
+import Section4InfiniteType
+
+#check KT3.VectorJet.lemma_2_4_ideal_extended
+#check KT3.SerreRestriction.StepTwo.ProductCover.lemma_2_4_hypersurface
+#check KT3.LaurentFamily.section_4_from_infinite_type
+#print KT3.VectorJet.IdealInfinite
+#print KT3.VectorJet.IdealStages
 
 #check KT3.LocalChoice.coordinates_2_3
 #check KT3.LaurentFamily.proposition_4_1_geometric
@@ -77,7 +86,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **721 modules** and verified **2,216 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **782 modules** and verified **2,436 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

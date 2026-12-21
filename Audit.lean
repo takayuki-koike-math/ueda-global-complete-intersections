@@ -292,6 +292,61 @@ import IntrinsicNormalQuotient
 import IntrinsicNormalReal
 import IntrinsicNormalSlope
 import Inverse
+import JetApprox
+import JetCompatibility
+import JetCoordBound
+import JetCoordDivide
+import JetCoordinateRing
+import JetDiagonal
+import JetDivision
+import JetDivisionGerm
+import JetDivisionIdeal
+import JetDivisionTwo
+import JetIdealPower
+import JetInduction
+import JetInverse
+import JetInverseFrame
+import JetInverseGraph
+import JetInverseLocal
+import JetInverseNeighborhood
+import JetLeading
+import JetMultiExpansion
+import JetMultiExpansionBound
+import JetMultiExpansionCorrection
+import JetMultiExpansionRadial
+import JetMultiExpansionUnique
+import JetMultiInverse
+import JetMultiInverseBlock
+import JetOrder
+import JetPolynomial
+import JetRealization
+import JetRealize
+import JetRigidity
+import JetShrink
+import JetShrinkCech
+import JetShrinkCover
+import JetType
+import JetVanish
+import JetVanishBlocks
+import JetVanishDiagonal
+import JetVanishExtend
+import JetVanishLine
+import JetVanishNormal
+import JetVanishVector
+import JetVector
+import JetVectorCharts
+import JetVectorChartsData
+import JetVectorClose
+import JetVectorContact
+import JetVectorExpand
+import JetVectorForward
+import JetVectorIdeal
+import JetVectorInverse
+import JetVectorInverseLocal
+import JetVectorLimit
+import JetVectorNeighborhood
+import JetVectorSelection
+import JetVectorType
 import KahlerClosed
 import KahlerEstimate
 import KahlerOne
@@ -313,6 +368,11 @@ import LaurentParallelPatch
 import LaurentTailLimits
 import LaurentUpdate
 import LeadingClass
+import Lemma24
+import Lemma24Extended
+import Lemma24Extension
+import Lemma24Ideal
+import Lemma24Vector
 import Lemma42
 import Lemma43
 import Lemma44
@@ -632,6 +692,7 @@ import ScalarSection
 import ScalarSubmersion
 import Section41Fixed
 import Section41Intrinsic
+import Section4InfiniteType
 import SerreAdjunction
 import SerreBoundary
 import SerreDenseLift
@@ -1605,6 +1666,210 @@ import VolumePoint
 #print axioms KT3.IntrinsicNormal.slope_plane
 #print axioms KT3.Inverse.shifted_summable
 #print axioms KT3.Inverse.local_inverse
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.at_good
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.residual_eq
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.approx_any
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.approx_zero
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.approx_next
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.coherent_order
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.compatible_jets
+#print axioms KT3.Jet.coord_circle
+#print axioms KT3.Jet.coord_bound
+#print axioms KT3.Jet.split_coord
+#print axioms KT3.Jet.germ_eq
+#print axioms KT3.Jet.germ_repr
+#print axioms KT3.Jet.level_iff
+#print axioms KT3.Jet.ideal_le_level
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.formal_unique
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.formal_exists
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_unique
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_exists_unique
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.divide_axis
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.axis_coordinate
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.cancel_axis
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.order_factor
+#print axioms KT3.Jet.germ_equal
+#print axioms KT3.Jet.germ_product
+#print axioms KT3.Jet.stalk_order_iff
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.order_iff_ideal
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.big_iff_ideal
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.infinite_type_iff_ideal
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.read_derivative
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.divide_two
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.fixed_linear_term
+#print axioms KT3.Jet.erase_coord
+#print axioms KT3.Jet.coordinate_order
+#print axioms KT3.Jet.normal_ideal_iff
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.prefix_unique
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.through_succ
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.through_all
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_graph
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_inverse
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_inverse_unique
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finiteRoot_zero
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_derivative
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finiteRoot_stage
+#print axioms KT3.JetInverse.implicit_perturbation
+#print axioms KT3.JetInverse.polynomial
+#print axioms KT3.JetInverse.on_atlas
+#print axioms KT3.JetInverse.on_graph
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finiteUnit_one
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finiteUnit_mul
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finiteUnit_good
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_neighborhood
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_read
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_near
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_hol
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.raise_order
+#print axioms KT3.NormalExpansion.truncation_eq
+#print axioms KT3.NormalExpansion.terms_apply
+#print axioms KT3.NormalExpansion.terms_analytic
+#print axioms KT3.NormalExpansion.expansion
+#print axioms KT3.NormalExpansion.expansion_zero
+#print axioms KT3.NormalExpansion.has_series
+#print axioms KT3.NormalExpansion.normalize
+#print axioms KT3.NormalExpansion.remainder
+#print axioms KT3.NormalExpansion.regular_box
+#print axioms KT3.NormalExpansion.remainder_germ
+#print axioms KT3.NormalExpansion.normalCoeff_analytic
+#print axioms KT3.NormalExpansion.inCoordinates_analytic
+#print axioms KT3.NormalExpansion.inCoordinates_zero
+#print axioms KT3.NormalExpansion.vectorTerms_analytic
+#print axioms KT3.NormalExpansion.vector_expansion
+#print axioms KT3.NormalExpansion.term
+#print axioms KT3.NormalExpansion.radial_eq
+#print axioms KT3.NormalExpansion.regular_radial
+#print axioms KT3.NormalExpansion.regular_rest
+#print axioms KT3.NormalExpansion.homogeneous_unique
+#print axioms KT3.NormalExpansion.coefficient_unique
+#print axioms KT3.NormalExpansion.unique_expansion
+#print axioms KT3.JetInverse.vectorCorrection_apply
+#print axioms KT3.JetInverse.vectorCorrection_zero
+#print axioms KT3.JetInverse.vectorCorrection_regular
+#print axioms KT3.JetInverse.vector_polynomial
+#print axioms KT3.JetInverse.zero_linear
+#print axioms KT3.JetInverse.polyBlock_smul
+#print axioms KT3.JetInverse.polyBlock_zero
+#print axioms KT3.JetInverse.polyBlock_analytic
+#print axioms KT3.JetInverse.polyBlock_derivative
+#print axioms KT3.Jet.inv
+#print axioms KT3.Jet.Order.big
+#print axioms KT3.Jet.Order.lower
+#print axioms KT3.Jet.Order.times
+#print axioms KT3.Jet.Order.cancel
+#print axioms KT3.Jet.Order.diff
+#print axioms KT3.Jet.Order.transport
+#print axioms KT3.Jet.next_poly
+#print axioms KT3.Jet.same_poly
+#print axioms KT3.Jet.slope_mul
+#print axioms KT3.Jet.poly_good
+#print axioms KT3.Jet.poly_order
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.analytic_system
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.realizes
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.root_agrees
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.root_glue
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.formal_finite
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.root_system
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.finite_formal
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.formal_ideal
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.lead_transition
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.rigid
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_products
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_read
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_inverse
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_finite
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_extends
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_system
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_transition
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_closed
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_normalized
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_class
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_nontorsion
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_infinite
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrinkBase
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_w
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_factor
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_extension
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.type_system
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.truncate_type
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_unit
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_origin
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_vanish
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_cech_unique
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_induction_unique
+#print axioms KT3.JetEquations.block_zero
+#print axioms KT3.JetEquations.homogeneous_injective
+#print axioms KT3.JetEquations.difference_apply
+#print axioms KT3.JetEquations.difference_iff
+#print axioms KT3.JetEquations.Equation.transfer
+#print axioms KT3.JetEquations.agree
+#print axioms KT3.JetEquations.select
+#print axioms KT3.JetEquations.restrict_value
+#print axioms KT3.JetEquations.Larger.pull
+#print axioms KT3.JetEquations.select_extended
+#print axioms KT3.FlatPicard.negative_of_nontorsion
+#print axioms KT3.FlatPicard.nontorsion_iff
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.normal_nontorsion_iff
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.normal_nontorsion
+#print axioms KT3.JetEquations.polynomial_iff
+#print axioms KT3.JetEquations.vector_selection
+#print axioms KT3.VectorJet.part_apply
+#print axioms KT3.VectorJet.part_succ
+#print axioms KT3.VectorJet.defect_regular
+#print axioms KT3.VectorJet.HolomorphicCoordinates.along
+#print axioms KT3.VectorJet.HolomorphicCoordinates.bound
+#print axioms KT3.VectorJet.HolomorphicCoordinates.first
+#print axioms KT3.VectorJet.HolomorphicCoordinates.hol
+#print axioms KT3.VectorJet.Close.lower
+#print axioms KT3.VectorJet.Close.left
+#print axioms KT3.VectorJet.Close.right
+#print axioms KT3.VectorJet.Close.inverse
+#print axioms KT3.VectorJet.part_congr
+#print axioms KT3.VectorJet.part_unique
+#print axioms KT3.VectorJet.close_coeff
+#print axioms KT3.VectorJet.coeff_close
+#print axioms KT3.VectorJet.close_near
+#print axioms KT3.VectorJet.inverse_contact
+#print axioms KT3.VectorJet.inverse_system
+#print axioms KT3.VectorJet.nonlinear_analytic
+#print axioms KT3.VectorJet.terms_local
+#print axioms KT3.VectorJet.coeff_good
+#print axioms KT3.VectorJet.nonlinear_zero
+#print axioms KT3.VectorJet.residual_eq
+#print axioms KT3.VectorJet.coeff_expansion
+#print axioms KT3.VectorJet.coeff_fixed
+#print axioms KT3.VectorJet.ray_diff
+#print axioms KT3.VectorJet.ray_equation
+#print axioms KT3.VectorJet.coefficients_equal
+#print axioms KT3.VectorJet.power_iff
+#print axioms KT3.VectorJet.ideal_type_iff
+#print axioms KT3.VectorJet.ideal_infinite_iff
+#print axioms KT3.VectorJet.Compatible.ideal
+#print axioms KT3.VectorJet.inverse_patch
+#print axioms KT3.VectorJet.part_tangent
+#print axioms KT3.VectorJet.chooseRoot_eq
+#print axioms KT3.VectorJet.chooseRoot_near
+#print axioms KT3.VectorJet.inverse_local
+#print axioms KT3.VectorJet.scaled_line
+#print axioms KT3.VectorJet.Scaled.tendsto_zero
+#print axioms KT3.VectorJet.Leading.add
+#print axioms KT3.VectorJet.Leading.sub
+#print axioms KT3.VectorJet.Leading.smul
+#print axioms KT3.VectorJet.Leading.unique
+#print axioms KT3.VectorJet.Leading.congr
+#print axioms KT3.VectorJet.leading_error
+#print axioms KT3.VectorJet.tendsto_term
+#print axioms KT3.VectorJet.leading_term
+#print axioms KT3.VectorJet.fiber_identity
+#print axioms KT3.VectorJet.patch_identity
+#print axioms KT3.VectorJet.same_order
+#print axioms KT3.VectorJet.inverse_coeff
+#print axioms KT3.VectorJet.select_coefficients
+#print axioms KT3.VectorJet.formal_exists
+#print axioms KT3.VectorJet.formal_unique
+#print axioms KT3.VectorJet.OfType.lower
+#print axioms KT3.VectorJet.OfType.transfer
+#print axioms KT3.VectorJet.tangent_slice
 #print axioms KT3.KahlerClosed.representative_eq
 #print axioms KT3.KahlerClosed.connection_closed
 #print axioms KT3.KahlerClosed.partial_closed
@@ -1684,6 +1949,21 @@ import VolumePoint
 #print axioms KT3.Leading.transition_add
 #print axioms KT3.Leading.class_zero_of_section
 #print axioms KT3.Leading.leading_class
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.infinite_of_finite
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.formal_correction
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.lemma_2_4_hypersurface
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.lemma_2_4_extended
+#print axioms KT3.VectorJet.OfType.restrictTo
+#print axioms KT3.VectorJet.Formal.restrictTo
+#print axioms KT3.VectorJet.lemma_2_4
+#print axioms KT3.VectorJet.HolChanges.restrictTo
+#print axioms KT3.VectorJet.initial_stage
+#print axioms KT3.VectorJet.lemma_2_4_ideal
+#print axioms KT3.VectorJet.lemma_2_4_ideal_extended
+#print axioms KT3.VectorJet.near_hol
+#print axioms KT3.VectorJet.open_stage
+#print axioms KT3.VectorJet.empty_sum
+#print axioms KT3.VectorJet.lemma_2_4_vector
 #print axioms KT3.Laurent.jet_eval
 #print axioms KT3.Laurent.FiniteInverse.expand
 #print axioms KT3.Laurent.before_correction
@@ -2659,6 +2939,7 @@ import VolumePoint
 #print axioms KT3.Normal.scalar_chart
 #print axioms KT3.LaurentFamily.section_4_1_fixed
 #print axioms KT3.LaurentFamily.section_4_1_intrinsic
+#print axioms KT3.LaurentFamily.section_4_from_infinite_type
 #print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.right_apply
 #print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.right_metric
 #print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_apply
