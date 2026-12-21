@@ -9,12 +9,21 @@ import AnnsDolbeaultExact
 import AnnsElliptic
 import AnnsSobolevScale
 import AxisDet
+import AxisEstimate
+import AxisFormLimits
+import AxisFrames
+import AxisSequence
+import AxisUniform
+import AxisWindowLimit
+import BaseRestriction
 import BorelFrames
 import BorelSpin
+import BoundaryLimit
 import BoundaryReading
 import BulkAtlas
 import BulkDensity
 import BulkJacobian
+import BulkLimit
 import BulkMeasure
 import BulkOrientation
 import CanonicalDual
@@ -33,8 +42,15 @@ import ClosedPrimitives
 import ClosedPushExact
 import CoeffNorm
 import CohomologyRestriction
+import CompactCarrierIntegral
+import CompactCone
 import CompactDiscs
+import CompactEvaluation
 import CompactField
+import CompactMoving
+import CompactPullback
+import CompactStokes
+import CompactWedge
 import ComplexNormalEmbedding
 import ComplexSlope
 import ContinuousTransition
@@ -50,6 +66,7 @@ import DenseInjection
 import DirectLimit
 import Directions
 import DiscExtension
+import DiscWindows
 import DiskAngular
 import DiskBoundary
 import DiskExponential
@@ -118,6 +135,7 @@ import FlatGerm
 import FormIdentity
 import FrameChange
 import FrameMatch
+import FrechetPointForms
 import GaugeDirection
 import GeneralCounter
 import GeneralReduction
@@ -160,9 +178,12 @@ import KahlerPull
 import KahlerPullback
 import KahlerRestriction
 import LaurentEstimate
+import LaurentFormLimits
+import LaurentFrameCenter
 import LaurentGluing
 import LaurentInverse
 import LaurentParallelPatch
+import LaurentTailLimits
 import LaurentUpdate
 import LeadingClass
 import Lemma42
@@ -184,6 +205,7 @@ import LinearAngularFrame
 import LinearCover
 import LinearExponential
 import LinearOriented
+import LinearTurns
 import Linearize
 import LocalCoefficient
 import LocalDisk
@@ -225,6 +247,7 @@ import MovingChart
 import MovingDisk
 import MovingEquation
 import MovingIntegral
+import NativeAxis
 import NaturalEstimate
 import NormalBasisChange
 import NormalCartesian
@@ -249,10 +272,12 @@ import NormalRead
 import NormalReflection
 import NormalWord
 import Normalize
+import OpenWindows
 import OrientedCartesianData
 import OrientedField
 import OrientedSlope
 import OrientedSpin
+import OriginNormalization
 import OrthogonalLimit
 import OscillationLimit
 import PairedCartesian
@@ -314,6 +339,7 @@ import PatchProjection
 import PatchRead
 import PatchRule
 import PatchTensor
+import PhaseAlignment
 import PhaseLimit
 import PieceMeasure
 import PieceTransport
@@ -329,6 +355,7 @@ import PolarTrace
 import PolarVolumeFrame
 import PolarWedge
 import PoleBranches
+import PoleCompactLimit
 import PoleExtension
 import PoleFrame
 import PoleInclusion
@@ -346,6 +373,8 @@ import PoleScalarReading
 import PoleTrace
 import PoleTwistedNumerator
 import PositiveFace
+import PotentialPhase
+import PotentialTurns
 import PowerBound
 import PowerReduction
 import PrimitiveVanishing
@@ -361,6 +390,7 @@ import PurePositiveAtlas
 import PushCohomology
 import PushResolution
 import QuotientDisc
+import RawLimits
 import RealMajorant
 import RealizedBoundary
 import RegularEstimate
@@ -394,6 +424,7 @@ import RotatedParallel
 import RotatedReading
 import RotatedSequence
 import ScalarCovariantPullback
+import ScalarDegreeSign
 import ScalarPull
 import ScalarSection
 import SerreAdjunction
@@ -508,6 +539,25 @@ import VolumePoint
 #print axioms KT3.AnnsElliptic.inducing
 #print axioms ANNS.BoxFormStokes.Polar.derivative_axes
 #print axioms ANNS.BoxFormStokes.Polar.vertical_det
+#print axioms KT3.LaurentFamily.AxisGeometry
+#print axioms KT3.LaurentFamily.uniform_of_axis_charts
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.Window.frames
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.Window.boundary_limit
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.Window.bulk_limit
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.coefficients
+#print axioms KT3.SerreRestriction.StepTwo.at_axis
+#print axioms KT3.SerreRestriction.StepTwo.match_of_axis
+#print axioms KT3.SerreRestriction.StepTwo.AxisAtlas.pointed
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.atlas
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.read_stable
+#print axioms KT3.SerreRestriction.StepTwo.compact_linear_zero
+#print axioms KT3.SerreRestriction.StepTwo.frame_tail
+#print axioms KT3.SerreRestriction.StepTwo.axis_mixed
+#print axioms KT3.SerreRestriction.StepTwo.axis_uniform
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.Window.geometry
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.Window.part_compact
+#print axioms KT3.SerreRestriction.StepTwo.AxisSequence.Window.extension
+#print axioms KT3.TubeFrame.agree_along
 #print axioms ANNS.FiberRotation.FrameChoice.ofCompact
 #print axioms ANNS.FiberRotation.FrameChoice.measurable_piece
 #print axioms ANNS.FiberRotation.FrameChoice.measurable_index
@@ -516,6 +566,9 @@ import VolumePoint
 #print axioms ANNS.NormalTube.AngularFrame.joint_local
 #print axioms ANNS.NormalTube.AngularFrame.joint_agrees
 #print axioms ANNS.NormalTube.AngularFrame.joint_cont
+#print axioms KT3.FixedTube.boundary_limit
+#print axioms KT3.SerreTube.Face.trace_tendsto
+#print axioms KT3.SerreTube.Face.boundary_tendsto
 #print axioms KT3.LaurentFamily.OnCircle.integral
 #print axioms KT3.LaurentFamily.centerModel
 #print axioms KT3.LaurentFamily.CircleRealization.toParallel
@@ -526,6 +579,9 @@ import VolumePoint
 #print axioms KT3.SerreTube.Bulk.patch_volume
 #print axioms KT3.SerreTube.Bulk.coord_aemeasurable
 #print axioms KT3.SerreTube.Bulk.patch_change
+#print axioms KT3.SerreTube.Bulk.integral_limit
+#print axioms KT3.SerreTube.Bulk.current_limit
+#print axioms KT3.FixedTube.bulk_limit
 #print axioms KT3.SerreTube.Bulk.integrable
 #print axioms KT3.SerreTube.Bulk.change_basis
 #print axioms KT3.SerreTube.Bulk.Transport.pointwise
@@ -568,6 +624,9 @@ import VolumePoint
 #print axioms KT3.IdealSequence.compare_restrict
 #print axioms KT3.IdealSequence.pull_real
 #print axioms KT3.IdealSequence.holLinear
+#print axioms ANNS.CompactCarrier.integral
+#print axioms KT3.compact_cone
+#print axioms KT3.compact_comparison
 #print axioms KT3.Leading.BaseAnalyticAt.pull
 #print axioms KT3.Leading.compact_tube
 #print axioms KT3.Leading.CompactChanges.representative
@@ -576,9 +635,17 @@ import VolumePoint
 #print axioms KT3.Leading.CompactChanges.discs
 #print axioms KT3.Leading.CompactChanges.uniform
 #print axioms KT3.LaurentFamily.ofCompactChanges
+#print axioms ANNS.CompactCarrier.weighted
 #print axioms KT3.SerreRestriction.NormalCover.common_disk
 #print axioms KT3.SerreRestriction.NormalCover.tangent_of_curve
 #print axioms KT3.SerreRestriction.NormalCover.realize
+#print axioms KT3.CompactLimit.moving
+#print axioms KT3.CompactLimit.uniform
+#print axioms ANNS.ManifoldFormMaps.uniform_bounded_apply
+#print axioms ANNS.ManifoldFormMaps.OnCompact.pullback
+#print axioms KT3.FixedTube.converges_of_coefficients
+#print axioms KT3.SerreRestriction.NormalCover.Panels.tubeData_of_limits
+#print axioms ANNS.ManifoldFormMaps.OnCompact.wedgeOne
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Embedding.real
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Embedding.normal
 #print axioms KT3.SerreRestriction.NormalCover.velocity_linear
@@ -628,6 +695,8 @@ import VolumePoint
 #print axioms KT3.Directions.uniform_series
 #print axioms KT3.Normal.Disc.exists_extension_on
 #print axioms KT3.Normal.Disc.exists_extension
+#print axioms KT3.LaurentFamily.AdaptedLaurent.Coordinates.on_axis
+#print axioms KT3.LaurentFamily.AdaptedLaurent.disc_neighborhood
 #print axioms ANNS.NormalTube.AngularFrame.radius
 #print axioms ANNS.NormalTube.AngularFrame.continuousAt
 #print axioms ANNS.NormalTube.AngularFrame.injective
@@ -806,6 +875,7 @@ import VolumePoint
 #print axioms KT3.SerreTube.frame_change
 #print axioms KT3.Laurent.phase_ratio_tendsto
 #print axioms KT3.Laurent.match_frames
+#print axioms ANNS.FrechetClosedGraph.uniform_forms
 #print axioms KT3.Laurent.LocalModel.q_limit
 #print axioms KT3.Laurent.LocalModel.outer_one
 #print axioms KT3.Laurent.LocalModel.power_class
@@ -980,6 +1050,10 @@ import VolumePoint
 #print axioms KT3.KahlerOne.square
 #print axioms KT3.LaurentFamily.LaurentRealization
 #print axioms KT3.LaurentFamily.uniform_of_laurent_charts
+#print axioms KT3.LaurentFamily.AdaptedLaurent.frame_moving
+#print axioms KT3.LaurentFamily.AdaptedLaurent.A_limit
+#print axioms KT3.LaurentFamily.AdaptedLaurent.B_limit
+#print axioms KT3.LaurentFamily.AdaptedLaurent.A_center
 #print axioms KT3.Gluing.reciprocal_difference
 #print axioms KT3.Gluing.q_difference
 #print axioms KT3.Gluing.inverse_pow_isBigO
@@ -1003,6 +1077,8 @@ import VolumePoint
 #print axioms KT3.LaurentParallelPatch.smooth_B
 #print axioms KT3.LaurentParallelPatch.derivative_A
 #print axioms KT3.LaurentParallelPatch.closed_B
+#print axioms KT3.LaurentFamily.AdaptedLaurent.A_eventually
+#print axioms KT3.LaurentFamily.AdaptedLaurent.B_eventually
 #print axioms KT3.Laurent.principalCoeff_update
 #print axioms KT3.Laurent.known_update
 #print axioms KT3.Laurent.constantTerm_eq
@@ -1067,6 +1143,11 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.NormalCover.linearCover_rotations
 #print axioms ANNS.NormalTube.DiskTube.exists_linear_inverse_closed
 #print axioms ANNS.NormalTube.DiskTube.linear_oriented_exponential
+#print axioms KT3.LaurentFamily.LinearPotentials.compare_basis
+#print axioms KT3.LaurentFamily.LinearPotentials.tendsto_real
+#print axioms KT3.LaurentFamily.LinearPotentials.ofBasis
+#print axioms KT3.LaurentFamily.LinearPotentials.toClass
+#print axioms KT3.LaurentFamily.LinearPotentials.tendsto
 #print axioms KT3.Laurent.UniformEstimate.exact_transition
 #print axioms KT3.Laurent.reciprocal_frame
 #print axioms KT3.Laurent.PowerBound.linearize_pair
@@ -1190,6 +1271,7 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.MovingChart.Field.inside_eq
 #print axioms KT3.SerreRestriction.MovingChart.Field.outside_limit
 #print axioms KT3.SerreRestriction.MovingChart.Field.inside_limit
+#print axioms KT3.SerreRestriction.StepTwo.native_limits
 #print axioms KT3.LaurentFamily.connecting_eq
 #print axioms KT3.LaurentFamily.sequenceDuality
 #print axioms KT3.LaurentFamily.normalized_residue
@@ -1271,6 +1353,8 @@ import VolumePoint
 #print axioms ANNS.ChapterIII.Bidegree.NormalWord.normalized_matrix
 #print axioms KT3.Laurent.ChartPair.Compatible.scale
 #print axioms KT3.Laurent.normalized_counterexample
+#print axioms KT3.SerreRestriction.StepTwo.RawSequence.covered
+#print axioms KT3.SerreRestriction.StepTwo.OpenSupply.supply
 #print axioms KT3.SerreRestriction.NormalCover.circle_read
 #print axioms KT3.SerreRestriction.NormalCover.cartesianDataOfIndex
 #print axioms KT3.SerreRestriction.NormalCover.cartesianData
@@ -1284,6 +1368,10 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.NormalCover.slope_real_velocity
 #print axioms ANNS.NormalTube.AngularFrame.Oriented.transfer
 #print axioms ANNS.NormalTube.AngularFrame.Oriented.reference_of_eq
+#print axioms KT3.SerreRestriction.StepTwo.Local.rotation_unit
+#print axioms KT3.SerreRestriction.StepTwo.Local.normalized
+#print axioms KT3.SerreRestriction.StepTwo.RawAtlas.normalize
+#print axioms KT3.SerreRestriction.StepTwo.RawAtlas.pointed
 #print axioms KT3.OrthogonalLimit.norm_b_pos
 #print axioms KT3.OrthogonalLimit.norm_a_zero
 #print axioms KT3.OrthogonalLimit.norm_b_zero
@@ -1478,6 +1566,10 @@ import VolumePoint
 #print axioms KT3.ResidueStalks.Patch.horizontal_vector
 #print axioms KT3.ResidueStalks.canonical_pure_apply
 #print axioms KT3.ResidueStalks.pure_at_frame
+#print axioms KT3.LaurentFamily.BasePhase.scaled
+#print axioms KT3.LaurentFamily.Turns.constants
+#print axioms KT3.LaurentFamily.align
+#print axioms KT3.LaurentFamily.Alignment.limit
 #print axioms KT3.Phases.of_sections
 #print axioms KT3.Phases.Vanishes.adjusted
 #print axioms KT3.Phases.Vanishes.real_lifts
@@ -1530,6 +1622,10 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.PoleChart.value_eq
 #print axioms KT3.SerreRestriction.PoleChart.branch
 #print axioms KT3.SerreRestriction.PoleChart.agrees
+#print axioms KT3.SerreRestriction.PoleChart.numerator_eval
+#print axioms KT3.SerreRestriction.PoleChart.numerator_limit
+#print axioms KT3.SerreRestriction.PoleChart.pointRead_cover
+#print axioms KT3.L2Pairing.t2Space
 #print axioms KT3.SerreRestriction.PoleChart.realize
 #print axioms KT3.SerreRestriction.PoleChart.exists_extension
 #print axioms KT3.SerreRestriction.PoleChart.extension
@@ -1601,6 +1697,14 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.PoleChart.twisted_numerator
 #print axioms KT3.LaurentFamily.PositiveFace.charts
 #print axioms KT3.LaurentFamily.ReadsCircle.integral
+#print axioms ANNS.ChapterIII.UedaEstimate.Cech.turnEdges_closed
+#print axioms ANNS.ChapterIII.UedaEstimate.Cech.turnEdges_value
+#print axioms ANNS.ChapterIII.UedaEstimate.Cech.phase_of_turn_class
+#print axioms KT3.HodgeGauge.signed_apply
+#print axioms KT3.HodgeGauge.signed_comm
+#print axioms KT3.HodgeGauge.signed_of_class
+#print axioms KT3.LaurentFamily.Potential.closed
+#print axioms KT3.LaurentFamily.Potential.turns
 #print axioms KT3.Laurent.regular_data
 #print axioms KT3.Laurent.ChartPair.Stage.compatible
 #print axioms KT3.Laurent.ChartPair.Stage.principal_difference
@@ -1660,6 +1764,8 @@ import VolumePoint
 #print axioms KT3.Laurent.cancel_simple_pole_sum
 #print axioms KT3.Laurent.extend_simple_pole_sum
 #print axioms KT3.Laurent.regular_sum_limit
+#print axioms KT3.SerreRestriction.StepTwo.RawSequence.normalize
+#print axioms KT3.SerreRestriction.StepTwo.chart_limits
 #print axioms KT3.Majorant.nonneg_of_mul_one_sub
 #print axioms KT3.Majorant.finite_laurent_le
 #print axioms KT3.Majorant.laurent_majorant
@@ -1755,6 +1861,9 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.of_estimates
 #print axioms ANNS.FormPullback.scalarCovariant_change
 #print axioms ANNS.FormPullback.extension_change
+#print axioms KT3.HodgeGauge.factor_degree_one
+#print axioms KT3.HodgeGauge.scalar_degree_one
+#print axioms KT3.HodgeGauge.scalar_turns
 #print axioms KT3.DolbeaultPull.canonical
 #print axioms KT3.KahlerOne.ScalarSection.at_point
 #print axioms KT3.KahlerOne.ScalarSection.smooth
