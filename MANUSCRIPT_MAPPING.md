@@ -4,11 +4,12 @@
 
 ## Reading Proposition 4.1
 
-Start at [`KT3.LaurentFamily.uniform_all_sections`](lean/AllSections.lean). The conclusion chooses positive constants $C$ and $\rho$ once. In [`ProductCover.Bound`](lean/ProductInput.lean), the quantifiers over all twists, pole caps, sections and bounds $M$ occur inside that choice. This ordering is essential to the proposition.
+Start at [`KT3.LaurentFamily.proposition_4_1`](lean/Proposition41Framed.lean). For any positive cap $\rho_0$ the theorem chooses $C>0$ and $0<\rho\leq\rho_0$ before quantifying over the flat cocycle on the neighborhood, pole order and local sections. [UniformSupremum](lean/UniformSupremum.lean) also covers data given directly on the divisor with the order-one overlap relation. [ProductSupremum](lean/ProductSupremum.lean) relates the supremum inequality to the bound by an arbitrary constant $M$.
 
 | Input or step | Implementation |
 | --- | --- |
 | Initial coordinates | [ProductCover](lean/ProductCover.lean) constructs the holomorphic base projection. [ProductChanges](lean/ProductChanges.lean) and [ProductCharts](lean/ProductCharts.lean) derive the normal coordinate and its change on the zero section. |
+| Parallel frames | [FlatTrace](lean/FlatTrace.lean) restricts locally constant transition functions to the hypersurface and identifies their germs. [FramedSections](lean/FramedSections.lean) divides sections of the structure sheaf by the appropriate power of the local equation. |
 | Meromorphic input | A [datum](lean/ProductInput.lean) specifies the flat cocycle, the pole cap, the local sections and their holomorphic numerators. [Normal division](lean/LaurentDivideNormal.lean) computes each coefficient. [ProductNumerator](lean/ProductNumerator.lean) transfers the order-one condition to the truncation. |
 | Common radii | [ProductDisc](lean/ProductDisc.lean) restricts the overlap estimate to a normal line. [ProductExtension](lean/ProductExtension.lean) and [agreement](lean/ProductExtensionAgreement.lean) supply the changes near compact mixed regions. [CompactDiscs](lean/CompactDiscs.lean) chooses the radii by compactness. |
 | Family construction | [ProductFamily](lean/ProductFamily.lean) constructs a single family indexed by all data. [ProductSections](lean/ProductSections.lean) identifies its sections with the input numerators. [ProductEstimate](lean/ProductEstimate.lean) also exposes the estimate for an independently supplied family. |
@@ -17,14 +18,18 @@ Start at [`KT3.LaurentFamily.uniform_all_sections`](lean/AllSections.lean). The 
 | Step 2 | [DivisorGerm](lean/DivisorGerm.lean) combines [common transition neighborhoods](lean/CommonTransitions.lean), [holomorphic difference quotients](lean/AmbientQuotient.lean) and [prescribed transverse coordinates](lean/IdealSubmersion.lean). [BandSupply](lean/BandSupply.lean) constructs the common tube atlas. |
 | Step 3 | [AxisFormLimits](lean/AxisFormLimits.lean) and [AxisEstimate](lean/AxisEstimate.lean) feed the integral limits into the Stokes contradiction. |
 
-## Scope of the conditional theorem
+## Geometric constructions
 
-The local inputs below still require mathematical review and further formal constructions.
+* [CotangentEncoding](lean/CotangentEncoding.lean) computes the fiber map of the degree-zero Dolbeault comparison. [CotangentFiber](lean/CotangentFiber.lean) proves the coordinate isomorphism and its transformation law. [CotangentClosed](lean/CotangentClosed.lean) and [CotangentPull](lean/CotangentPull.lean) give the exterior and restriction formulas used in [ProductFormRead](lean/ProductFormRead.lean).
+* [FrameTransition](lean/FrameTransition.lean) proves the cocycle identity. [FrameSmoothAtlas](lean/FrameSmoothAtlas.lean), [FrameNative](lean/FrameNative.lean) and [FrameCoordinates](lean/FrameCoordinates.lean) produce a smooth bundle with the appropriate coordinate maps and measure.
+* [LocalGramIntegral](lean/LocalGramIntegral.lean), [LocalDbarRead](lean/LocalDbarRead.lean) and [LocalWedge](lean/LocalWedge.lean) yield the integral and differential formulas in each chart. [LocalDbarSymbol](lean/LocalDbarSymbol.lean) and [LocalWedgeExact](lean/LocalWedgeExact.lean) prove exactness of the principal symbol sequence for a nonzero real covector. [LocalOperatorsFromForms](lean/LocalOperatorsFromForms.lean) combines these results.
+* [AdaptedEstimate](lean/AdaptedEstimate.lean) chooses the auxiliary metric and bundle cover. [InducedMetric](lean/InducedMetric.lean) constructs the Kähler metric on the hypersurface by pullback.
 
-1. [ProductCover](lean/ProductCover.lean) and [Extension](lean/ProductExtension.lean) take admitted charts, ideal frames, extension domains, and compatibility on the divisor as input. The prescribed normal class is encoded by the value of the ideal-frame transition on the divisor. The link to the intrinsic geometric formulation of the manuscript remains to be supplied.
-2. [FormRead](lean/ProductCotangent.lean) specifies fiber coordinates for covectors, their transformation law, the exterior derivative and restriction formulas. These formulas must be realized for the intrinsic cotangent bundle.
-3. [SobolevFrames](lean/SobolevFormsFrames.lean) and [LocalOperators](lean/SobolevFormsOperators.lean) require finite-dimensional frames and their transition law, a volume-preserving real coordinate identification, local models, three local Gram integral identities, and the expressions for the two differentials and the two wedge actions. The global section equivalence, the metric and density, the global integral identity and the adjoint test argument follow from this input.
-4. The cocycle and chart descriptions must be connected to the geometric statement for unitary flat line bundles and sections. The nonextension assumption of Proposition 4.1 is retained.
+## Scope of the statement
+
+The theorem uses the fixed local setup in the manuscript. [ProductCover](lean/ProductCover.lean) and [Extension](lean/ProductExtension.lean) encode admitted coordinates, local frames of the ideal, the inner cover and extension domains. The class $N$ is specified by the inverse transition of these ideal frames on the divisor. The nonextension hypothesis excludes every positive multiple of this class from the image of restriction in unitary Čech cohomology.
+
+The intrinsic formulation still calls for identifying this class with the geometric normal bundle and translating the bundle isomorphism condition to the stated cohomological one. The local statement takes a flat cocycle on the neighborhood and meromorphic sections written in parallel frames. A construction starting with an abstract flat bundle on the divisor would also have to supply these frames and the flat extension to the neighborhood.
 
 ## Further proof details
 

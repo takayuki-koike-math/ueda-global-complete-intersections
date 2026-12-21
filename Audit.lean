@@ -1,5 +1,6 @@
 import ActualPole
 import AdaptedBand
+import AdaptedEstimate
 import AdaptedPrimitives
 import AdjunctionVolume
 import AdjunctionVolumeChart
@@ -64,11 +65,16 @@ import CompactMoving
 import CompactPullback
 import CompactStokes
 import CompactWedge
+import ComplexCovector
 import ComplexNormalEmbedding
 import ComplexSlope
 import ContinuousTransition
 import Convergence
 import CotangentCharts
+import CotangentClosed
+import CotangentEncoding
+import CotangentFiber
+import CotangentPull
 import Countersequence
 import CoverRotation
 import CoverSpin
@@ -105,6 +111,7 @@ import DolbeaultMapNatural
 import DolbeaultPull
 import EmbeddingEstimate
 import EmbeddingPolar
+import EstimateFromFrames
 import ExactPoleClass
 import ExponentialField
 import ExteriorCharts
@@ -149,9 +156,22 @@ import FiniteMontel
 import FinitePanels
 import FixedTube
 import FlatGerm
+import FlatTrace
 import FormIdentity
+import FrameAtlas
 import FrameChange
+import FrameCoordinates
 import FrameMatch
+import FrameNative
+import FrameSmoothAtlas
+import FrameSmoothChange
+import FrameSmoothMatrix
+import FrameSmoothWeight
+import FrameTransition
+import FrameTransitionBundle
+import FrameTransitionCore
+import FrameTransitionMap
+import FramedSections
 import FrechetPointForms
 import GaugeDirection
 import GeneralCounter
@@ -189,6 +209,9 @@ import IdealRank
 import IdealSequence
 import IdealSubmersion
 import ImageComparison
+import InducedLocal
+import InducedMetric
+import InducedMetricCharts
 import InnerPanelMatch
 import Inverse
 import KahlerClosed
@@ -234,9 +257,25 @@ import LinearOriented
 import LinearTurns
 import Linearize
 import LocalCoefficient
+import LocalDbar
+import LocalDbarFirst
+import LocalDbarMatrix
+import LocalDbarRead
+import LocalDbarSlots
+import LocalDbarSymbol
 import LocalDisk
+import LocalGramBlock
+import LocalGramCanonical
+import LocalGramIntegral
+import LocalGramOperators
+import LocalGramPoint
+import LocalGramWeight
 import LocalLimit
+import LocalOperatorsFromForms
 import LocalSerreLifts
+import LocalWedge
+import LocalWedgeExact
+import LocalWedgeMatrix
 import LogCoeff
 import Majorant
 import MeasuredCharts
@@ -424,9 +463,11 @@ import ProductExtension
 import ProductExtensionAgreement
 import ProductExtensionRay
 import ProductFamily
+import ProductFormRead
 import ProductInput
 import ProductNumerator
 import ProductSections
+import ProductSupremum
 import ProjectedFamily
 import ProjectedFrame
 import ProjectedParallel
@@ -435,6 +476,7 @@ import ProjectionCenter
 import ProjectionCutoff
 import ProjectionMixed
 import Proposition41
+import Proposition41Framed
 import PurePositiveAtlas
 import PushCohomology
 import PushResolution
@@ -568,6 +610,7 @@ import TwistedSymbols
 import TwistedWedge
 import UniformEstimate
 import UniformOriented
+import UniformSupremum
 import UniformTubeData
 import UnitLimit
 import VanishingIdeal
@@ -580,6 +623,7 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.Prepared.data
 #print axioms KT3.SerreRestriction.StepTwo.Prepared.transverse
 #print axioms KT3.SerreRestriction.StepTwo.Prepared.vanishes
+#print axioms KT3.LaurentFamily.uniform_adapted
 #print axioms KT3.Primitive.normalCoord_zero
 #print axioms KT3.Primitive.adapted_of_axis
 #print axioms KT3.Primitive.primitives_of_pullback
@@ -753,6 +797,10 @@ import VolumePoint
 #print axioms KT3.FixedTube.converges_of_coefficients
 #print axioms KT3.SerreRestriction.NormalCover.Panels.tubeData_of_limits
 #print axioms ANNS.ManifoldFormMaps.OnCompact.wedgeOne
+#print axioms KT3.Covectors.hol_recover
+#print axioms KT3.Covectors.read_realize
+#print axioms KT3.Covectors.read_zero
+#print axioms KT3.Covectors.read_pull
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Embedding.real
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Embedding.normal
 #print axioms KT3.SerreRestriction.NormalCover.velocity_linear
@@ -764,6 +812,16 @@ import VolumePoint
 #print axioms KT3.Laurent.UniformEstimate.operator_inverse
 #print axioms KT3.Laurent.UniformEstimate.scalar_inverse
 #print axioms KT3.LaurentFamily.CotangentCharts.toFormCharts
+#print axioms KT3.Covectors.real_value
+#print axioms KT3.Covectors.real_closed
+#print axioms KT3.Covectors.analytic_closed
+#print axioms KT3.Covectors.cycle_point
+#print axioms KT3.Covectors.injective
+#print axioms KT3.Covectors.bijective
+#print axioms KT3.Covectors.value
+#print axioms KT3.Covectors.change_chart
+#print axioms KT3.Covectors.two
+#print axioms KT3.Covectors.pull
 #print axioms KT3.Laurent.InnerBound.toPowerBound
 #print axioms KT3.Laurent.example_at
 #print axioms KT3.Laurent.countersequence
@@ -880,6 +938,7 @@ import VolumePoint
 #print axioms KT3.LaurentFamily.uniform_of_embedding
 #print axioms KT3.IdealSequence.image_polar
 #print axioms KT3.IdealSequence.image_ae_outside
+#print axioms KT3.LaurentFamily.uniform_from_frames
 #print axioms KT3.ResidueCohomology.induced_boundary
 #print axioms KT3.CanonicalDual.primitive_of_zero
 #print axioms ANNS.NormalTube.partial_continuousAt
@@ -987,11 +1046,44 @@ import VolumePoint
 #print axioms KT3.FixedTube.eval_eq
 #print axioms KT3.flat_germ_of_cofinal_orders
 #print axioms KT3.flat_germ
+#print axioms KT3.FlatTrace.eval
+#print axioms KT3.FlatTrace.closed
+#print axioms KT3.FlatTrace.germ
 #print axioms KT3.Primitive.localZeroSet_identity
 #print axioms KT3.Primitive.identity_of_frames
+#print axioms KT3.FrameAtlas.dimension
+#print axioms KT3.FrameAtlas.preserving
+#print axioms KT3.FrameAtlas.read
+#print axioms KT3.FrameAtlas.smooth
 #print axioms KT3.SerreTube.frame_change
+#print axioms KT3.FrameTransition.coverNative
+#print axioms KT3.FrameTransition.frames
+#print axioms KT3.FrameTransition.frames_preserving
 #print axioms KT3.Laurent.phase_ratio_tendsto
 #print axioms KT3.Laurent.match_frames
+#print axioms KT3.FrameTransition.dim_live
+#print axioms KT3.FrameTransition.slots
+#print axioms KT3.FrameTransition.smooth_native
+#print axioms KT3.FrameTransition.display_smooth
+#print axioms KT3.FrameTransition.changeMap_smooth_atlas
+#print axioms KT3.FrameTransition.changeMap_continuous
+#print axioms KT3.FrameTransition.changeMap_smooth
+#print axioms KT3.FrameTransition.changeMap_paired
+#print axioms KT3.FrameTransition.changeMap_contMDiffOn
+#print axioms KT3.FrameTransition.smooth_of_entries
+#print axioms KT3.FrameTransition.column_smooth
+#print axioms KT3.FrameTransition.changeMap_vector
+#print axioms KT3.FrameTransition.changeMap_self
+#print axioms KT3.FrameTransition.changeMap_comp
+#print axioms KT3.FrameTransition.equiv
+#print axioms KT3.FrameTransition.smoothBundle
+#print axioms KT3.FrameTransition.core
+#print axioms KT3.FrameTransition.read_change
+#print axioms KT3.FrameTransition.transition
+#print axioms KT3.FrameTransition.changeMap_apply
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.Framed.datum
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.Framed.holomorphic
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.Framed.expansion
 #print axioms ANNS.FrechetClosedGraph.uniform_forms
 #print axioms KT3.Laurent.LocalModel.q_limit
 #print axioms KT3.Laurent.LocalModel.outer_one
@@ -1148,6 +1240,18 @@ import VolumePoint
 #print axioms KT3.ImageComparison.respects
 #print axioms KT3.ImageComparison.comparison
 #print axioms KT3.ImageComparison.comparison_bijective
+#print axioms KT3.InducedLocal.pos
+#print axioms KT3.InducedLocal.immersion_pos
+#print axioms KT3.InducedLocal.smooth
+#print axioms KT3.InducedLocal.exterior
+#print axioms KT3.InducedLocal.closed
+#print axioms KT3.InducedMetric.induced
+#print axioms KT3.InducedMetric.induced_near
+#print axioms KT3.InducedMetric.induced_exterior
+#print axioms KT3.InducedMetric.induced_kahler
+#print axioms KT3.InducedMetric.injective
+#print axioms KT3.InducedMetric.change
+#print axioms KT3.InducedMetric.matrix_near
 #print axioms KT3.FixedTube.readXi_withXi
 #print axioms KT3.FixedTube.readAlpha_withXi
 #print axioms KT3.LaurentFamily.InnerPanel.match_of_chart
@@ -1300,7 +1404,33 @@ import VolumePoint
 #print axioms KT3.Step2Flat.frame_closed
 #print axioms KT3.Step2Flat.local_closed
 #print axioms KT3.Step2Flat.smooth_symbol
+#print axioms KT3.SobolevFrames.read_d
+#print axioms KT3.SobolevFrames.read_δ
+#print axioms KT3.LocalDbar.expand_dir
+#print axioms KT3.LocalDbar.first_smooth
+#print axioms KT3.LocalDbar.first_act
+#print axioms KT3.LocalDbar.chart_deriv
+#print axioms KT3.LocalDbar.mult
+#print axioms KT3.LocalDbar.smooth
+#print axioms KT3.SobolevFrames.fields_coord
+#print axioms KT3.SobolevFrames.fields_vector
+#print axioms KT3.SobolevFrames.read_dbar
+#print axioms KT3.SobolevFrames.chart_dimension
+#print axioms KT3.SobolevFrames.enumerate
+#print axioms KT3.LocalDbar.principal
+#print axioms KT3.LocalDbar.covector_ne_zero
 #print axioms KT3.Normal.LocalDisk.reading
+#print axioms KT3.FormBlocks.block_pair
+#print axioms KT3.FormBlocks.write_injective
+#print axioms KT3.SobolevFrames.standard
+#print axioms KT3.SobolevFrames.standard_preserving
+#print axioms KT3.SobolevFrames.gramIntegral
+#print axioms KT3.SobolevFrames.gramStage
+#print axioms KT3.SobolevFrames.gramMiddle
+#print axioms KT3.SobolevFrames.fields_read
+#print axioms KT3.SobolevFrames.gram_point
+#print axioms KT3.SobolevFrames.gram_zero
+#print axioms KT3.SobolevFrames.gramWeight
 #print axioms KT3.Normal.LocalDisk.Reading.trace
 #print axioms KT3.Normal.LocalDisk.density_limit
 #print axioms KT3.Normal.LocalDisk.Reading.center_eq
@@ -1314,8 +1444,18 @@ import VolumePoint
 #print axioms KT3.Normal.LocalDisk.positive_period_limit
 #print axioms KT3.Normal.LocalDisk.exterior_period_limit
 #print axioms KT3.Normal.LocalDisk.logFirst_period_limit
+#print axioms KT3.LocalDbar.principal_exact
+#print axioms KT3.SobolevFrames.localModel
+#print axioms KT3.SobolevFrames.operatorsFromForms
 #print axioms KT3.SerreRestriction.PolarCharts.collar
 #print axioms KT3.SerreRestriction.LocalLifts.toLifts
+#print axioms KT3.SobolevFrames.wedgeMatrix_smooth
+#print axioms KT3.SobolevFrames.wedge_fields
+#print axioms KT3.SobolevFrames.wedge_prev
+#print axioms KT3.SobolevFrames.wedge_next
+#print axioms KT3.LocalDbar.action_vector
+#print axioms KT3.LocalDbar.action_exact
+#print axioms KT3.LocalWedge.act
 #print axioms KT3.Laurent.log_subst_coeff
 #print axioms KT3.Laurent.log_coeff
 #print axioms KT3.Majorant.summable_of_quadratic_le
@@ -1911,6 +2051,7 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Compatible.family
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Compatible.sections
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Compatible.bound
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.formRead
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Datum.computed
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Bound
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.scalar_axis
@@ -1919,6 +2060,9 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.truncate
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Sections.meromorphic
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Sections.equations
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.Bound.lower_radius
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.Datum.circle_iff
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.bound_iff_norm
 #print axioms KT3.SerreRestriction.Projected.linearMixed
 #print axioms KT3.SerreRestriction.Projected.mixed_potentials
 #print axioms KT3.SerreRestriction.Projected.parallel_family
@@ -1950,6 +2094,8 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.Projected.mixedTest
 #print axioms KT3.SerreRestriction.Projected.mixedTest_eq
 #print axioms KT3.LaurentFamily.uniform_of_primitives
+#print axioms KT3.LaurentFamily.Supremum.estimate
+#print axioms KT3.LaurentFamily.proposition_4_1
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_apply
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_symm
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.positiveAtlas
@@ -2361,6 +2507,7 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.NormalCover.choose
 #print axioms KT3.SerreRestriction.NormalCover.neighborhood
 #print axioms KT3.SerreRestriction.NormalCover.frame
+#print axioms KT3.LaurentFamily.uniform_supremum
 #print axioms KT3.LaurentFamily.DataRealization
 #print axioms KT3.LaurentFamily.uniform_of_tube_data
 #print axioms KT3.Laurent.transition_limit

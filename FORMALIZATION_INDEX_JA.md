@@ -4,16 +4,15 @@
 
 ## どの定理を見るか
 
-[KT3.LaurentFamily.uniform_all_sections](lean/AllSections.lean) が現時点の到達点です。命題 4.1 の一様評価を、適合座標や局所枠などの入力のもとで証明しています。原稿の仮定だけからこれらの入力をすべて構成する作業が残っています。
+[KT3.LaurentFamily.proposition_4_1](lean/Proposition41Framed.lean) は原稿の適合被覆と平行単位枠を固定した形で一様評価を与えます。任意の $\rho_0>0$ に対し、次を満たす $C>0$ と $0<\rho\leq\rho_0$ を選べます。
 
-結論の [ProductCover.Bound](lean/ProductInput.lean) では、先に正数 $C,\rho$ を選びます。その後で次のデータを任意に取ります。
+$
+\|h\|_{\mathcal U}\le C\,\|P\|_{\mathcal U\times S^1_\rho}.
+$
 
-- 被覆上の非自明なユニタリ平坦類を表すコサイクル
-- 正の極次数 $\nu$
-- 局所表示 $q_j$ と正則な分子 $w_j^\nu q_j$
-- 重なりでの条件 $\tau_{jk}q_k-q_j=O(w_j)$
+定数を決めた後に、[近傍上の平坦な遷移関数、正の極次数、正則な分子](lean/FramedSections.lean) を量化します。遷移関数を $Y$ に制限した類が非零で、重なりで $\tau_{jk}q_k-q_j=O(w_j)$ が成り立つことを仮定します。分子を $w_j^\nu$ で割って $q_j$ を作ります。
 
-主部の円周上の上界を $M$ とすると、すべての $j$ と $p\in U_j$ について $|h_j(p)|\le CM$ が従います。一様性はこの量化の順序に現れています。
+[上限の定義](lean/ProductSupremum.lean) は開集合上で最大値の存在を要求しません。無限大を許す上限で不等式を証明し、右辺の主部のノルムが有限なら、左辺も有限で通常の実数として不等式が成り立つことを示します。
 
 ## 証明の読み順
 
@@ -22,9 +21,15 @@
 3. [SobolevForms](lean/SobolevForms.lean) は ANNS の滑らかな切断と束値形式を連続線形同型で同定します。[SobolevMatchMetric](lean/SobolevMatchMetric.lean) と [SobolevMatchFrames](lean/SobolevMatchFrames.lean) で計量と体積密度を構成し、積分内積の一致を証明します。[SobolevFormsOperators](lean/SobolevFormsOperators.lean) では局所試験形式の零延長と台の保存を使います。
 4. [ProductEstimate](lean/ProductEstimate.lean) から [NativeGermEstimate](lean/NativeGermEstimate.lean) を通じ、正則化した形式の極限と Stokes の矛盾へ接続します。
 
-## 残っている入力
+## 局所表示と大域化
 
-[適合座標とイデアル枠](lean/ProductCover.lean)、その延長と法束の規格化、[余接枠の変換・外微分・制限の式](lean/ProductCotangent.lean)、[実座標と束値形式の枠の対応](lean/SobolevFormsFrames.lean)、体積保存、三つの局所積分の式、捩った微分と外積の係数表示が主な入力です。平坦束と有理型切断の幾何的な定式化からコサイクル表示に移る部分も確認が必要です。
+[余接束](lean/CotangentFiber.lean) を各座標で複素線形汎関数の空間と同定し、[外微分と制限の式](lean/ProductFormRead.lean) を導きます。[誘導計量](lean/InducedMetric.lean) が Kähler であることは任意の正則はめ込みについて証明しています。
+
+[束値形式の座標被覆](lean/FrameCoordinates.lean) と [捩った Dolbeault 作用素](lean/LocalOperatorsFromForms.lean) を構成し、[AdaptedEstimate](lean/AdaptedEstimate.lean) で評価に代入します。主記号の完全性、三つの局所積分の式、外積の行列表示はこの段階で証明済みです。
+
+## 原稿との対応で残る点
+
+[適合座標とイデアル枠](lean/ProductCover.lean)、[内側の被覆と延長領域](lean/ProductExtension.lean)、法束に対応する遷移関数の規格化を与えます。正の冪が延長できないという仮定はユニタリ Čech 類の制限写像で表します。幾何的な法束とこの類の同定、線束の同型条件との対応、抽象的な平坦束から近傍への平坦延長と局所表示を作る過程は、原稿の記述との照合・形式化が残っています。
 
 ## 検証
 
