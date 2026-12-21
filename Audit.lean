@@ -112,6 +112,7 @@ import DolbeaultPull
 import EmbeddingEstimate
 import EmbeddingPolar
 import EstimateFromFrames
+import EstimateNormal
 import ExactPoleClass
 import ExponentialField
 import ExteriorCharts
@@ -154,9 +155,25 @@ import FaceWindow
 import FiberRotation
 import FiniteMontel
 import FinitePanels
+import FirstOrderCoordinates
 import FixedTube
+import FlatCharacters
+import FlatExtension
+import FlatExtensionClass
+import FlatExtensionDomain
+import FlatExtensionGauge
+import FlatExtensionInside
+import FlatExtensionNarrow
+import FlatExtensionProduct
+import FlatExtensionRadius
+import FlatExtensionTube
 import FlatGerm
+import FlatLineExtension
+import FlatPicardPull
+import FlatPower
 import FlatTrace
+import FlatTrivializations
+import FlatUnion
 import FormIdentity
 import FrameAtlas
 import FrameChange
@@ -213,6 +230,15 @@ import InducedLocal
 import InducedMetric
 import InducedMetricCharts
 import InnerPanelMatch
+import IntrinsicNormal
+import IntrinsicNormalCoordinates
+import IntrinsicNormalDifferential
+import IntrinsicNormalExact
+import IntrinsicNormalFrames
+import IntrinsicNormalParallel
+import IntrinsicNormalQuotient
+import IntrinsicNormalReal
+import IntrinsicNormalSlope
 import Inverse
 import KahlerClosed
 import KahlerEstimate
@@ -321,6 +347,7 @@ import NativeTwist
 import NaturalEstimate
 import NormalBasisChange
 import NormalCartesian
+import NormalCharacter
 import NormalCircle
 import NormalCocycle
 import NormalComplexOrientation
@@ -336,6 +363,14 @@ import NormalLocalPair
 import NormalLocalPlane
 import NormalMovingKernel
 import NormalPartial
+import NormalPicard
+import NormalPicardAlong
+import NormalPicardDual
+import NormalPicardFrame
+import NormalPicardOrder
+import NormalPicardPhases
+import NormalPicardUnit
+import NormalPicardValues
 import NormalPlane
 import NormalPlaneCoord
 import NormalRadius
@@ -344,6 +379,7 @@ import NormalRead
 import NormalReflection
 import NormalWord
 import Normalize
+import OpenCoefficient
 import OpenWindows
 import OrientedCartesianData
 import OrientedField
@@ -442,6 +478,7 @@ import PolePrimitive
 import PoleProductContinuity
 import PoleRepresentatives
 import PoleScalarReading
+import PoleTensor
 import PoleTrace
 import PoleTwistedNumerator
 import PositiveFace
@@ -463,9 +500,13 @@ import ProductExtension
 import ProductExtensionAgreement
 import ProductExtensionRay
 import ProductFamily
+import ProductFlatLift
 import ProductFormRead
 import ProductInput
 import ProductNumerator
+import ProductPoleFrame
+import ProductPoleOverlap
+import ProductPoleSections
 import ProductSections
 import ProductSupremum
 import ProjectedFamily
@@ -476,7 +517,9 @@ import ProjectionCenter
 import ProjectionCutoff
 import ProjectionMixed
 import Proposition41
+import Proposition41Bundles
 import Proposition41Framed
+import Proposition41Geometric
 import PurePositiveAtlas
 import PushCohomology
 import PushResolution
@@ -939,6 +982,7 @@ import VolumePoint
 #print axioms KT3.IdealSequence.image_polar
 #print axioms KT3.IdealSequence.image_ae_outside
 #print axioms KT3.LaurentFamily.uniform_from_frames
+#print axioms KT3.LaurentFamily.estimate_normal
 #print axioms KT3.ResidueCohomology.induced_boundary
 #print axioms KT3.CanonicalDual.primitive_of_zero
 #print axioms ANNS.NormalTube.partial_continuousAt
@@ -1040,15 +1084,66 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.NormalCover.panels
 #print axioms KT3.SerreRestriction.NormalCover.Panels.subset
 #print axioms KT3.SerreRestriction.NormalCover.Panels.partition
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.unit_of_firstOrder
 #print axioms KT3.functional_limit
 #print axioms KT3.tubeFunctional
 #print axioms KT3.FixedTube.toTubeStokes
 #print axioms KT3.FixedTube.eval_eq
+#print axioms KT3.FlatPicard.realize_class
+#print axioms KT3.FlatPicard.realize_flat
+#print axioms KT3.FlatPicard.character
+#print axioms KT3.FlatPicard.nonzero
+#print axioms KT3.FlatPicard.injective
+#print axioms KT3.FlatExtension.chart_contractible
+#print axioms KT3.FlatExtension.exists_edges
+#print axioms KT3.FlatExtension.class_restrict
+#print axioms KT3.FlatExtension.represents
+#print axioms KT3.FlatExtension.lift
+#print axioms KT3.FlatExtension.trivializing
+#print axioms KT3.FlatExtension.eval_inflate
+#print axioms KT3.FlatExtension.closed_inflate
+#print axioms KT3.FlatExtension.recover
+#print axioms KT3.FlatExtension.restrict_adjust
+#print axioms KT3.FlatExtension.prescribed
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.narrow_parallel
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.narrow_inside
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.narrow
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.narrow_extension
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.narrow_normalized
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.convex_ambient
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.chart_contractible
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.product_contractible
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.narrow_products
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.recover_ray
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.common_radius
+#print axioms KT3.SerreRestriction.mem_tubeDomain
+#print axioms KT3.SerreRestriction.projection_on_tube
 #print axioms KT3.flat_germ_of_cofinal_orders
 #print axioms KT3.flat_germ
+#print axioms KT3.FlatPicard.extend
+#print axioms KT3.FlatPicard.Parallel.picard
+#print axioms KT3.FlatPicard.Parallel.transition
+#print axioms KT3.FlatPicard.Parallel.coefficient
+#print axioms KT3.FlatPicard.parallel
+#print axioms KT3.FlatPicard.unit_square
+#print axioms KT3.FlatPicard.pull
+#print axioms KT3.FlatPicard.pull_class
+#print axioms KT3.FlatPicard.power_class
+#print axioms KT3.FlatPicard.class_exclusion
+#print axioms KT3.FlatPicard.exclusion_iff
 #print axioms KT3.FlatTrace.eval
 #print axioms KT3.FlatTrace.closed
 #print axioms KT3.FlatTrace.germ
+#print axioms KT3.FlatPicard.equivSheaf
+#print axioms KT3.FlatPicard.presents
+#print axioms KT3.FlatPicard.factor
+#print axioms KT3.FlatPicard.localCoefficient
+#print axioms KT3.FlatPicard.into
+#print axioms KT3.FlatPicard.on_union
+#print axioms KT3.FlatPicard.in_frames
+#print axioms KT3.FlatPicard.coefficient
+#print axioms KT3.FlatPicard.trace_character
+#print axioms KT3.FlatPicard.trace_nonzero
 #print axioms KT3.Primitive.localZeroSet_identity
 #print axioms KT3.Primitive.identity_of_frames
 #print axioms KT3.FrameAtlas.dimension
@@ -1255,6 +1350,38 @@ import VolumePoint
 #print axioms KT3.FixedTube.readXi_withXi
 #print axioms KT3.FixedTube.readAlpha_withXi
 #print axioms KT3.LaurentFamily.InnerPanel.match_of_chart
+#print axioms KT3.IntrinsicNormal.quotientIso_apply
+#print axioms KT3.IntrinsicNormal.normal_class
+#print axioms KT3.IntrinsicNormal.project_holomorphic
+#print axioms KT3.IntrinsicNormal.normal_sequence
+#print axioms KT3.IntrinsicNormal.read_project
+#print axioms KT3.IntrinsicNormal.read_surjective
+#print axioms KT3.IntrinsicNormal.change_coordinate
+#print axioms KT3.IntrinsicNormal.normal_transition
+#print axioms KT3.IntrinsicNormal.normal_frame
+#print axioms KT3.IntrinsicNormal.differential_eval
+#print axioms KT3.IntrinsicNormal.read_differential
+#print axioms KT3.IntrinsicNormal.differential_holomorphic
+#print axioms KT3.IntrinsicNormal.onto
+#print axioms KT3.IntrinsicNormal.vanishes
+#print axioms KT3.IntrinsicNormal.kernel_eq
+#print axioms KT3.IntrinsicNormal.exact_fiber
+#print axioms KT3.IntrinsicNormal.basis_read
+#print axioms KT3.IntrinsicNormal.eval_generator
+#print axioms KT3.IntrinsicNormal.read_idx
+#print axioms KT3.IntrinsicNormal.section_good
+#print axioms KT3.IntrinsicNormal.holFrame
+#print axioms KT3.IntrinsicNormal.frame_change
+#print axioms KT3.HolomorphicQuotient.identify_projection
+#print axioms KT3.HolomorphicQuotient.iso
+#print axioms KT3.HolomorphicQuotient.holomorphic
+#print axioms KT3.HolomorphicQuotient.exact_projection
+#print axioms KT3.IntrinsicNormal.RealFiber.iso_mk
+#print axioms KT3.IntrinsicNormal.RealFiber.plane
+#print axioms KT3.IntrinsicNormal.RealFiber.plane_apply
+#print axioms KT3.IntrinsicNormal.read_center
+#print axioms KT3.IntrinsicNormal.slope_project
+#print axioms KT3.IntrinsicNormal.slope_plane
 #print axioms KT3.Inverse.shifted_summable
 #print axioms KT3.Inverse.local_inverse
 #print axioms KT3.KahlerClosed.representative_eq
@@ -1571,6 +1698,9 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.NormalCover.basis_change
 #print axioms ANNS.BoxFormStokes.Polar.angles_volume
 #print axioms ANNS.BoxFormStokes.Polar.cartesian_polar
+#print axioms KT3.LaurentFamily.normal_character
+#print axioms KT3.LaurentFamily.normal_flat
+#print axioms KT3.LaurentFamily.normal_nonextension_iff
 #print axioms KT3.Normal.dir_deriv
 #print axioms KT3.Normal.Disc.along
 #print axioms KT3.Normal.Disc.radial
@@ -1617,6 +1747,27 @@ import VolumePoint
 #print axioms ANNS.NormalTube.exists_local_plane
 #print axioms ANNS.NormalTube.MovingKernel.pair
 #print axioms ANNS.BoxFormStokes.Polar.vertical_not_conjugate
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.closed_of_normalized
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.normal_picard
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.parallel_of_normalized
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.exists_normalized
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.normalized_unique
+#print axioms KT3.LinePull.frames
+#print axioms KT3.LinePull.restricted_coeff
+#print axioms KT3.LinePull.inverse_presents
+#print axioms KT3.LinePull.closed_of_inverse
+#print axioms KT3.LinePull.dual_class
+#print axioms KT3.LinePull.along
+#print axioms KT3.LinePull.transition
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.ratio_of_order
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.normalized_of_order
+#print axioms KT3.PhaseEdge.read
+#print axioms KT3.PhaseEdge.ext
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.parallel_of_unit
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.unique_normalized
+#print axioms KT3.LinePull.presents_of_coeff
+#print axioms KT3.LinePull.transition_neg
+#print axioms KT3.LinePull.class_neg
 #print axioms ANNS.NormalTube.metric_plane
 #print axioms ANNS.NormalTube.finrank_perpendicular
 #print axioms ANNS.NormalTube.normalCore
@@ -1648,6 +1799,8 @@ import VolumePoint
 #print axioms ANNS.ChapterIII.Bidegree.NormalWord.normalized_matrix
 #print axioms KT3.Laurent.ChartPair.Compatible.scale
 #print axioms KT3.Laurent.normalized_counterexample
+#print axioms KT3.OpenCoefficient.read
+#print axioms KT3.OpenCoefficient.equiv
 #print axioms KT3.SerreRestriction.StepTwo.RawSequence.covered
 #print axioms KT3.SerreRestriction.StepTwo.OpenSupply.supply
 #print axioms KT3.SerreRestriction.NormalCover.circle_read
@@ -1983,6 +2136,9 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.PoleChart.scalar_coordinate
 #print axioms KT3.SerreRestriction.PoleChart.mixed_coordinate
 #print axioms KT3.SerreRestriction.PoleChart.numerator_at
+#print axioms KT3.PoleTensor.frame
+#print axioms KT3.PoleTensor.coeff_frame
+#print axioms KT3.PoleTensor.val_change
 #print axioms KT3.Leading.Trace.scaled
 #print axioms KT3.Leading.compare
 #print axioms KT3.SerreRestriction.PoleChart.sectionMap_eq
@@ -2051,6 +2207,9 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Compatible.family
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Compatible.sections
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Compatible.bound
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.unit_lift
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.supplies_of_retraction
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.supplies_of_tube
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.formRead
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Datum.computed
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Bound
@@ -2058,6 +2217,17 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.holCoef
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.sectionTail
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.truncate
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.idealFinite
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.numerator
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.change
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.matches_iff
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.gen_value
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.w_change
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.poleTau_eq
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.cross
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.overlap
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.tau_eq
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.UnitLift.framed
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Sections.meromorphic
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Sections.equations
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.Bound.lower_radius
@@ -2094,8 +2264,12 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.Projected.mixedTest
 #print axioms KT3.SerreRestriction.Projected.mixedTest_eq
 #print axioms KT3.LaurentFamily.uniform_of_primitives
+#print axioms KT3.LaurentFamily.proposition_4_1_bundles
+#print axioms KT3.LaurentFamily.proposition_4_1_retract
+#print axioms KT3.LaurentFamily.proposition_4_1_tube
 #print axioms KT3.LaurentFamily.Supremum.estimate
 #print axioms KT3.LaurentFamily.proposition_4_1
+#print axioms KT3.LaurentFamily.proposition_4_1_geometric
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_apply
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.pairedCoords_symm
 #print axioms ANNS.ChapterIII.ComplexGeometry.Atlas.Pure.positiveAtlas

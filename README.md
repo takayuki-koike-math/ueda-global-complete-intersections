@@ -12,33 +12,36 @@ $$
 \|h\|_{\mathcal U}\le C\,\|P\|_{\mathcal U\times S^1_\rho}
 $$
 
-with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and every positive pole order. The [Lean theorem](lean/Proposition41Framed.lean) proves the estimate in parallel frames on the fixed adapted cover. [Mathematical inputs](#mathematical-inputs) · [Manuscript mapping](MANUSCRIPT_MAPPING.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
+with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and every positive pole order. The [Lean theorem](lean/Proposition41Geometric.lean) constructs flat extensions and parallel frames on the fixed adapted cover. Its estimate applies to all such choices and to local sections of the pole sheaf. [Mathematical inputs](#mathematical-inputs) · [Manuscript mapping](MANUSCRIPT_MAPPING.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
 | Manuscript | What the code establishes | Lean source |
 | --- | --- | --- |
+| §2, normal line | The holomorphic tangent quotient is isomorphic to the restriction of the dual ideal line. Its class is the normalized Čech class. | [IntrinsicNormal](lean/IntrinsicNormal.lean) · [NormalCharacter](lean/NormalCharacter.lean) |
+| §2, flat extension | A continuous retraction pulls back the locally constant class. A flat holomorphic line realizes the resulting class on the union. | [FlatLineExtension](lean/FlatLineExtension.lean) · [ProductFlatLift](lean/ProductFlatLift.lean) |
+| §4, pole sheaf | In a tensor frame the section has a holomorphic numerator. The order-one overlap relation is equivalent to vanishing of the numerator difference to order at least $\nu+1$. | [ProductPoleFrame](lean/ProductPoleFrame.lean) · [ProductPoleOverlap](lean/ProductPoleOverlap.lean) |
 | §4, Laurent expansion | Normal division recovers the coefficients and the positive-order remainder from the holomorphic numerator. | [LaurentDivideChart](lean/LaurentDivideChart.lean) · [LaurentDivideSections](lean/LaurentDivideSections.lean) |
 | Lemma 4.3 | Cotangent coordinates transform by the complex Jacobian and restrict by the derivative of the inclusion. | [CotangentFiber](lean/CotangentFiber.lean) · [ProductFormRead](lean/ProductFormRead.lean) |
 | Step 1, twisted forms | The smooth bundle of forms, its local Gram integrals, both differentials and the two wedge actions determine the local systems. | [FrameCoordinates](lean/FrameCoordinates.lean) · [LocalOperatorsFromForms](lean/LocalOperatorsFromForms.lean) |
 | Step 2, regularization | The order-one overlap bound gives a holomorphic difference quotient. The given local equation becomes a transverse coordinate. | [AmbientQuotient](lean/AmbientQuotient.lean) · [IdealSubmersion](lean/IdealSubmersion.lean) · [DivisorGerm](lean/DivisorGerm.lean) |
 | Step 3, contradiction | Stokes' theorem and the residue pairing compare the two limits on a fixed tube. | [AxisFormLimits](lean/AxisFormLimits.lean) · [CompactStokes](lean/CompactStokes.lean) |
-| Proposition 4.1 | The proof chooses a single pair of constants for all framed meromorphic data and respects the prescribed radius cap. | [Proposition41Framed](lean/Proposition41Framed.lean) |
+| Proposition 4.1 | The proof chooses a single pair of constants for all framed meromorphic data and respects the prescribed radius cap. | [Proposition41Geometric](lean/Proposition41Geometric.lean) · [Proposition41Bundles](lean/Proposition41Bundles.lean) |
 
 After compiling the modules, add their output directory to `LEAN_PATH` and inspect the assumptions of the theorem with
 
 ```lean
-import Proposition41Framed
+import Proposition41Geometric
 
-#check KT3.LaurentFamily.proposition_4_1
-#print axioms KT3.LaurentFamily.proposition_4_1
+#check KT3.LaurentFamily.proposition_4_1_geometric
+#print axioms KT3.LaurentFamily.proposition_4_1_geometric
 ```
 
-The theorem chooses $C>0$ and $0<\rho\leq\rho_0$ before quantifying over [parallel frames and local sections](lean/FramedSections.lean). The [suprema](lean/ProductSupremum.lean) allow infinity on open sets. If the principal part has finite norm, the theorem also gives finiteness and the real-valued inequality for the constant term.
+The theorem chooses $C>0$ and $0<\rho\leq\rho_0$ before quantifying over [flat lines, parallel frames and local sections](lean/ProductPoleSections.lean). The [suprema](lean/ProductSupremum.lean) allow infinity on open sets. If the principal part has finite norm, the theorem also gives finiteness and the real-valued inequality for the constant term.
 
 ## Mathematical inputs
 
 The proof uses the elliptic estimates, regularity and orthogonal decomposition of [ANNS](https://github.com/takayuki-koike-math/anns-lean) Chapter I §8, the Dolbeault complex and integral pairings of Chapter III, and the Riemann extension theorem in the Oka library.
 
-The proof constructs the [induced Kähler metric](lean/InducedMetric.lean), cotangent formulas and [twisted Dolbeault operators](lean/LocalOperatorsFromForms.lean). It uses the adapted charts, ideal frames and their extensions from the local setup. The normal bundle and the nonextension condition are expressed in Čech coordinates. The [proof map](MANUSCRIPT_MAPPING.md) records the precise scope and the remaining comparisons with the intrinsic bundle formulation.
+The proof constructs the [induced Kähler metric](lean/InducedMetric.lean), cotangent formulas and [twisted Dolbeault operators](lean/LocalOperatorsFromForms.lean). It uses the adapted charts, ideal frames and their extensions from the local setup. The nonextension hypothesis concerns holomorphic isomorphisms of the geometric normal line's positive powers with restrictions of flat lines. [NormalCharacter](lean/NormalCharacter.lean) proves its equivalence to the exclusion in Čech cohomology. The [proof map](MANUSCRIPT_MAPPING.md) lists the geometric inputs and gives a version using a smaller tube.
 
 ## Reproducing the checks
 
@@ -60,7 +63,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **619 modules** and verified **1,905 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **662 modules** and verified **2,036 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

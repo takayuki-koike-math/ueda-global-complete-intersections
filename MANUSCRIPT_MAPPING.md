@@ -4,11 +4,15 @@
 
 ## Reading Proposition 4.1
 
-Start at [`KT3.LaurentFamily.proposition_4_1`](lean/Proposition41Framed.lean). For any positive cap $\rho_0$ the theorem chooses $C>0$ and $0<\rho\leq\rho_0$ before quantifying over the flat cocycle on the neighborhood, pole order and local sections. [UniformSupremum](lean/UniformSupremum.lean) also covers data given directly on the divisor with the order-one overlap relation. [ProductSupremum](lean/ProductSupremum.lean) relates the supremum inequality to the bound by an arbitrary constant $M$.
+Start at [`KT3.LaurentFamily.proposition_4_1_geometric`](lean/Proposition41Geometric.lean). Its first two conclusions are flatness of the geometric normal line and existence of flat extensions and parallel frames. It then chooses $C>0$ and $0<\rho\leq\rho_0$ with $\rho<\rho_*$ for all nontrivial flat coefficient lines, extensions, frames, positive pole orders and local sections satisfying the overlap condition. [Proposition41Framed](lean/Proposition41Framed.lean) is the intermediate estimate with a specified cocycle. [UniformSupremum](lean/UniformSupremum.lean) also covers data given directly on the divisor with the order-one overlap relation. [ProductSupremum](lean/ProductSupremum.lean) relates the supremum inequality to the bound by an arbitrary constant $M$.
 
 | Input or step | Implementation |
 | --- | --- |
 | Initial coordinates | [ProductCover](lean/ProductCover.lean) constructs the holomorphic base projection. [ProductChanges](lean/ProductChanges.lean) and [ProductCharts](lean/ProductCharts.lean) derive the normal coordinate and its change on the zero section. |
+| Geometric normal line | [IntrinsicNormal](lean/IntrinsicNormal.lean) constructs the holomorphic quotient and exact sequence. [IntrinsicNormalParallel](lean/IntrinsicNormalParallel.lean) computes the transition using the normal derivatives. [IntrinsicNormalSlope](lean/IntrinsicNormalSlope.lean) relates these derivatives to velocities in the metric tube. |
+| Nonextension | [NormalPicard](lean/NormalPicard.lean) compares the inverse transition with the dual ideal. [NormalCharacter](lean/NormalCharacter.lean) identifies the class of the quotient and proves both directions of the nonextension criterion via [FlatPower](lean/FlatPower.lean). |
+| Extension to the union | [FlatPicardPull](lean/FlatPicardPull.lean) proves naturality. [FlatLineExtension](lean/FlatLineExtension.lean) lifts a flat line by pulling back its class, and [FlatUnion](lean/FlatUnion.lean) identifies the restriction with the original line. [ProductFlatLift](lean/ProductFlatLift.lean) obtains parallel frames for every lift on the product cover. |
+| Sections with poles | [PoleTensor](lean/PoleTensor.lean) iterates tensor product with the dual ideal. [ProductPoleFrame](lean/ProductPoleFrame.lean) gives a bijection with holomorphic numerators. [ProductPoleOverlap](lean/ProductPoleOverlap.lean) compares the two overlap relations, including the power of the local equation. |
 | Parallel frames | [FlatTrace](lean/FlatTrace.lean) restricts locally constant transition functions to the hypersurface and identifies their germs. [FramedSections](lean/FramedSections.lean) divides sections of the structure sheaf by the appropriate power of the local equation. |
 | Meromorphic input | A [datum](lean/ProductInput.lean) specifies the flat cocycle, the pole cap, the local sections and their holomorphic numerators. [Normal division](lean/LaurentDivideNormal.lean) computes each coefficient. [ProductNumerator](lean/ProductNumerator.lean) transfers the order-one condition to the truncation. |
 | Common radii | [ProductDisc](lean/ProductDisc.lean) restricts the overlap estimate to a normal line. [ProductExtension](lean/ProductExtension.lean) and [agreement](lean/ProductExtensionAgreement.lean) supply the changes near compact mixed regions. [CompactDiscs](lean/CompactDiscs.lean) chooses the radii by compactness. |
@@ -27,9 +31,12 @@ Start at [`KT3.LaurentFamily.proposition_4_1`](lean/Proposition41Framed.lean). F
 
 ## Scope of the statement
 
-The theorem uses the fixed local setup in the manuscript. [ProductCover](lean/ProductCover.lean) and [Extension](lean/ProductExtension.lean) encode admitted coordinates, local frames of the ideal, the inner cover and extension domains. The class $N$ is specified by the inverse transition of these ideal frames on the divisor. The nonextension hypothesis excludes every positive multiple of this class from the image of restriction in unitary Čech cohomology.
+The fixed-cover theorem uses [ProductCover](lean/ProductCover.lean), [Extension](lean/ProductExtension.lean), the convex nonempty base charts, the inner cover, product images of common radius, and the [first-order coordinate identity](lean/FirstOrderCoordinates.lean). In particular the defining equations are given as frames of the ideal. The first-order identity implies unit norm on the divisor. Holomorphicity then implies local constancy, giving the unique normalized cocycle. The stated exclusion of isomorphisms is an assumption of Proposition 4.1.
 
-The intrinsic formulation still calls for identifying this class with the geometric normal bundle and translating the bundle isomorphism condition to the stated cohomological one. The local statement takes a flat cocycle on the neighborhood and meromorphic sections written in parallel frames. A construction starting with an abstract flat bundle on the divisor would also have to supply these frames and the flat extension to the neighborhood.
+The map $r$ need only be continuous on the union and restrict to the identity on $Y$. It acts on locally constant coefficients. The extension comes with an isomorphism upon restriction. There is no assertion of uniqueness on an arbitrary union. In [Proposition41Bundles](lean/Proposition41Bundles.lean), `proposition_4_1_tube` obtains a retraction from the metric tube after one common reduction of the transverse radius. The fixed-cover version keeps the original patches.
+
+The local setup is supplied as in §2. The theorem does not construct a finite adapted cover with extended ideal frames from a bare closed immersion. Its correspondence to the paper should be checked with these inputs in mind.
+
 
 ## Further proof details
 
