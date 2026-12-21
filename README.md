@@ -4,7 +4,7 @@ This repository contains a Lean 4 formalization in progress. It is private durin
 
 ## Mathematical status
 
-The principal target is Proposition 4.1. The conditional theorem [uniform_of_axis_charts](lean/AxisEstimate.lean) derives the phase alignment and the boundary and interior integral limits from local data. It uses the [regularized construction](lean/RotatedSequence.lean) and the [Stokes and Serre comparison](lean/CompactStokes.lean).
+The principal target is Proposition 4.1. The conditional theorem [uniform_of_native_equations](lean/NativeGermEstimate.lean) uses the ANNS Dolbeault complex with its integral pairings. It constructs local potentials on coordinate balls, the tube atlas from fixed holomorphic data and the two zero-order adjoints. It applies the [previous convergence argument](lean/AxisEstimate.lean) through the [Stokes and Serre comparison](lean/CompactStokes.lean).
 
 - [PatchRule](lean/PatchRule.lean) derives the residue of the local generator with the differential of the defining equation in the first slot.
 - [MetricExponential](lean/MetricExponential.lean) gives local smooth normal coordinates over a uniform disk. [MetricSides](lean/MetricSides.lean) identifies the two Stokes boundaries.
@@ -23,7 +23,10 @@ The principal target is Proposition 4.1. The conditional theorem [uniform_of_axi
 - [ScalarDegreeSign](lean/ScalarDegreeSign.lean) tracks the sign of the degree-one comparison. [LinearTurns](lean/LinearTurns.lean) extends real potentials from a basis. [PhaseAlignment](lean/PhaseAlignment.lean) normalizes the sequence over a connected cover. [AxisFrames](lean/AxisFrames.lean) proves overlap agreement from the differential equation on connected slices.
 - [OpenWindows](lean/OpenWindows.lean) constructs the compact sets used for the estimates from open charts and transverse coordinates. [PoleCompactLimit](lean/PoleCompactLimit.lean) obtains uniform convergence of numerators from point evaluations. [NativeAxis](lean/NativeAxis.lean) applies this to the ANNS form topology.
 - [AxisFormLimits](lean/AxisFormLimits.lean) treats the boundary primitive away from the pole and the regularized derivative on the closed tube. [BoundaryLimit](lean/BoundaryLimit.lean) and [BulkLimit](lean/BulkLimit.lean) pass from these local estimates to the two integrals at fixed radius.
-- Remaining inputs include local descent on a real basis, open adapted charts with holomorphic overlap quotients, the restriction of the connection to divisor slices and suitable overlaps, the analytic realization of the twisted family, cotangent charts and the assumption excluding flat extensions.
+- [RealPotentialAdmissible](lean/RealPotentialAdmissible.lean) produces real primitives by integration in a convex chart. [DescentMixed](lean/DescentMixed.lean) verifies both the Čech and Dolbeault equations. [AxisConnection](lean/AxisConnection.lean) identifies the pulled-back connection on the divisor.
+- [NormalRay](lean/NormalRay.lean) and [NormalCylinder](lean/NormalCylinder.lean) give a neighborhood basis compatible with radial contraction. [BandFrame](lean/BandFrame.lean), [BandAtlas](lean/BandAtlas.lean) and [BandSupply](lean/BandSupply.lean) assemble charts on a common neighborhood from [fixed local data](lean/LaurentGerm.lean).
+- [StarWedgeAdjoint](lean/StarWedgeAdjoint.lean) constructs the smooth adjoint of left wedge by a scalar (0,1)-form in every admissible bidegree. [NativePairings](lean/NativePairings.lean) and [NativeTwist](lean/NativeTwist.lean) apply it to the three stages of the ANNS complex. [AnnsElliptic](lean/AnnsElliptic.lean) uses elliptic regularity and orthogonal decomposition from ANNS I §8.
+- Remaining inputs include a finite cover with convex coordinate images, the holomorphic germs of the equations and overlap quotients, cotangent charts and the assumption excluding flat extensions. The analytic inputs include the identification of middle-degree forms with smooth bundle sections, local coordinate formulas for the twisted operators and the equality of the Sobolev and integral pairings.
 - [Audit](Audit.lean) lists the compiled modules and the declarations checked for axioms.
 
 ## Checking the proofs
