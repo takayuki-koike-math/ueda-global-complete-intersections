@@ -431,10 +431,48 @@ import LineCokernel
 import LineIdeal
 import LineReduction
 import LineStalkCoordinates
+import LinearAllOrders
 import LinearAngularFrame
 import LinearCover
+import LinearDivisor
 import LinearExponential
+import LinearFirstDensity
+import LinearFirstDivisor
+import LinearFirstNormal
+import LinearFrameANNS
+import LinearFrameExact
+import LinearFrameGlue
+import LinearFrameLift
+import LinearFrameNear
+import LinearFramePhase
+import LinearFrameRestriction
+import LinearFrameSelect
+import LinearGluing
+import LinearHypersurface
+import LinearInverse
+import LinearInverseJets
+import LinearInverseUnit
+import LinearMatchDescent
+import LinearMatchLocal
+import LinearMatched
 import LinearOriented
+import LinearProduct
+import LinearProductCharts
+import LinearProductType
+import LinearRankOne
+import LinearRealize
+import LinearRescale
+import LinearScalar
+import LinearScalarFlat
+import LinearScalarInverse
+import LinearScalarRegular
+import LinearScalarTerms
+import LinearSectionFour
+import LinearSeparation
+import LinearSeries
+import LinearSeriesAnalytic
+import LinearSeriesBound
+import LinearSimultaneous
 import LinearTurns
 import Linearize
 import LocalCoefficient
@@ -675,6 +713,7 @@ import ProjectionBand
 import ProjectionCenter
 import ProjectionCutoff
 import ProjectionMixed
+import Proposition31
 import Proposition41
 import Proposition41Bundles
 import Proposition41Framed
@@ -733,6 +772,7 @@ import ScalarPrimitiveOne
 import ScalarPull
 import ScalarSection
 import ScalarSubmersion
+import Section3Linearization
 import Section3Slices
 import Section41Fixed
 import Section41Intrinsic
@@ -2308,14 +2348,108 @@ import VolumePoint
 #print axioms ANNS.ChapterII.Ringed.LineStalk.exists_coord
 #print axioms ANNS.ChapterII.Ringed.LineStalk.coeff
 #print axioms ANNS.ChapterII.Ringed.LineStalk.read_precomp
+#print axioms KT3.CI.vanishes_of_orders
+#print axioms KT3.CI.Cover.exact_of_orders
+#print axioms KT3.CI.Cover.exact_of_types
 #print axioms ANNS.NormalTube.AngularFrame.IsLinear.transition
 #print axioms ANNS.NormalTube.AngularFrame.IsLinear.orient
 #print axioms KT3.SerreRestriction.linearOrientedCharts
 #print axioms KT3.SerreRestriction.NormalCover.exists_rotations
 #print axioms KT3.SerreRestriction.NormalCover.linearCover_linear
 #print axioms KT3.SerreRestriction.NormalCover.linearCover_rotations
+#print axioms KT3.CI.FlatNear.dual
+#print axioms KT3.CI.corrected_frame
+#print axioms KT3.CI.ratio_unit_of_eqn
+#print axioms KT3.CI.divisor_of_defining
 #print axioms ANNS.NormalTube.DiskTube.exists_linear_inverse_closed
+#print axioms KT3.CI.Product.first_dense
+#print axioms KT3.CI.first_ratio
+#print axioms KT3.CI.Selection.first_dense
+#print axioms KT3.CI.Selection.flat_first
+#print axioms KT3.CI.Cover.first_hyperplane
+#print axioms KT3.CI.Cover.first_normal_derivative
+#print axioms KT3.CI.Cover.first_flag
+#print axioms KT3.CI.flat_of_frames
+#print axioms KT3.CI.FlatNear.restrict
+#print axioms KT3.CI.Cover.exact_of_flat
+#print axioms KT3.CI.glue_frames
+#print axioms KT3.CI.LiftOpen.lift_unit
+#print axioms KT3.CI.LiftOpen.adapt
+#print axioms KT3.CI.LineAtlas.Reframe.factor_const
+#print axioms KT3.CI.LineAtlas.Reframe.parallel_iff
+#print axioms KT3.CI.LineAtlas.Reframe.near_change
+#print axioms KT3.CI.Cover.normalized_value
+#print axioms KT3.CI.Cover.normalized_phase
+#print axioms KT3.CI.FlatOn.flatNear
+#print axioms KT3.CI.flatNear_iff
+#print axioms KT3.CI.Cover.exact_of_restriction
+#print axioms KT3.CI.flat_pull_iff
+#print axioms KT3.CI.FlatOn.congr
+#print axioms KT3.CI.FlatNear.congr
+#print axioms KT3.CI.FlatNear.iso
+#print axioms KT3.CI.Cover.select_parallel
+#print axioms KT3.CI.Cover.corrected_components
+#print axioms KT3.CI.Cover.corrected_unit
+#print axioms KT3.CI.Cover.linearized
+#print axioms KT3.CI.Cover.Linearized.flat
+#print axioms KT3.CI.Hypersurface.flatNear
+#print axioms KT3.CI.hypersurface_convergence
+#print axioms KT3.CI.Cover.Linearized.flatOn
+#print axioms KT3.CI.Selection.realize_inverse
+#print axioms KT3.CI.transfer_inverse
+#print axioms KT3.CI.Cover.ofType_inverse
+#print axioms KT3.CI.Cover.evaluate_good
+#print axioms KT3.CI.Cover.inverse_unit
+#print axioms KT3.CI.match_below
+#print axioms KT3.CI.match_locality
+#print axioms KT3.CI.match_on
+#print axioms KT3.CI.match_at
+#print axioms KT3.CI.match_unique
+#print axioms KT3.CI.matched_frame
 #print axioms ANNS.NormalTube.DiskTube.linear_oriented_exponential
+#print axioms KT3.CI.product_infinite_type
+#print axioms KT3.CI.matched_ratio
+#print axioms KT3.CI.productPatch
+#print axioms KT3.CI.product_indices
+#print axioms KT3.CI.rankOne_derivative
+#print axioms KT3.CI.matched_infinite_type
+#print axioms KT3.CI.hypersurface_rank_one
+#print axioms KT3.Linearization.realize
+#print axioms KT3.CI.ratio_on
+#print axioms KT3.CI.ratio_comp
+#print axioms KT3.CI.frame_of_unit
+#print axioms KT3.CI.ratio_rescale
+#print axioms KT3.CI.scalar_term
+#print axioms KT3.CI.scalar_sums
+#print axioms KT3.CI.Cover.scalar_input
+#print axioms KT3.CI.Selection.input_on_slice
+#print axioms KT3.CI.Cover.linear_type
+#print axioms KT3.CI.Cover.linear_inverse
+#print axioms KT3.CI.nonlinear_regular
+#print axioms KT3.CI.sums_higher
+#print axioms KT3.CI.sums_terms
+#print axioms KT3.CI.hypersurface_nonextension
+#print axioms KT3.CI.hypersurface_of_extending
+#print axioms KT3.VanishingPull.proper_at
+#print axioms KT3.VanishingPull.separated_at
+#print axioms KT3.CI.FactorHol.unit
+#print axioms KT3.CI.FactorHol.tangent
+#print axioms KT3.CI.Selection.series_data
+#print axioms KT3.CI.factor_summable
+#print axioms KT3.CI.factor_tail
+#print axioms KT3.CI.Cover.series_factor
+#print axioms KT3.CI.Cover.series_tail
+#print axioms KT3.CI.smallVector_open
+#print axioms KT3.CI.smallVector_zero
+#print axioms KT3.CI.factorTerm_analytic
+#print axioms KT3.CI.factorTerm_geometric
+#print axioms KT3.CI.factor_geometric
+#print axioms KT3.CI.seriesFactor_analytic
+#print axioms KT3.CI.block_sup
+#print axioms KT3.CI.factorTerm_sup
+#print axioms KT3.CI.factorTerm_zero
+#print axioms KT3.CI.seriesFactor_zero
+#print axioms KT3.CI.Cover.simultaneous
 #print axioms KT3.LaurentFamily.LinearPotentials.compare_basis
 #print axioms KT3.LaurentFamily.LinearPotentials.tendsto_real
 #print axioms KT3.LaurentFamily.LinearPotentials.ofBasis
@@ -3076,6 +3210,10 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.Projected.connection_eq
 #print axioms KT3.SerreRestriction.Projected.mixedTest
 #print axioms KT3.SerreRestriction.Projected.mixedTest_eq
+#print axioms KT3.CI.FlatNear.shrink
+#print axioms KT3.CI.torsion_linearization
+#print axioms KT3.CI.proposition_3_1
+#print axioms KT3.CI.linearization_of_remaining_cases
 #print axioms KT3.LaurentFamily.uniform_of_primitives
 #print axioms KT3.LaurentFamily.proposition_4_1_bundles
 #print axioms KT3.LaurentFamily.proposition_4_1_retract
@@ -3236,6 +3374,8 @@ import VolumePoint
 #print axioms KT3.KahlerOne.ScalarSection.smooth
 #print axioms KT3.KahlerOne.ScalarSection.linear
 #print axioms KT3.Normal.scalar_chart
+#print axioms KT3.CI.section_3_linearization
+#print axioms KT3.CI.proposition_3_1_nontorsion
 #print axioms KT3.CI.section_3_slices
 #print axioms KT3.LaurentFamily.section_4_1_fixed
 #print axioms KT3.LaurentFamily.section_4_1_intrinsic

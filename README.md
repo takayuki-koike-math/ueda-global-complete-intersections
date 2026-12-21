@@ -18,7 +18,9 @@ with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and e
 
 If the restricted line is non-torsion, there is a unique family of holomorphic coefficients for the inverse series. For every $m\ge0$, the inverse of the truncation through degree $m+1$ exists on [open subsets of the chosen products](lean/CISelectedJets.lean) and glues modulo $\mathcal I_Y^{m+2}$. The coefficients extend across the closures of the base patches. This statement holds in every positive codimension.
 
-**Section 3.** The [compact slices theorem](lean/SliceCompact.lean) constructs the component $S_v$ containing $Y$ for an open dense set of regular directions. It gives the induced Kähler metric and the line bundle identifications. [The reduction](lean/Section3Slices.lean) transfers infinite type and identifies the unique one-variable inverse coefficients in the inherited product charts. Given convergent inverse germs on the hypersurfaces, it proves normal convergence of the original series on a common disk in the normal variables. The step supplying those germs from a hypersurface linearization remains open in this statement.
+**Proposition 3.1.** In the non-torsion case, [the reduction](lean/Section3Linearization.lean) takes the hypersurface corollary as its sole additional mathematical input. On each [compact slice](lean/SliceCompact.lean) it constructs the inverse germs that give convergence in all normal variables. The [local inverses](lean/LinearInverse.lean) determine [unitary frames](lean/LinearGluing.lean) of the original line on a neighborhood inside any prescribed neighborhood of $Y$.
+
+[The statement in all codimensions](lean/Proposition31.lean) uses the hypersurface corollary directly in codimension one, including torsion. In higher codimension the finite-order case retains an explicit input from the argument citing [K2, Theorem 1.1(ii)] in Section 2. [The Section 4 proof](lean/LinearSectionFour.lean) establishes the hypersurface corollary when no positive tensor power of the normal line extends as a unitary flat line. The other hypersurface case remains an input.
 
 **Application in §§4.1 and 4.3.** In the hypersurface case, [the combined theorem](lean/Section4InfiniteType.lean) chooses the cover and a positive radius using Proposition 4.1. Assuming infinite type on that cover, it constructs the unique coefficients, proves absolute and uniform convergence, and obtains [holomorphic defining functions](lean/CorrectionDefining.lean) satisfying $t_{jk}u_k=u_j$ on the smaller overlaps. The solution [realizes every finite jet](lean/JetRealization.lean).
 
@@ -34,6 +36,8 @@ If the restricted line is non-torsion, there is a unique family of holomorphic c
 | Lemma 3.2 | Regular directions form an open dense set. The first section cuts out $Y$ simply on the connected compact slice. | [SliceLocusDirections](lean/SliceLocusDirections.lean) · [SliceCompact](lean/SliceCompact.lean) |
 | Proposition 3.1, restriction | One formal system restricts to all regular slices and preserves the gluing order. | [SliceSolutions](lean/SliceSolutions.lean) · [SliceIdentification](lean/SliceIdentification.lean) |
 | Lemma 3.3 | Convergent germs in each direction give a common exponential bound and normal convergence. | [SliceGrowth](lean/SliceGrowth.lean) · [SliceConvergence](lean/SliceConvergence.lean) |
+| Proposition 3.1, linearization | The two inverse identities hold with varying base point. The unitary frames give the original sections their corrected coordinates. | [LinearHypersurface](lean/LinearHypersurface.lean) · [LinearInverse](lean/LinearInverse.lean) · [Proposition31](lean/Proposition31.lean) |
+| §4, hypersurface corollary | Under nonextension, infinite type on varying covers gives flatness of the divisor line near the hypersurface. | [LinearProduct](lean/LinearProduct.lean) · [LinearDivisor](lean/LinearDivisor.lean) · [LinearSectionFour](lean/LinearSectionFour.lean) |
 | §4, pole sheaf | In a tensor frame the section has a holomorphic numerator. The order-one overlap relation is equivalent to vanishing of the numerator difference to order at least $\nu+1$. | [ProductPoleFrame](lean/ProductPoleFrame.lean) · [ProductPoleOverlap](lean/ProductPoleOverlap.lean) |
 | §4, Laurent expansion | Normal division recovers the coefficients and the positive-order remainder from the holomorphic numerator. | [LaurentDivideChart](lean/LaurentDivideChart.lean) · [LaurentDivideSections](lean/LaurentDivideSections.lean) |
 | Lemma 4.3 | Cotangent coordinates transform by the complex Jacobian and restrict by the derivative of the inclusion. | [CotangentFiber](lean/CotangentFiber.lean) · [ProductFormRead](lean/ProductFormRead.lean) |
@@ -48,7 +52,7 @@ After compiling the modules, add their output directory to `LEAN_PATH` and inspe
 
 ```lean
 import Lemma24Ambient
-import Section3Slices
+import Proposition31
 import Section4InfiniteType
 
 #check KT3.CI.coordinates_2_3
@@ -68,7 +72,18 @@ import Section4InfiniteType
 #print KT3.CI.Hypersurface
 #print KT3.CI.Selection.ScalarInput
 #print KT3.CI.Selection.Converges
-#print axioms KT3.CI.section_3_slices
+#print KT3.CI.HypersurfaceAssertion
+#check KT3.CI.proposition_3_1_nontorsion
+#print KT3.CI.Selection.Realizes
+#print KT3.CI.Cover.Linearized
+#print KT3.CI.FlatOn
+#check KT3.CI.proposition_3_1
+#print KT3.CI.TorsionDivisorInput
+#check KT3.CI.hypersurface_nonextension
+#print KT3.CI.ExtendingPowerAssertion
+#check KT3.CI.linearization_of_remaining_cases
+#print axioms KT3.CI.proposition_3_1
+#print axioms KT3.CI.linearization_of_remaining_cases
 
 #check KT3.LocalChoice.coordinates_2_3
 #check KT3.LaurentFamily.proposition_4_1_geometric
@@ -108,7 +123,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **887 modules** and verified **2,824 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **927 modules** and verified **2,924 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

@@ -35,7 +35,19 @@
 3. [無限型の移送](lean/SliceInfinite.lean) では、切断の一次微分と重なりの誤差が属するイデアルの冪を引き戻します。[共通因子](lean/SliceRadialFactor.lean) から、補題2.4の各有限打ち切りの逆関数もスライスを保ちます。[元の基底座標を保つ積被覆](lean/SliceLocusProductsCover.lean) で、[一変数の逆変換の係数](lean/SliceIdentification.lean) が $F^1_{j,\mu}(z;(1,v))$ と一致します。
 4. [補題3.3](lean/SliceGrowth.lean) では方向ごとに正則な和の芽があれば、各方向の収束半径が異なっても、全方向で共通の指数評価と[正規収束](lean/SliceConvergence.lean) が得られます。結論は内側の被覆の閉包上で一様です。
 
-[スライスの構成と無限型の移送](lean/SliceReduction.lean) は収束を仮定しません。命題3.1全体に向けては、超曲面での線形化からこの被覆での `Selection.ScalarInput` を与え、収束した多変数の逆変換から近傍の線形化を完成させる段階が残っています。
+### 命題3.1 の線形化
+
+[非捩れの場合の定理](lean/Section3Linearization.lean) は、原稿どおり超曲面版の系を仮定します。任意に指定した $Y$ の近傍 $T$ に対して $Y\subset V\subset T$ となる開集合 $V$ を取り、$L|_V$ が ANNS 定義2.123 の意味でユニタリ平坦になることを示します。
+
+1. [各スライスで超曲面版を適用](lean/LinearHypersurface.lean) し、[一次微分を指定した定義関数](lean/LinearFrameExact.lean) を作ります。基点を固定して逆変換を展開すると、[一変数の収束条件](lean/LinearScalarFlat.lean) が得られます。係数は一意性から元の多変数係数を制限したものに一致します。
+2. [収束した級数と共通因子](lean/LinearSeries.lean) から [局所逆](lean/LinearInverse.lean) を構成します。基点も動かして両側の逆写像の等式を示し、[すべての打ち切りの逆変換と比較](lean/LinearInverseJets.lean) します。遷移式の差がイデアルの全冪に入るので、[局所環での分離性](lean/LinearSeparation.lean) から芽が一致します。
+3. [特異曲線版の有限被覆の縮小定理を適用](lean/LinearRealize.lean) して、すべての重なりで同時に式を成立させます。$w_j=\lambda_j u_j$ の単元で [枠を取り直す](lean/LinearGluing.lean) と、大域切断の成分が $u_j$ となります。$Y$ 上では $\lambda_j=1$、外では少なくとも一成分が零でないことから遷移係数の絶対値は 1 です。
+
+[全余次元の定理](lean/Proposition31.lean) では、余次元1なら捩れも超曲面版から従います。余次元2以上の捩れの場合は、[第1成分の零集合内の法方向の変換則](lean/LinearFirstNormal.lean) と、[その因子から元の束への移行](lean/LinearFirstDivisor.lean) を証明しました。§2 が K2 定理1.1(ii) から得る第1因子の局所方程式の存在を `TorsionDivisorInput` として明示しています。
+
+### §4 からの接続
+
+[非延長の場合の超曲面版](lean/LinearSectionFour.lean) は、正の法束冪が周囲の空間上のユニタリ平坦線束の制限と同型にならないと仮定します。[枠と生成元の対応](lean/LinearMatched.lean) から、次数ごとに異なる被覆を許した無限型を [§4 の積被覆に移し](lean/LinearProduct.lean)、補正後の定義関数から [因子束の近傍平坦性](lean/LinearDivisor.lean) を導きます。これを命題3.1に代入した `linearization_of_remaining_cases` の入力は、上記の捩れの場合と、正の法束冪が延長できる超曲面の場合の `ExtendingPowerAssertion` です。
 
 ## 命題4.1を各次数に適用する
 
