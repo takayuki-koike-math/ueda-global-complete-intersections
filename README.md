@@ -14,7 +14,9 @@ $$
 
 with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and every positive pole order. The [fixed-cover theorem](lean/Proposition41Geometric.lean) applies to the adapted coordinates of §2.3. The [intrinsic theorem](lean/Proposition41Intrinsic.lean) constructs such a cover from the geometric hypotheses, supplies flat extensions and parallel frames, and proves the estimate on that cover.
 
-**Lemma 2.4.** On a fixed product cover with scalar unitary normal transitions and a non-torsion line, [the formal correction](lean/Lemma24Ideal.lean) exists and is unique in every positive codimension. Infinite type supplies one system at each order. These systems can be chosen independently. The proof shows that their lower jets agree, constructs the coefficients of the inverse series, and proves that the inverse of the truncation through degree $m+1$ glues modulo $\mathcal I_Y^{m+2}$. Starting on a larger cover gives extension across the closures of the smaller patches.
+**Lemma 2.4.** The [ambient theorem](lean/Lemma24Ambient.lean) starts with transverse global sections of a line bundle whose restriction to $Y$ is unitary flat. It chooses a finite product cover in any prescribed neighborhood of $Y$. The cover and the flat frames witnessing [infinite type](lean/CIFrames.lean) may vary with the order. The [transfer theorem](lean/CIAmbientTransfer.lean) preserves the prescribed jets on every mixed overlap.
+
+If the restricted line is non-torsion, there is a unique family of holomorphic coefficients for the inverse series. For every $m\ge0$, the inverse of the truncation through degree $m+1$ exists on [open subsets of the chosen products](lean/CISelectedJets.lean) and glues modulo $\mathcal I_Y^{m+2}$. The coefficients extend across the closures of the base patches. This statement holds in every positive codimension.
 
 **Application in §§4.1 and 4.3.** In the hypersurface case, [the combined theorem](lean/Section4InfiniteType.lean) chooses the cover and a positive radius using Proposition 4.1. Assuming infinite type on that cover, it constructs the unique coefficients, proves absolute and uniform convergence, and obtains [holomorphic defining functions](lean/CorrectionDefining.lean) satisfying $t_{jk}u_k=u_j$ on the smaller overlaps. The solution [realizes every finite jet](lean/JetRealization.lean).
 
@@ -22,7 +24,8 @@ with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and e
 
 | Manuscript | What the code establishes | Lean source |
 | --- | --- | --- |
-| §2.3, local coordinates | Flat conormal frames lift to defining functions. Each becomes the last coordinate of an adapted holomorphic chart. | [FlatIdeal](lean/FlatIdeal.lean) · [IdealWindow](lean/IdealWindow.lean) · [FlatIdealConormal](lean/FlatIdealConormal.lean) |
+| §2.3, any codimension | Transverse global sections give products with a common radius. The line frames match the flat structure on the base. | [CISelection](lean/CISelection.lean) · [CICommonRatio](lean/CICommonRatio.lean) |
+| §2.3, hypersurface coordinates | Flat conormal frames lift to defining functions. Each becomes the last coordinate of an adapted holomorphic chart. | [FlatIdeal](lean/FlatIdeal.lean) · [IdealWindow](lean/IdealWindow.lean) · [FlatIdealConormal](lean/FlatIdealConormal.lean) |
 | §2.3, cover and radii | A finite inner cover yields products extending past their closures, unitary phases on overlaps and common radii. | [Coordinates23](lean/Coordinates23.lean) · [IdealProductClosure](lean/IdealProductClosure.lean) · [IdealOverlapRadii](lean/IdealOverlapRadii.lean) |
 | §2, normal line | The holomorphic tangent quotient is isomorphic to the restriction of the dual ideal line. Its class is the normalized Čech class. | [IntrinsicNormal](lean/IntrinsicNormal.lean) · [NormalCharacter](lean/NormalCharacter.lean) |
 | §2, flat extension | A continuous retraction pulls back the locally constant class. A flat holomorphic line realizes the resulting class on the union. | [FlatLineExtension](lean/FlatLineExtension.lean) · [ProductFlatLift](lean/ProductFlatLift.lean) |
@@ -39,9 +42,15 @@ with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and e
 After compiling the modules, add their output directory to `LEAN_PATH` and inspect the hypotheses and the order of the quantifiers with
 
 ```lean
-import Lemma24Ideal
+import Lemma24Ambient
 import Section4InfiniteType
 
+#check KT3.CI.coordinates_2_3
+#check KT3.CI.Cover.ambient_transfer
+#check KT3.CI.lemma_2_4_ambient
+#print KT3.CI.InfiniteType
+#print KT3.CI.Selection.AmbientConclusion
+#print axioms KT3.CI.lemma_2_4_ambient
 #check KT3.VectorJet.lemma_2_4_ideal_extended
 #check KT3.SerreRestriction.StepTwo.ProductCover.lemma_2_4_hypersurface
 #check KT3.LaurentFamily.section_4_from_infinite_type
@@ -86,7 +95,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **782 modules** and verified **2,436 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **825 modules** and verified **2,630 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

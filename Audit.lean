@@ -48,6 +48,43 @@ import BulkJacobian
 import BulkLimit
 import BulkMeasure
 import BulkOrientation
+import CIAmbientTransfer
+import CIAtlas
+import CIAtlasChanges
+import CICommonRatio
+import CIEquations
+import CIFormal
+import CIFrames
+import CILine
+import CILineEdges
+import CILineMaximum
+import CILineMixed
+import CILineRigidity
+import CIMixedCompose
+import CIMixedMove
+import CIMixedPatch
+import CIMixedTransfer
+import CINormalized
+import CIOverlap
+import CIOverlapAnalytic
+import CIOverlapDifferential
+import CIOverlapNeighborhood
+import CIOverlapOrder
+import CIOverlapParam
+import CIOverlapProduct
+import CIOverlapStages
+import CIOverlapStalk
+import CIOverlapType
+import CIOverlapVanishing
+import CIOverlapZero
+import CIProduct
+import CIProductDomains
+import CIProductSelection
+import CIRefine
+import CISelectedJets
+import CISelection
+import CITransport
+import CITransverse
 import CanonicalDual
 import CanonicalExt
 import CanonicalUntwist
@@ -325,6 +362,10 @@ import JetRigidity
 import JetShrink
 import JetShrinkCech
 import JetShrinkCover
+import JetTransport
+import JetTransportCompose
+import JetTransportExtend
+import JetTransportGlue
 import JetType
 import JetVanish
 import JetVanishBlocks
@@ -369,6 +410,8 @@ import LaurentTailLimits
 import LaurentUpdate
 import LeadingClass
 import Lemma24
+import Lemma24Ambient
+import Lemma24CompleteIntersection
 import Lemma24Extended
 import Lemma24Extension
 import Lemma24Ideal
@@ -921,6 +964,179 @@ import VolumePoint
 #print axioms KT3.SerreTube.Bulk.Transport.change
 #print axioms KT3.SerreTube.Bulk.det_first
 #print axioms KT3.SerreTube.Bulk.Transport.of_chart
+#print axioms KT3.CI.Cover.move_ambient
+#print axioms KT3.CI.Cover.ambient_transfer
+#print axioms KT3.CI.Cover.read
+#print axioms KT3.CI.Cover.on_fiber
+#print axioms KT3.CI.Cover.swap_zero
+#print axioms KT3.CI.Cover.swap_comp
+#print axioms KT3.CI.Cover.normal_swap
+#print axioms KT3.CI.Cover.normal_derivative
+#print axioms KT3.CI.Cover.changes
+#print axioms KT3.CI.Cover.coherent
+#print axioms KT3.CI.Selection.in_frame
+#print axioms KT3.CI.Selection.common_ratio
+#print axioms KT3.CI.Cover.formal_of_equations
+#print axioms KT3.CI.Cover.equations_of_stages
+#print axioms KT3.CI.Cover.equations_iff
+#print axioms KT3.CI.Cover.characters
+#print axioms KT3.CI.Cover.formal
+#print axioms KT3.CI.Cover.ofType_iff
+#print axioms KT3.CI.Cover.hasType
+#print axioms KT3.CI.LineAtlas.ofFlat
+#print axioms KT3.CI.LineAtlas.good
+#print axioms KT3.CI.LineAtlas.factor_good
+#print axioms KT3.CI.LineAtlas.factor_eq
+#print axioms KT3.CI.LineAtlas.factor_mul
+#print axioms KT3.CI.LineAtlas.t_mul
+#print axioms KT3.CI.LineAtlas.t_ne
+#print axioms KT3.CI.LineAtlas.t_const
+#print axioms KT3.CI.LineAtlas.w_eq
+#print axioms KT3.CI.LineAtlas.change
+#print axioms KT3.CI.LineAtlas.self
+#print axioms KT3.CI.LineAtlas.t_inv
+#print axioms KT3.CI.LineAtlas.parallel
+#print axioms KT3.CI.LineAtlas.read
+#print axioms KT3.CI.LineAtlas.presents
+#print axioms KT3.CI.LineAtlas.closed
+#print axioms KT3.CI.LineAtlas.cls
+#print axioms KT3.CI.norm_rigidity
+#print axioms KT3.CI.norm_local_constant
+#print axioms KT3.CI.LineAtlas.Reframe.represent
+#print axioms KT3.CI.LineAtlas.Reframe.cross_good
+#print axioms KT3.CI.LineAtlas.Reframe.cross_eq
+#print axioms KT3.CI.LineAtlas.Reframe.cross_ne
+#print axioms KT3.CI.LineAtlas.Reframe.phase_ne
+#print axioms KT3.CI.LineAtlas.Reframe.mul_phase
+#print axioms KT3.CI.LineAtlas.Reframe.phase_mul
+#print axioms KT3.CI.LineAtlas.Reframe.change
+#print axioms KT3.CI.LineAtlas.Reframe.phase_good
+#print axioms KT3.CI.LineAtlas.Reframe.ratio_eq
+#print axioms KT3.CI.LineAtlas.Reframe.ratio_near
+#print axioms KT3.CI.LineAtlas.Reframe.local_ratio
+#print axioms KT3.CI.LineAtlas.Reframe.common_norm
+#print axioms KT3.CI.LineAtlas.Reframe.phase_const
+#print axioms KT3.CI.Cover.move_near
+#print axioms KT3.CI.Cover.move_right
+#print axioms KT3.CI.Cover.move_left
+#print axioms KT3.CI.Cover.scale_first
+#print axioms KT3.CI.Cover.scale_const
+#print axioms KT3.CI.Cover.move_regular
+#print axioms KT3.CI.Cover.move_tangent
+#print axioms KT3.CI.Patch.mixed_zero
+#print axioms KT3.CI.Patch.mixed_along
+#print axioms KT3.CI.Patch.mixed_bound
+#print axioms KT3.CI.Patch.mixed_comp
+#print axioms KT3.CI.Patch.mixed_first
+#print axioms KT3.CI.Cover.mixed_transfer
+#print axioms KT3.CI.Cover.mixed_type_iff
+#print axioms KT3.CI.Cover.mixed_infinite_iff
+#print axioms KT3.CI.Cover.type_iff_of_sections
+#print axioms KT3.CI.Cover.infinite_iff_of_sections
+#print axioms KT3.CI.chart_derivative
+#print axioms KT3.CI.same_first_iff
+#print axioms KT3.CI.Cover.prescribed_derivative
+#print axioms KT3.CI.Cover.normalized_iff
+#print axioms KT3.CI.Patch.to_zero
+#print axioms KT3.CI.Patch.unsplit_zero
+#print axioms KT3.CI.Patch.from_zero
+#print axioms KT3.CI.Patch.split_tendsto
+#print axioms KT3.CI.Patch.unsplit_tendsto
+#print axioms KT3.CI.Patch.to_tendsto
+#print axioms KT3.CI.Patch.from_tendsto
+#print axioms KT3.CI.Patch.to_from
+#print axioms KT3.CI.Patch.from_to
+#print axioms KT3.CI.Patch.in_chart
+#print axioms KT3.CI.Patch.pull
+#print axioms KT3.CI.Patch.pull_fiber
+#print axioms KT3.CI.Patch.analytic
+#print axioms KT3.CI.Patch.localize_tangent
+#print axioms KT3.CI.Patch.axis_good
+#print axioms KT3.CI.Patch.axis_derivative
+#print axioms KT3.CI.Patch.ambient_normalized
+#print axioms KT3.CI.Cover.defines
+#print axioms KT3.CI.Cover.surj
+#print axioms KT3.CI.Cover.defining_neighborhood
+#print axioms KT3.CI.Patch.pull_ideal
+#print axioms KT3.CI.Patch.inPower_iff
+#print axioms KT3.CI.Patch.push_ideal
+#print axioms KT3.CI.Patch.out_zero
+#print axioms KT3.CI.Patch.out_good
+#print axioms KT3.CI.Patch.param_zero
+#print axioms KT3.CI.Product.normal
+#print axioms KT3.CI.Product.on_fiber
+#print axioms KT3.CI.Product.inside
+#print axioms KT3.CI.Cover.ambient_stages
+#print axioms KT3.Jet.represent
+#print axioms KT3.Jet.represent_both
+#print axioms KT3.Jet.represent_good
+#print axioms KT3.Jet.Param.read_germ
+#print axioms KT3.Jet.Param.read_bijective
+#print axioms KT3.Jet.Param.read_add
+#print axioms KT3.Jet.Param.read_mul
+#print axioms KT3.Jet.Param.equiv_germ
+#print axioms KT3.CI.Cover.normal_deriv_eq
+#print axioms KT3.CI.Cover.fixed_iff
+#print axioms KT3.CI.Cover.defect_iff
+#print axioms KT3.CI.Cover.to_ambient_type
+#print axioms KT3.CI.Cover.to_local_type
+#print axioms KT3.CI.Cover.ambient_type_iff
+#print axioms KT3.CI.Cover.ambient_infinite_iff
+#print axioms KT3.CI.Patch.vanishes
+#print axioms KT3.CI.Patch.zero_axis
+#print axioms KT3.CI.Patch.map_defining
+#print axioms KT3.CI.Patch.mem_power
+#print axioms KT3.Jet.normal_zero_iff
+#print axioms KT3.CI.Product.trace
+#print axioms KT3.CI.product_at
+#print axioms KT3.CI.Product.extension_le
+#print axioms KT3.CI.Product.extension_closure
+#print axioms KT3.CI.Product.extension_trace
+#print axioms KT3.CI.Product.extension_image
+#print axioms KT3.CI.Product.room
+#print axioms KT3.CI.Product.chart_room
+#print axioms KT3.CI.Product.domain_extension
+#print axioms KT3.CI.Product.domain_closure
+#print axioms KT3.CI.Product.domain_src
+#print axioms KT3.CI.Product.domain_image
+#print axioms KT3.CI.Product.domain_trace
+#print axioms KT3.CI.Product.prescribed_image
+#print axioms KT3.CI.Product.center_inner
+#print axioms KT3.CI.Product.closed_inner
+#print axioms KT3.CI.Product.closed_middle
+#print axioms KT3.CI.Product.center_d
+#print axioms KT3.CI.Product.outer_ball
+#print axioms KT3.CI.Product.middle_ball
+#print axioms KT3.CI.Product.inner_ball
+#print axioms KT3.CI.select_products
+#print axioms KT3.CI.Cover.subatlas
+#print axioms KT3.CI.Cover.type_refine_iff
+#print axioms KT3.CI.Cover.infinite_refine_iff
+#print axioms KT3.CI.Cover.restrict_formal
+#print axioms KT3.CI.Selection.infinite_iff
+#print axioms KT3.CI.Selection.solutions
+#print axioms KT3.CI.Selection.lemma_2_4
+#print axioms KT3.CI.select
+#print axioms KT3.CI.Selection.domain_sub
+#print axioms KT3.CI.Selection.equations
+#print axioms KT3.CI.Selection.domain_trace
+#print axioms KT3.CI.Selection.small
+#print axioms KT3.CI.Selection.inside
+#print axioms KT3.CI.Selection.atlas
+#print axioms KT3.CI.realize_type
+#print axioms KT3.CI.Cover.type_iff
+#print axioms KT3.CI.Cover.infinite_iff
+#print axioms KT3.CI.components_good
+#print axioms KT3.CI.components_val
+#print axioms KT3.CI.ratio_val
+#print axioms KT3.CI.ratio_ne
+#print axioms KT3.CI.components_change
+#print axioms KT3.CI.components_derivative
+#print axioms KT3.CI.components_surj
+#print axioms KT3.CI.IsTransverse.at_frame
+#print axioms KT3.CI.LineAtlas.surj
+#print axioms KT3.CI.LineAtlas.zero_at
+#print axioms KT3.CI.LineAtlas.zeros
 #print axioms KT3.CanonicalDual.twist_zero
 #print axioms KT3.CanonicalDual.represents
 #print axioms KT3.CanonicalDual.closed
@@ -1790,6 +2006,23 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_w
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_factor
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.shrink_extension
+#print axioms KT3.VectorJet.transport_regular
+#print axioms KT3.VectorJet.derivative_close
+#print axioms KT3.VectorJet.tangent_transport
+#print axioms KT3.VectorJet.Near.symm
+#print axioms KT3.VectorJet.Near.trans
+#print axioms KT3.VectorJet.Near.slice
+#print axioms KT3.VectorJet.Near.map
+#print axioms KT3.VectorJet.transport_comp
+#print axioms KT3.VectorJet.near_iff
+#print axioms KT3.VectorJet.Subatlas.error_iff
+#print axioms KT3.VectorJet.Subatlas.restrict_type
+#print axioms KT3.VectorJet.Subatlas.extend_type
+#print axioms KT3.VectorJet.Subatlas.type_iff
+#print axioms KT3.VectorJet.Subatlas.infinite_iff
+#print axioms KT3.VectorJet.Tangent.mono
+#print axioms KT3.VectorJet.agree_terms
+#print axioms KT3.VectorJet.glue_jet
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.type_system
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.truncate_type
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.jet_unit
@@ -1952,6 +2185,10 @@ import VolumePoint
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.infinite_of_finite
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.formal_correction
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.lemma_2_4_hypersurface
+#print axioms KT3.CI.Selection.ambient_conclusion
+#print axioms KT3.CI.lemma_2_4_ambient
+#print axioms KT3.CI.coordinates_2_3
+#print axioms KT3.CI.lemma_2_4
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.lemma_2_4_extended
 #print axioms KT3.VectorJet.OfType.restrictTo
 #print axioms KT3.VectorJet.Formal.restrictTo

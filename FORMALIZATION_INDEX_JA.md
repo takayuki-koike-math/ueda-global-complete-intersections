@@ -2,7 +2,19 @@
 
 [英語の概要](README.md)　[原稿と Lean の対応表](MANUSCRIPT_MAPPING.md)　[検査対象](Audit.lean)
 
-## 補題2.4　無限型から形式補正係数を作る
+## 補題2.4　大域切断から積座標を構成し、無限型を移送する
+
+入口は [lemma_2_4_ambient](lean/Lemma24Ambient.lean) です。コンパクト Hausdorff な複素多様体 $X$ への連結な $Y$ の閉埋め込み、可逆層 $L$ とその $r$ 本の大域切断、$L|_Y$ のユニタリ平坦性を与えます。$r>0$ は任意です。$Y$ 上で全切断が消え、微分が階数 $r$ をもつことを [IsTransverse](lean/CITransverse.lean) としました。近傍での主張なので、$Y$ から離れた共通零点の有無は問いません。
+
+| 原稿の段階 | Lean での構成 |
+| --- | --- |
+| §2.3 の枠と座標 | [平坦枠に合わせた局所枠](lean/CILine.lean) を選び、[積座標](lean/CIProduct.lean) の最後の $r$ 成分を同じ枠での切断の表示に取ります。[共通の比](lean/CICommonRatio.lean) は成分で割らず、ベクトルの等式として示します。 |
+| 被覆の選択 | [三重に入れ子にした有限被覆](lean/CIProductSelection.lean) と共通半径を選び、[開集合の像と閉包の包含](lean/CIProductDomains.lean) を示します。有限部分被覆と共通半径の同時選択には、特異曲線リポジトリの [CompactWidths](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/blob/93f9337745c16a3e8a3b735a3163d0e5160443fc/LeanProjects/UedaTypeLinearization/UedaTypeLinearization/LocalExtension/CompactWidths.lean) を使います。 |
+| 無限型 | [HasType と InfiniteType](lean/CIFrames.lean) では次数ごとに被覆・枠・定義関数を選べます。全微分は [許容座標に依存せず](lean/CINormalized.lean)、遷移差の次数は [定義イデアルの茎の冪](lean/CIOverlapVanishing.lean) で判定します。 |
+| 被覆間の移送 | [異なる平坦枠の比の局所定数性](lean/CILineRigidity.lean) を使い、[有限次数の係数を貼り合わせます](lean/JetTransportGlue.lean)。[ambient_transfer](lean/CIAmbientTransfer.lean) では新旧パッチの重なりすべてでジェットが一致します。[infinite_iff](lean/CITransport.lean) により、無限型を任意の適合積被覆で検査できます。 |
+| 一意性と延長 | [制限直線束の非捩れ性](lean/CIFormal.lean) から一意性を導きます。[Equations](lean/CIEquations.lean) は原稿にある片側の打ち切り方程式です。[Solutions](lean/CISelectedJets.lean) は実際に選んだ積領域内で開近傍と逆関数を与えます。全次数の係数は共通の大きい被覆へ延長されます。 |
+
+## 固定積座標で形式補正係数を作る
 
 [lemma_2_4_ideal_extended](lean/Lemma24Ideal.lean) は、任意の正の余次元で、共通のスカラー遷移をもつ固定積座標を扱います。コンパクト連結な $Y$ の被覆、$L|_Y$ を表すユニタリな Čech コサイクル、その非捩れ性、[正則な座標変換と法方向の一次項](lean/JetVectorChartsData.lean) を与えます。座標変換の基底成分は法変数に依存して構いません。
 
@@ -12,7 +24,7 @@
 4. [OpenStage](lean/Lemma24Vector.lean) は次数 $m+1$ までの打ち切りに対し、開近傍で両側の逆関数の等式を与えます。[IdealStages](lean/JetVectorIdeal.lean) は遷移差と、任意の型 $m+1$ 以上の系との差がともに $\mathcal I_Y^{m+2}$ に成分ごとに入ることを表します。$m=0$ では $u_j^{[0]}=w_j$ です。
 5. 大きい被覆で無限型を仮定し、各閉包が元のパッチに入る被覆に制限して正則延長を得ます。一意性は小さい被覆だけで定義された解にも及びます。
 
-超曲面の場合は [lemma_2_4_hypersurface](lean/Lemma24.lean) が閉埋め込みの定義イデアルの茎と幾何的な法束を使います。[section_4_from_infinite_type](lean/Section4InfiniteType.lean) は、§4 の仮定から選んだ被覆で無限型を仮定すると、係数の一意存在、共通半径での収束、厳密な貼り合わせ、[全有限ジェットとの一致](lean/JetRealization.lean) をまとめて与えます。一般の被覆変更による無限型の不変性と、高余次元で埋め込みから積座標を選ぶ過程は、この定理の範囲外です。
+超曲面の場合は [lemma_2_4_hypersurface](lean/Lemma24.lean) が閉埋め込みの定義イデアルの茎と幾何的な法束を使います。[section_4_from_infinite_type](lean/Section4InfiniteType.lean) は、§4 の仮定から選んだ被覆で無限型を仮定すると、係数の一意存在、共通半径での収束、厳密な貼り合わせ、[全有限ジェットとの一致](lean/JetRealization.lean) をまとめて与えます。この §4 の定理は超曲面用の型の条件を選択済みの被覆で受け取ります。大域切断から作る被覆間の比較は上の [CITransport](lean/CITransport.lean) にあります。
 
 ## 命題4.1を各次数に適用する
 
@@ -69,7 +81,7 @@ $$
 
 [固定被覆版](lean/Proposition41Geometric.lean) は §2.3 に従って既に選んだ被覆に使えます。[被覆を選ぶ版](lean/Proposition41Intrinsic.lean) では、積領域の半径 $\rho_*$ が `D.R`、重なりの閉円板の半径が $R$ です。$0<\rho_0<\min(R,R/2)$ を確保します。指定した開近傍内に各積領域の閉包まで入れたい場合には `proposition_4_1_within` を使えます。
 
-ここでの局所データの選択は命題4.1に必要な余次元1の場合を扱います。一般の余次元で複数の切断に対し同時に共通の枠を選ぶ問題は、この定理の範囲外です。
+命題4.1 用の局所データは余次元1の場合を扱います。一般の正の余次元で複数の切断に共通の枠を選び、積座標を構成する定理は [KT3.CI.coordinates_2_3](lean/Lemma24CompleteIntersection.lean) です。
 
 ## 検証
 
