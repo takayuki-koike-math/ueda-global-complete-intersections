@@ -733,6 +733,7 @@ import ScalarPrimitiveOne
 import ScalarPull
 import ScalarSection
 import ScalarSubmersion
+import Section3Slices
 import Section41Fixed
 import Section41Intrinsic
 import Section4InfiniteType
@@ -746,6 +747,67 @@ import SerreFactor
 import SerreIntegral
 import SerreRestriction
 import SerreTube
+import SliceAtlas
+import SliceAtlasBranch
+import SliceAtlasMetric
+import SliceAtlasSard
+import SliceAtlasSardBase
+import SliceAtlasSardTopology
+import SliceAtlasSardZero
+import SliceCompact
+import SliceConvergence
+import SliceDisk
+import SliceDualFrames
+import SliceEquation
+import SliceFirst
+import SliceFlat
+import SliceGrowth
+import SliceIdealLine
+import SliceIdealPower
+import SliceIdentification
+import SliceInfinite
+import SliceLocus
+import SliceLocusBranch
+import SliceLocusCritical
+import SliceLocusDirections
+import SliceLocusFrame
+import SliceLocusIncidence
+import SliceLocusLocal
+import SliceLocusOpen
+import SliceLocusProducts
+import SliceLocusProductsAdmits
+import SliceLocusProductsBranch
+import SliceLocusProductsChart
+import SliceLocusProductsCover
+import SliceLocusProductsHolomorphic
+import SliceLocusProductsHomeomorph
+import SliceLocusRank
+import SliceLocusRatio
+import SliceLocusRegular
+import SliceLocusSard
+import SliceNormal
+import SliceOrder
+import SlicePullFrame
+import SliceRadial
+import SliceRadialBaire
+import SliceRadialBounds
+import SliceRadialDivision
+import SliceRadialFactor
+import SliceRadialForward
+import SliceRadialGrowth
+import SliceRadialInverse
+import SliceRadialLeading
+import SliceRadialSard
+import SliceRadialSardChange
+import SliceRadialSardFiber
+import SliceRadialSeries
+import SliceReduction
+import SliceScalar
+import SliceScalarEquations
+import SliceSolutions
+import SliceTransverse
+import SliceUnit
+import SliceZero
 import SlopeNonzero
 import SmallSpherePatches
 import SmoothBallExtension
@@ -3174,6 +3236,7 @@ import VolumePoint
 #print axioms KT3.KahlerOne.ScalarSection.smooth
 #print axioms KT3.KahlerOne.ScalarSection.linear
 #print axioms KT3.Normal.scalar_chart
+#print axioms KT3.CI.section_3_slices
 #print axioms KT3.LaurentFamily.section_4_1_fixed
 #print axioms KT3.LaurentFamily.section_4_1_intrinsic
 #print axioms KT3.LaurentFamily.section_4_from_infinite_type
@@ -3212,6 +3275,199 @@ import VolumePoint
 #print axioms KT3.SerreTube.factor_ne
 #print axioms KT3.SerreTube.residue
 #print axioms KT3.SerreTube.integral
+#print axioms KT3.CI.slice_frame_exists
+#print axioms KT3.CI.slice_submanifold
+#print axioms KT3.CI.sliceLift_comp
+#print axioms KT3.CI.sliceLift_unique
+#print axioms KT3.CI.sliceLift_presentation
+#print axioms KT3.CI.locus_submanifold
+#print axioms KT3.CI.locus_pure
+#print axioms KT3.CI.branch_submanifold
+#print axioms KT3.CI.branch_pure
+#print axioms KT3.InducedMetric.differential_comp
+#print axioms KT3.InducedMetric.induced_comp
+#print axioms KT3.CI.sliceMetric_kahler
+#print axioms KT3.CI.sliceMetric_base
+#print axioms KT3.CI.branchMetric_kahler
+#print axioms KT3.CI.Sard.thin
+#print axioms KT3.CI.Sard.nowhere_dense
+#print axioms KT3.CI.Sard.Thin
+#print axioms KT3.CI.Sard.local_meagre
+#print axioms KT3.CI.Sard.large_subset
+#print axioms KT3.CI.Sard.no_slice
+#print axioms KT3.CI.Sard.annihilator
+#print axioms KT3.CI.Sard.diagonal_zero
+#print axioms KT3.CI.Sard.locally_constant
+#print axioms KT3.CI.Sard.zero
+#print axioms KT3.CI.on_component
+#print axioms KT3.CI.compact_slices
+#print axioms KT3.CI.scalarEntry_family
+#print axioms KT3.CI.Selection.germs_on_slice
+#print axioms KT3.CI.Selection.convergence_on_slices
+#print axioms KT3.CI.on_ray
+#print axioms KT3.CI.near_component
+#print axioms KT3.CI.IsTransverse.disk
+#print axioms KT3.VanishingPull.opposite
+#print axioms KT3.CI.LocalEqn.sub
+#print axioms KT3.CI.LocalEqn.opposite
+#print axioms KT3.CI.line_of_localEqn
+#print axioms KT3.CI.head_good
+#print axioms KT3.CI.diff_along
+#print axioms KT3.CI.first_along
+#print axioms KT3.CI.pull_iso
+#print axioms KT3.CI.pull_flat_iff
+#print axioms KT3.CI.pull_flat
+#print axioms KT3.CI.recover_germ
+#print axioms KT3.CI.growth_of_germs
+#print axioms KT3.CI.growth_finite
+#print axioms KT3.CI.Cover.convergence_of_germs
+#print axioms KT3.CI.equation_near
+#print axioms KT3.CI.ideal_class
+#print axioms KT3.VanishingPull.map_le
+#print axioms KT3.VanishingPull.map_pow_le
+#print axioms KT3.CI.Selection.disk_equations
+#print axioms KT3.CI.Selection.disk_identification
+#print axioms KT3.CI.Frames.along
+#print axioms KT3.CI.Frames.OfType.along
+#print axioms KT3.CI.HasType.along
+#print axioms KT3.CI.InfiniteType.along
+#print axioms KT3.CI.mem_locus
+#print axioms KT3.CI.mem_locus_iff
+#print axioms KT3.CI.constraints_good
+#print axioms KT3.CI.slice_frame
+#print axioms KT3.CI.closed_locus
+#print axioms KT3.CI.compact_locus
+#print axioms KT3.CI.branch_subset
+#print axioms KT3.CI.closed_branch
+#print axioms KT3.CI.compact_branch
+#print axioms KT3.CI.IsTransverse.mem_locus
+#print axioms KT3.CI.IsTransverse.connected_branch
+#print axioms KT3.CI.IsTransverse.mem_branch
+#print axioms KT3.CI.locus_off_base
+#print axioms KT3.CI.critical_values_eq
+#print axioms KT3.CI.closed_critical_values
+#print axioms KT3.CI.dense_regular
+#print axioms KT3.CI.exists_regular
+#print axioms KT3.CI.regular_directions
+#print axioms KT3.CI.derivative_scale_zero
+#print axioms KT3.CI.surj_of_scale
+#print axioms KT3.CI.constraints_surj
+#print axioms KT3.CI.continuous_sliceProjection
+#print axioms KT3.CI.continuousAt_constraints
+#print axioms KT3.CI.closed_incidence
+#print axioms KT3.CI.eventually_surj
+#print axioms KT3.CI.regular_near_branch
+#print axioms KT3.CI.closed_singularIncidence
+#print axioms KT3.CI.open_regular
+#print axioms KT3.CI.Selection.ray_pos
+#print axioms KT3.CI.Selection.diskRadius_pos
+#print axioms KT3.CI.Selection.ray_in_ball
+#print axioms KT3.CI.Selection.disk_inverse
+#print axioms KT3.CI.Selection.disk_domain
+#print axioms KT3.CI.Selection.disk_extension
+#print axioms KT3.CI.Selection.disk_margin
+#print axioms KT3.CI.Selection.diskAxis_read
+#print axioms KT3.CI.Selection.diskAxis_admitted
+#print axioms KT3.CI.Selection.disk_analytic
+#print axioms KT3.CI.Selection.disk_data
+#print axioms KT3.CI.Selection.disk_center
+#print axioms KT3.CI.Selection.disk_branch
+#print axioms KT3.CI.Selection.disk_read
+#print axioms KT3.CI.Selection.disk_coord_analytic
+#print axioms KT3.CI.Selection.disk_write
+#print axioms KT3.CI.Selection.disk_image
+#print axioms KT3.CI.Selection.disk_closure
+#print axioms KT3.CI.Selection.diskPatch
+#print axioms KT3.CI.Selection.diskPatch_read
+#print axioms KT3.CI.Selection.diskCover
+#print axioms KT3.CI.Selection.diskCover_g
+#print axioms KT3.CI.Selection.diskCover_base
+#print axioms KT3.CI.Selection.diskChart_pull
+#print axioms KT3.CI.Selection.diskChart_transition
+#print axioms KT3.CI.Selection.diskChart_normal
+#print axioms KT3.CI.Selection.diskParam_val
+#print axioms KT3.CI.Selection.diskChart
+#print axioms KT3.CI.Selection.diskChart_trace
+#print axioms KT3.CI.Selection.diskChart_covers
+#print axioms KT3.CI.sliceProjection_surjective
+#print axioms KT3.CI.constraints_change
+#print axioms KT3.CI.constraints_deriv
+#print axioms KT3.CI.IsTransverse.slice_surjective
+#print axioms KT3.CI.open_affineDomain
+#print axioms KT3.CI.affineRatio_eq
+#print axioms KT3.CI.affineRatio_fiber
+#print axioms KT3.CI.affineRatio_good
+#print axioms KT3.CI.affineRatio_derivative
+#print axioms KT3.CI.base_on_locus
+#print axioms KT3.CI.regular_iff
+#print axioms KT3.CI.Sard.Thin.critical_meagre
+#print axioms KT3.CI.Sard.Thin.critical_values
+#print axioms KT3.CI.dense_regular_of_thin
+#print axioms KT3.CI.lines_on
+#print axioms KT3.CI.order_along
+#print axioms KT3.CI.first_eval
+#print axioms KT3.CI.ratio_along
+#print axioms KT3.CI.truncated_ray
+#print axioms KT3.CI.Cover.term_zero
+#print axioms KT3.CI.Cover.truncated_zero
+#print axioms KT3.CI.Cover.term_linear
+#print axioms KT3.CI.Cover.truncated_linear
+#print axioms KT3.CI.Cover.truncated_smul
+#print axioms KT3.CI.Cover.inverse_linear
+#print axioms KT3.CI.affine_uniform
+#print axioms KT3.CI.Cover.slice_uniform
+#print axioms KT3.CI.sliceCoeff_good
+#print axioms KT3.CI.truncated_slice
+#print axioms KT3.CI.scalar_block
+#print axioms KT3.CI.Cover.component_block
+#print axioms KT3.CI.Cover.sliceCoeff_block
+#print axioms KT3.CI.Radial.shift_sum
+#print axioms KT3.CI.Radial.shift_mem
+#print axioms KT3.CI.Radial.shift_mono
+#print axioms KT3.CI.Radial.shift_diff
+#print axioms KT3.CI.Radial.block_continuous
+#print axioms KT3.CI.Radial.extend_off
+#print axioms KT3.CI.commonCoeff_good
+#print axioms KT3.CI.Cover.common_factor
+#print axioms KT3.CI.Cover.common_truncated
+#print axioms KT3.CI.Cover.forward_transition
+#print axioms KT3.CI.Cover.forward_zero
+#print axioms KT3.CI.radial_base
+#print axioms KT3.CI.growth_of_estimate
+#print axioms KT3.CI.growth_of_circles
+#print axioms KT3.CI.Radial.tangent_scaled
+#print axioms KT3.CI.Radial.lead_close
+#print axioms KT3.CI.Radial.inverse_term
+#print axioms KT3.CI.Radial.part_zero
+#print axioms KT3.CI.Radial.term_scale
+#print axioms KT3.CI.Radial.lead_zero
+#print axioms KT3.CI.Radial.term_good
+#print axioms KT3.CI.Radial.lead_part
+#print axioms KT3.CI.Sard.nonzero
+#print axioms KT3.CI.Sard.projection
+#print axioms KT3.CI.Sard.prescribe
+#print axioms KT3.CI.Sard.critical_comp
+#print axioms KT3.CI.Sard.fiber_critical
+#print axioms KT3.CI.Sard.fiber_thin
+#print axioms KT3.CI.normal_of_geometric
+#print axioms KT3.CI.Cover.slice_convergence
+#print axioms KT3.CI.Selection.restricted
+#print axioms KT3.CI.directional_reduction
+#print axioms KT3.CI.scalarFamily_blocks
+#print axioms KT3.CI.scalarFamily_hol
+#print axioms KT3.CI.scalar_indices
+#print axioms KT3.CI.scalarFamily_truncated
+#print axioms KT3.CI.Cover.equations_unique
+#print axioms KT3.CI.Selection.aligned_frames
+#print axioms KT3.CI.Selection.scalar_equations
+#print axioms KT3.CI.Selection.onSlice
+#print axioms KT3.CI.disk_rank
+#print axioms KT3.CI.IsTransverse.on_branch
+#print axioms KT3.CI.simple_unit
+#print axioms KT3.CI.pullFirst_zero
+#print axioms KT3.CI.pull_class
+#print axioms KT3.CI.NonTorsion.along
+#print axioms KT3.CI.LineAtlas.along
 #print axioms KT3.SerreRestriction.grad_zero_iff_image
 #print axioms KT3.SerreRestriction.grad_zero_iff_tangent
 #print axioms KT3.SerreRestriction.NormalCover.slope_ne_of_ne

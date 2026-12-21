@@ -1,4 +1,4 @@
-# 補題2.4、命題4.1 と補正級数の収束
+# 補題2.4、§3 の超曲面への帰着、命題4.1 と補正級数の収束
 
 [英語の概要](README.md)　[原稿と Lean の対応表](MANUSCRIPT_MAPPING.md)　[検査対象](Audit.lean)
 
@@ -25,6 +25,17 @@
 5. 大きい被覆で無限型を仮定し、各閉包が元のパッチに入る被覆に制限して正則延長を得ます。一意性は小さい被覆だけで定義された解にも及びます。
 
 超曲面の場合は [lemma_2_4_hypersurface](lean/Lemma24.lean) が閉埋め込みの定義イデアルの茎と幾何的な法束を使います。[section_4_from_infinite_type](lean/Section4InfiniteType.lean) は、§4 の仮定から選んだ被覆で無限型を仮定すると、係数の一意存在、共通半径での収束、厳密な貼り合わせ、[全有限ジェットとの一致](lean/JetRealization.lean) をまとめて与えます。この §4 の定理は超曲面用の型の条件を選択済みの被覆で受け取ります。大域切断から作る被覆間の比較は上の [CITransport](lean/CITransport.lean) にあります。
+
+## §3　高余次元から超曲面へ
+
+[section_3_slices](lean/Section3Slices.lean) で結論をまとめています。Lean では $\dim Y=q+1$、切断の本数は $r+1$、第1成分の添字は $0$ です。補題2.4の積座標と形式逆変換を一度選び、その後で方向 $v\in\mathbb C^r$ を動かします。
+
+1. [補題3.2](lean/SliceCompact.lean) では、局所枠によらない方程式で $\widehat S_v$ を定め、$Y$ を含む連結成分を取ります。全方向で $Y$ に沿う正則性が成り立ちます。外側での例外方向は比写像の臨界値です。[臨界値集合が第一類であること](lean/SliceLocusSard.lean) とコンパクト性から、正則方向全体が開稠密になります。測度零はこの証明では扱いません。
+2. [横断円板](lean/SliceDisk.lean) 上で切断の値は $t(1,v)$ です。第一成分の単純零点性と大域的な共通零点の仮定から、[因子と法束の同型](lean/SliceNormal.lean) を得ます。[引き戻した計量](lean/SliceAtlasMetric.lean) は Kähler で、さらに $Y$ に制限した計量も一致します。
+3. [無限型の移送](lean/SliceInfinite.lean) では、切断の一次微分と重なりの誤差が属するイデアルの冪を引き戻します。[共通因子](lean/SliceRadialFactor.lean) から、補題2.4の各有限打ち切りの逆関数もスライスを保ちます。[元の基底座標を保つ積被覆](lean/SliceLocusProductsCover.lean) で、[一変数の逆変換の係数](lean/SliceIdentification.lean) が $F^1_{j,\mu}(z;(1,v))$ と一致します。
+4. [補題3.3](lean/SliceGrowth.lean) では方向ごとに正則な和の芽があれば、各方向の収束半径が異なっても、全方向で共通の指数評価と[正規収束](lean/SliceConvergence.lean) が得られます。結論は内側の被覆の閉包上で一様です。
+
+[スライスの構成と無限型の移送](lean/SliceReduction.lean) は収束を仮定しません。命題3.1全体に向けては、超曲面での線形化からこの被覆での `Selection.ScalarInput` を与え、収束した多変数の逆変換から近傍の線形化を完成させる段階が残っています。
 
 ## 命題4.1を各次数に適用する
 
