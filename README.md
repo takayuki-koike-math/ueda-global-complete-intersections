@@ -14,6 +14,8 @@ $$
 
 with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and every positive pole order. The [fixed-cover theorem](lean/Proposition41Geometric.lean) applies to the adapted coordinates of §2.3. The [intrinsic theorem](lean/Proposition41Intrinsic.lean) constructs such a cover from the geometric hypotheses, supplies flat extensions and parallel frames, and proves the estimate on that cover.
 
+**Application in §§4.1 and 4.3.** The [convergence theorem](lean/Section41Intrinsic.lean) applies Proposition 4.1 to $N_{Y/X}^{-m}$ for all $m\ge1$. It chooses one positive radius for the correction series before the coefficient family is specified. Given the [finite inverse data](lean/CorrectionStages.lean) from Lemma 2.4, it proves absolute and uniform convergence and constructs [holomorphic defining functions](lean/CorrectionDefining.lean) satisfying $t_{jk}u_k=u_j$ throughout the smaller overlaps. The existence of the finite data from infinite type is a separate step.
+
 [Mathematical inputs](#mathematical-inputs) · [Manuscript mapping](MANUSCRIPT_MAPPING.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
 | Manuscript | What the code establishes | Lean source |
@@ -29,20 +31,25 @@ with the same $C$ and $\rho$ for every nontrivial unitary flat line bundle and e
 | Step 2, regularization | The order-one overlap bound gives a holomorphic difference quotient. The given local equation becomes a transverse coordinate. | [AmbientQuotient](lean/AmbientQuotient.lean) · [IdealSubmersion](lean/IdealSubmersion.lean) · [DivisorGerm](lean/DivisorGerm.lean) |
 | Step 3, contradiction | Stokes' theorem and the residue pairing compare the two limits on a fixed tube. | [AxisFormLimits](lean/AxisFormLimits.lean) · [CompactStokes](lean/CompactStokes.lean) |
 | Proposition 4.1 | The proof chooses a single pair of constants for all framed meromorphic data and respects the prescribed radius cap. | [Proposition41Intrinsic](lean/Proposition41Intrinsic.lean) · [Proposition41Geometric](lean/Proposition41Geometric.lean) |
+| §§4.1 and 4.3, coefficient estimates | One majorant bounds every coefficient, including the first two explicit estimates. | [Section41Fixed](lean/Section41Fixed.lean) · [CorrectionBounds](lean/CorrectionBounds.lean) |
+| §4.3, convergence and gluing | The series converges uniformly on a common closed disk. The inverse functions give generators of the ideal on one neighborhood of the hypersurface. | [Section41Intrinsic](lean/Section41Intrinsic.lean) · [CorrectionDefining](lean/CorrectionDefining.lean) |
 
 After compiling the modules, add their output directory to `LEAN_PATH` and inspect the hypotheses and the order of the quantifiers with
 
 ```lean
-import Proposition41Intrinsic
+import Section41Intrinsic
 
 #check KT3.LocalChoice.coordinates_2_3
 #check KT3.LaurentFamily.proposition_4_1_geometric
 #check KT3.LaurentFamily.proposition_4_1_intrinsic
+#check KT3.LaurentFamily.section_4_1_intrinsic
+#print KT3.SerreRestriction.StepTwo.ProductCover.FiniteSystem
 #print KT3.LaurentFamily.BundleEstimate
 #print axioms KT3.LaurentFamily.proposition_4_1_intrinsic
+#print axioms KT3.LaurentFamily.section_4_1_intrinsic
 ```
 
-The theorem chooses $C>0$ and $0<\rho\leq\rho_0$ before quantifying over [flat lines, parallel frames and local sections](lean/ProductPoleSections.lean). The [suprema](lean/ProductSupremum.lean) allow infinity on open sets. If the principal part has finite norm, the theorem also gives finiteness and the real-valued inequality for the constant term.
+Proposition 4.1 chooses $C>0$ and $0<\rho\leq\rho_0$ before quantifying over [flat lines, parallel frames and local sections](lean/ProductPoleSections.lean). The [suprema](lean/ProductSupremum.lean) allow infinity on open sets. If the principal part has finite norm, the theorem also gives finiteness and the real-valued inequality for the constant term.
 
 ## Mathematical inputs
 
@@ -70,7 +77,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **689 modules** and verified **2,127 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **721 modules** and verified **2,216 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

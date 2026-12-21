@@ -1,8 +1,17 @@
-# 命題 4.1 の形式化を読む
+# 命題4.1 と補正級数の収束
 
 [英語の概要](README.md)　[原稿と Lean の対応表](MANUSCRIPT_MAPPING.md)　[検査対象](Audit.lean)
 
-## どの定理を見るか
+## 命題4.1を各次数に適用する
+
+[section_4_1_intrinsic](lean/Section41Intrinsic.lean) が §4.1 と §4.3 の接続点です。被覆と遷移関数を選び、命題4.1 の定数 $C,\rho$ と補正級数の収束半径 $r>0$ を固定してから、係数族を与えます。すでに被覆がある場合は [section_4_1_fixed](lean/Section41Fixed.lean) が使えます。
+
+1. [FiniteSystem](lean/CorrectionStages.lean) は、補題2.4 のうちここで使う条件です。正の添字 $m$ は $F_{j,m+1}$ に対応し、各打ち切りの逆関数は $t_{jk}u_k^{[m]}-u_j^{[m]}=O(w_j^{m+2})$ を満たします。定義域は次数ごとに変わって構いません。無限型からこのデータの存在・一意性を導く部分は別途必要です。
+2. [CorrectionPower](lean/CorrectionPower.lean) は、非自明な $N_{Y/X}^{-m}$ の延長と有限 Laurent 多項式に対応する切断を構成し、命題4.1 を適用します。半径 $\rho$ の円上で評価するのは有限主部です。
+3. [CorrectionBounds](lean/CorrectionBounds.lean) は $M_1,M_2$、分母 $1/\ell,1/k$ を残した漸化不等式、$M_m\le B_m$ と指数上界をまとめます。[CommonDisk](lean/CorrectionBoundsDisk.lean) は全パッチの全基点と $\lvert u\rvert\le r$ にわたる一様収束、および絶対値の和の上界 $\lvert u\rvert B(\lvert u\rvert)$ を与えます。
+4. [DefiningSystem](lean/CorrectionDefining.lean) は、内側の被覆を保って縮めた一つの開被覆上で、逆関数の方程式と $t_{jk}u_k=u_j$ を与えます。$w_j/u_j$ は $Y$ 上で値1の正則な単元になり、$Y$ の外で $1/u_k=t_{jk}/u_j$ が成り立ちます。
+
+## 命題4.1の仮定と結論
 
 [proposition_4_1_intrinsic](lean/Proposition41Intrinsic.lean) は、正の次元の連結な滑らかな超曲面の閉埋め込み、連結コンパクトな周囲の多様体の Kähler 計量、法束のユニタリ平坦性、正のテンソル冪の非延長条件から始めます。§2.3 の局所データを選び、この被覆で命題4.1の評価を証明します。定数を選ぶ順序は [BundleEstimate](lean/Proposition41Bundles.lean) で確認できます。
 

@@ -2,6 +2,22 @@
 
 [Overview](README.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
+## Applying the estimate in §§4.1 and 4.3
+
+[Section41Fixed](lean/Section41Fixed.lean) works on a given cover. [Section41Intrinsic](lean/Section41Intrinsic.lean) chooses the cover, the ambient transitions, the constants $C,\rho$ and a radius $r>0$ for the inverse series. All these choices precede the quantifier over the coefficients.
+
+The hypothesis `FiniteSystem` in [CorrectionStages](lean/CorrectionStages.lean) isolates the part of Lemma 2.4 used here. Each positive slot $m$ is $F_{j,m+1}$, indexed by a chart and a point on its base. Each truncation has holomorphic inverse germs and the transition error is $O(w_j^{m+2})$. Neither a bound on the coefficients nor a common domain for the truncated inverses is assumed. The construction of these data from infinite type and the uniqueness assertion of Lemma 2.4 remain separate.
+
+| Step | Lean implementation |
+| --- | --- |
+| Coefficient line | [NormalNegative](lean/NormalNegative.lean) proves nontriviality of each $N_{Y/X}^{-m}$. [NormalNegativeLift](lean/NormalNegativeLift.lean) realizes the specified inverse powers of the transitions on the ambient cover. |
+| Finite Laurent data | [CorrectionOverlap](lean/CorrectionOverlap.lean) proves the overlap condition. [FixedLaurentSections](lean/FixedLaurentSections.lean) realizes the finite Laurent polynomial as a pole section and recovers its coefficients. |
+| Uniform bound | [CorrectionPower](lean/CorrectionPower.lean) applies [FixedLaurentBundle](lean/FixedLaurentBundle.lean) with the same $C,\rho$ at every stage. Only the principal polynomial is tested on the circle of radius $\rho$. |
+| Coefficients | [CorrectionBoundsStart](lean/CorrectionBoundsStart.lean) treats $M_1,M_2$. [CorrectionBoundsWeighted](lean/CorrectionBoundsWeighted.lean) retains $1/\ell$ and $1/k$ in the two estimates. [Convergence](lean/Convergence.lean) proves the comparison by induction. |
+| Sum | [CorrectionBounds](lean/CorrectionBounds.lean) gives $M_m\le B_m$, where $B=2B^2+(t/\rho)B+Ct/\rho$. [CorrectionBoundsDisk](lean/CorrectionBoundsDisk.lean) bounds the sum of the absolute values by $\lvert u\rvert B(\lvert u\rvert)$ on $\lvert u\rvert\le r$ and proves uniform convergence over all chart points. |
+| Inverse and overlap | [CorrectionRoot](lean/CorrectionRoot.lean) selects the local inverse consistently. [CorrectionAmbient](lean/CorrectionAmbient.lean) proves the transition identity as germs. [CorrectionWindows](lean/CorrectionWindows.lean) shrinks all patches simultaneously. |
+| Defining equations | [CorrectionUnit](lean/CorrectionUnit.lean) extends $w_j/u_j$ to a holomorphic unit equal to one on $Y$. [CorrectionDefining](lean/CorrectionDefining.lean) records the common cover, the full equations, and the transition identities for $u_j$ and the reciprocal frames. |
+
 ## Reading Proposition 4.1
 
 For the construction from a closed embedding, start at [`KT3.LaurentFamily.proposition_4_1_intrinsic`](lean/Proposition41Intrinsic.lean). This theorem uses [`coordinates_2_3`](lean/Coordinates23.lean) to select the local data. [`BundleEstimate`](lean/Proposition41Bundles.lean) spells out the quantifiers over coefficient lines and sections. The variant `proposition_4_1_within` puts all the closed products inside any prescribed open neighborhood of the hypersurface.
