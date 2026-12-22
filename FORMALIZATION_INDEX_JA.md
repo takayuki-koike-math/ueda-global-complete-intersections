@@ -1,10 +1,27 @@
-# 補題2.4、§3 の超曲面への帰着、命題4.1 と補正級数の収束
+# 主定理と各節の Lean 証明
 
 [英語の概要](README.md)　[原稿と Lean の対応表](MANUSCRIPT_MAPPING.md)　[検査対象](Audit.lean)
 
+## 主定理
+
+[main_linearization](lean/MainLinearization.lean) は同じ直線束の大域切断の共通零点集合 $Y$ を扱います。[IsTransverse](lean/CITransverse.lean) が $Y$ 上での消滅と微分の全射性を、[NoOtherZeros](lean/SliceZero.lean) が逆の包含を表します。$Y$ の次元を $q+1$、切断の本数を $r+1$ とし、横断性から従う余次元の等式を $X$ の次元の型に組み込みました。
+
+各次数で異なる被覆を許す [InfiniteType](lean/CIFrames.lean) と $L|_Y$ のユニタリ平坦性から、ある開近傍 $V$ 上で $L|_V$ がユニタリ平坦になることを [ANNS 定義2.123](lean/LinearFrameANNS.lean) の意味で証明します。指定された開近傍の中に $V$ を取る版が `main_linearization_inside` です。命題3.1に渡す [超曲面版](lean/LinearHypersurface.lean) は無限型を記述するために横断的な定義切断を使います。スライスへの適用時には証明内でこの切断を用意します。
+
+## 非捩れの法束の正の冪が延長する場合
+
+§4 冒頭で引用される [CLPT 定理4.4](https://arxiv.org/pdf/1512.06623#page=16) のうち、ここで必要な近傍平坦性を [non_torsion_extension](lean/CLPTExtension.lean) として証明します。
+
+1. [補題4.3](lean/CLPTIdeal.lean) の消滅から [Green 分解](lean/CLPTGreen.lean) によって、[十分小さい摂動での完全性](lean/CLPTSolvable.lean) を得ます。
+2. [双対枠](lean/CLPTBundle.lean) と [実ポテンシャルの指数関数](lean/CLPTAtlas.lean) を使います。[大域形式の同値](lean/CLPTInverse.lean) が [微分と両立](lean/CLPTComparison.lean) することを示し、Serre 双対から小さい平坦な捩り $F$ について $H^1(X,F\otimes\mathcal I_Y)=0$ を得ます。
+3. [延長の正の倍数](lean/CLPTSmallExtension.lean) を使い、この消滅が成立し、$F|_Y\cong N_{Y/X}^{-m}$ となる $m>0$ と $F$ を選びます。[無限型から取った有限次の系](lean/CLPTVanishing.lean) で [分子の差の消滅次数](lean/CLPTOverlap.lean) を確認します。
+4. [切断の持ち上げ](lean/CLPTLiftDivisor.lean) により $F\otimes[mY]$ の $Y$ 上で消えない大域切断を得ます。特異曲線版の [局所冪根](lean/CLPTRoot.lean) を適用して $[Y]$ のユニタリ平坦な枠を構成します。
+
+この証明が扱うのは主定理で使う帰結です。命題4.1には原稿どおり非延長の仮定があります。
+
 ## 補題2.4　大域切断から積座標を構成し、無限型を移送する
 
-入口は [lemma_2_4_ambient](lean/Lemma24Ambient.lean) です。コンパクト Hausdorff な複素多様体 $X$ への連結な $Y$ の閉埋め込み、可逆層 $L$ とその $r$ 本の大域切断、$L|_Y$ のユニタリ平坦性を与えます。$r>0$ は任意です。$Y$ 上で全切断が消え、微分が階数 $r$ をもつことを [IsTransverse](lean/CITransverse.lean) としました。近傍での主張なので、$Y$ から離れた共通零点の有無は問いません。
+補題2.4 の入口は [lemma_2_4_ambient](lean/Lemma24Ambient.lean) です。コンパクト Hausdorff な複素多様体 $X$ への連結な $Y$ の閉埋め込み、可逆層 $L$ とその $r$ 本の大域切断、$L|_Y$ のユニタリ平坦性を与えます。$r>0$ は任意です。$Y$ 上で全切断が消え、微分が階数 $r$ をもつことを [IsTransverse](lean/CITransverse.lean) としました。近傍での主張なので、$Y$ から離れた共通零点の有無は問いません。
 
 | 原稿の段階 | Lean での構成 |
 | --- | --- |
@@ -54,7 +71,7 @@
 
 ### §4 からの接続
 
-[非延長の場合の超曲面版](lean/LinearSectionFour.lean) は、正の法束冪が周囲の空間上のユニタリ平坦線束の制限と同型にならないと仮定します。[枠と生成元の対応](lean/LinearMatched.lean) から、次数ごとに異なる被覆を許した無限型を [§4 の積被覆に移し](lean/LinearProduct.lean)、補正後の定義関数から [因子束の近傍平坦性](lean/LinearDivisor.lean) を導きます。さらに、[法束が有限位数の超曲面版](lean/K2Hypersurface.lean) が得られます。両者を命題3.1に代入した [linearization_of_nontorsion_extension](lean/NonTorsionExtension.lean) では、法束が非捩れで、ある正の冪が周囲の空間上のユニタリ平坦線束に延長する超曲面の場合だけを `NonTorsionExtensionAssertion` として仮定します。
+[非延長の場合の超曲面版](lean/LinearSectionFour.lean) は、正の法束冪が周囲の空間上のユニタリ平坦線束の制限と同型にならないと仮定します。[枠と生成元の対応](lean/LinearMatched.lean) から、次数ごとに異なる被覆を許した無限型を [§4 の積被覆に移し](lean/LinearProduct.lean)、補正後の定義関数から [因子束の近傍平坦性](lean/LinearDivisor.lean) を導きます。さらに、[法束が有限位数の超曲面版](lean/K2Hypersurface.lean) が得られます。[中間定理](lean/NonTorsionExtension.lean) の仮定 `NonTorsionExtensionAssertion` は上記の `non_torsion_extension` で証明済みです。
 
 ## 命題4.1を各次数に適用する
 

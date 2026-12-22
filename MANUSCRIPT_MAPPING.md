@@ -2,9 +2,33 @@
 
 [Overview](README.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
+## Main theorem
+
+The entry point is [main_linearization](lean/MainLinearization.lean). Here $M$ is the sheaf of sections of the line bundle $L$. The proof combines [Proposition 3.1](lean/Proposition31Complete.lean) with [hypersurface_assertion](lean/CLPTExtension.lean). The stronger neighborhood choice in `main_linearization_inside` specializes to the stated conclusion by taking the prescribed open set to be all of $X$.
+
+| Manuscript | Lean statement |
+| --- | --- |
+| A positive-dimensional connected submanifold of a connected compact Kähler manifold | A closed embedding of complex manifolds with $Y$ of dimension $q+1$, $r+1$ sections and ambient dimension $(q+1)+(r+1)$. These indices encode the codimension equality implied by transversality. |
+| Transverse common zero set | [IsTransverse](lean/CITransverse.lean) gives vanishing and a surjective derivative. [NoOtherZeros](lean/SliceZero.lean) gives the other inclusion. |
+| Infinite type | [Frames.OfType](lean/CIFrames.lean) uses [the same first derivative](lean/CINormalized.lean) and membership in the [stalk ideal power](lean/JetDivisionIdeal.lean) $\mathcal I_Y^{m+1}$. Each order may choose its own cover. |
+| Flat restriction and conclusion | Both restrictions use ANNS Definition 2.123. [FlatOn](lean/LinearFrameANNS.lean) applies it to the pullback of $M$ to the actual open submanifold. |
+
+The [hypersurface statement](lean/LinearHypersurface.lean) uses a transverse defining section to express infinite type. Its normal bundle and divisor line are intrinsic. The sections required in this formulation are supplied by the original complete intersection or the slice construction.
+
+## The extending-power case
+
+At the start of Section 4 the manuscript cites [CLPT, Theorem 4.4](https://arxiv.org/pdf/1512.06623#page=16). The Lean target is precisely the neighborhood flatness needed for the non-torsion hypersurface with an extending positive power. It does not include the separate effective-divisor assertion in that reference.
+
+1. [Lemma 4.3](lean/CLPTIdeal.lean) gives $H^1(X,\mathcal I_Y)=0$ using non-torsion. [Green decomposition](lean/CLPTGreen.lean) and [the dual complex](lean/CLPTDual.lean) give exactness for [small perturbations](lean/CLPTSolvable.lean).
+2. The [dual frames](lean/CLPTBundle.lean) and [exponentials of real potentials](lean/CLPTAtlas.lean) give compatible local maps. [Gluing](lean/CLPTDuoGlue.lean), [inversion](lean/CLPTInverse.lean) and the [differential identity](lean/CLPTPhase.lean) give [two commuting squares](lean/CLPTComparison.lean). [Serre duality](lean/CLPTTransport.lean) then gives $H^1(X,F\otimes\mathcal I_Y)=0$ for sufficiently small flat twists $F$.
+3. From the given extension, [recurrence](lean/CLPTSmallExtension.lean) provides such a twist with $F|_Y\simeq N_{Y/X}^{-m}$ for some $m>0$. [Matching frames](lean/CLPTMatched.lean) and a finite defining system give [compatible pole numerators](lean/CLPTOverlap.lean). Their differences vanish through degree $m$.
+4. [Local lifting](lean/CLPTLift.lean) gives a [global section](lean/CLPTLiftDivisor.lean) of $F\otimes[mY]$ nonzero along $Y$. [Local roots](lean/CLPTRoot.lean) use the [singular-curve library](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/blob/93f9337745c16a3e8a3b735a3163d0e5160443fc/LeanProjects/UedaTypeLinearization/UedaTypeLinearization/Main/LocalRoots.lean) to recover unitary frames of $[Y]$.
+
+[CLPTConclusion](lean/CLPTConclusion.lean) and [CLPTExtension](lean/CLPTExtension.lean) combine these steps. Proposition 4.1 retains its nonextension hypothesis.
+
 ## From global sections to the equations in the ambient manifold
 
-The entry point is [lemma_2_4_ambient](lean/Lemma24Ambient.lean). The ambient complex manifold is compact Hausdorff, the embedded base is connected, and the codimension $r$ is positive. Given $r$ global sections of an invertible sheaf, [IsTransverse](lean/CITransverse.lean) requires their values to vanish on $Y$ and their differential to have rank $r$ there. This condition is independent of the holomorphic frame. The proof is local along $Y$ and allows other common zeros away from $Y$. Only the restriction of the line to $Y$ needs a unitary flat structure.
+The entry point for Lemma 2.4 is [lemma_2_4_ambient](lean/Lemma24Ambient.lean). The ambient complex manifold is compact Hausdorff, the embedded base is connected, and the codimension $r$ is positive. Given $r$ global sections of an invertible sheaf, [IsTransverse](lean/CITransverse.lean) requires their values to vanish on $Y$ and their differential to have rank $r$ there. This condition is independent of the holomorphic frame. The proof is local along $Y$ and allows other common zeros away from $Y$. Only the restriction of the line to $Y$ needs a unitary flat structure.
 
 | Step | Lean implementation |
 | --- | --- |
@@ -63,7 +87,7 @@ The [non-torsion theorem](lean/Section3Linearization.lean) assumes the hypersurf
 
 ### From the reduction to the main theorem
 
-[Section 4](lean/LinearSectionFour.lean) proves the hypersurface assertion under nonextension. [Match the prescribed generator](lean/LinearMatched.lean) by [gluing frames](lean/LinearFrameGlue.lean), transfer [infinite type](lean/LinearProduct.lean) to the fixed cover and use [the defining system](lean/LinearDivisor.lean) to give the divisor line unitary frames. [K2Hypersurface](lean/K2Hypersurface.lean) treats the finite-order intrinsic normal line. The input to [linearization_of_nontorsion_extension](lean/NonTorsionExtension.lean) is now confined to a hypersurface with an infinite-order normal line for which some positive power extends as a unitary flat line on the ambient manifold.
+[Section 4](lean/LinearSectionFour.lean) proves the hypersurface assertion under nonextension. [Match the prescribed generator](lean/LinearMatched.lean) by [gluing frames](lean/LinearFrameGlue.lean), transfer [infinite type](lean/LinearProduct.lean) to the fixed cover and use [the defining system](lean/LinearDivisor.lean) to give the divisor line unitary frames. [K2Hypersurface](lean/K2Hypersurface.lean) treats the finite-order intrinsic normal line. The [intermediate reduction](lean/NonTorsionExtension.lean) isolates the [extending-power case](#the-extending-power-case), proved in `non_torsion_extension`.
 
 ## Applying the estimate in §§4.1 and 4.3
 

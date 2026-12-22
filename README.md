@@ -4,6 +4,19 @@ This repository contains supplementary Lean 4 code for the manuscript *Ueda-type
 
 OpenAI Codex generated the Lean code from the manuscript and the author's guidance. ChatGPT and Codex helped prepare the documentation. The checks below concern the formal statements. Their correspondence with the manuscript requires mathematical review.
 
+## Main theorem
+
+[**KT3.CI.main_linearization**](lean/MainLinearization.lean) proves unitary flatness of the original line bundle on an open neighborhood of the common zero set. The companion theorem `main_linearization_inside` chooses that neighborhood inside any prescribed one.
+
+The [transverse sections](lean/CITransverse.lean) vanish along the closed submanifold $Y$, and [NoOtherZeros](lean/SliceZero.lean) imposes the converse inclusion. The dimensions encode the codimension equality coming from transversality. The proof takes [infinite type](lean/CIFrames.lean) at every positive order and unitary flatness of the restricted line as hypotheses. It proves the [hypersurface assertion used for the slices](lean/CLPTExtension.lean) internally.
+
+```lean
+import MainLinearization
+
+#check KT3.CI.main_linearization
+#print axioms KT3.CI.main_linearization
+```
+
 ## From the manuscript to the code
 
 **Proposition 4.1.** A meromorphic section in a flat frame has a Laurent principal part $P_j$ and a constant term $h_j$. When the differences on overlaps vanish to first order along the divisor, the estimate is
@@ -20,7 +33,7 @@ If the restricted line is non-torsion, there is a unique family of holomorphic c
 
 **Proposition 3.1.** [The reduction in every positive codimension](lean/Proposition31Complete.lean) assumes the hypersurface corollary. For a non-torsion restriction, [the slice argument](lean/Section3Linearization.lean) uses inverse germs on [compact slices](lean/SliceCompact.lean) to prove convergence in all normal variables. For a finite-order restriction, [a normalized inverse](lean/K2Torsion.lean) gives the local equations used in Section 2, where the manuscript cites [K2, Theorem 1.1(ii)](https://arxiv.org/pdf/1606.01837). The proof treats the common scalar transitions of this complete intersection. The [unitary frames](lean/LinearGluing.lean) give flatness on a neighborhood of $Y$ inside any prescribed neighborhood.
 
-For the main theorem, [Section 4](lean/LinearSectionFour.lean) proves the hypersurface corollary under nonextension. [Finite order](lean/K2Hypersurface.lean) also covers the case of a torsion normal line. The [remaining hypersurface input](lean/NonTorsionExtension.lean) concerns a normal line of infinite order with a positive power extending as a unitary flat line to the ambient manifold.
+**Hypersurface case.** [Section 4](lean/LinearSectionFour.lean) treats nonextension and [finite order](lean/K2Hypersurface.lean) covers a torsion normal line. When a positive power of a non-torsion normal line extends, the manuscript invokes [CLPT, Theorem 4.4](https://arxiv.org/pdf/1512.06623#page=16). [The Lean proof](lean/CLPTExtension.lean) derives the consequence needed here using small flat twists, lifting and local roots. [Proof and scope](MANUSCRIPT_MAPPING.md#the-extending-power-case).
 
 **Application in §§4.1 and 4.3.** In the hypersurface case, [the combined theorem](lean/Section4InfiniteType.lean) chooses the cover and a positive radius using Proposition 4.1. Assuming infinite type on that cover, it constructs the unique coefficients, proves absolute and uniform convergence, and obtains [holomorphic defining functions](lean/CorrectionDefining.lean) satisfying $t_{jk}u_k=u_j$ on the smaller overlaps. The solution [realizes every finite jet](lean/JetRealization.lean).
 
@@ -53,7 +66,7 @@ After compiling the modules, add their output directory to `LEAN_PATH` and inspe
 
 ```lean
 import Lemma24Ambient
-import NonTorsionExtension
+import MainLinearization
 import Section4InfiniteType
 
 #check KT3.CI.coordinates_2_3
@@ -87,6 +100,11 @@ import Section4InfiniteType
 #check KT3.CI.hypersurface_finite_order
 #print KT3.CI.NonTorsionExtensionAssertion
 #check KT3.CI.linearization_of_nontorsion_extension
+#check KT3.CI.non_torsion_extension
+#check KT3.CI.hypersurface_assertion
+#check KT3.CI.main_linearization_inside
+#print axioms KT3.CI.non_torsion_extension
+#print axioms KT3.CI.hypersurface_assertion
 #print axioms KT3.CI.torsion_divisor_input
 #print axioms KT3.CI.proposition_3_1_complete
 #print axioms KT3.CI.linearization_of_nontorsion_extension
@@ -107,7 +125,7 @@ Proposition 4.1 chooses $C>0$ and $0<\rho\leq\rho_0$ before quantifying over [fl
 
 The proof uses the elliptic estimates, regularity and orthogonal decomposition of [ANNS](https://github.com/takayuki-koike-math/anns-lean) Chapter I §8, the Dolbeault complex and integral pairings of Chapter III, and the Riemann extension theorem in the Oka library.
 
-The proof constructs the [induced Kähler metric](lean/InducedMetric.lean), cotangent formulas and [twisted Dolbeault operators](lean/LocalOperatorsFromForms.lean). The hypersurface has positive complex dimension. The intrinsic theorem takes a closed embedding, a Kähler metric on the connected compact ambient manifold, flatness of the normal line and the nonextension hypothesis. The [local construction](lean/Coordinates23.lean) already works without the nonextension hypothesis. The nonextension hypothesis concerns holomorphic isomorphisms of the geometric normal line's positive powers with restrictions of flat lines. [NormalCharacter](lean/NormalCharacter.lean) proves its equivalence to the exclusion in Čech cohomology. The [proof map](MANUSCRIPT_MAPPING.md) also describes the construction inside an arbitrarily small prescribed neighborhood.
+The proof constructs the [induced Kähler metric](lean/InducedMetric.lean), cotangent formulas and [twisted Dolbeault operators](lean/LocalOperatorsFromForms.lean). The hypersurface has positive complex dimension. The intrinsic version of Proposition 4.1 takes a closed embedding, a Kähler metric on the connected compact ambient manifold, flatness of the normal line and the nonextension hypothesis. The [local construction](lean/Coordinates23.lean) already works without the nonextension hypothesis. The nonextension hypothesis concerns holomorphic isomorphisms of the geometric normal line's positive powers with restrictions of flat lines. [NormalCharacter](lean/NormalCharacter.lean) proves its equivalence to the exclusion in Čech cohomology. The [proof map](MANUSCRIPT_MAPPING.md) also describes the construction inside an arbitrarily small prescribed neighborhood.
 
 ## Reproducing the checks
 
@@ -129,16 +147,16 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **962 modules** and verified **3,023 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **1,006 modules** and verified **3,148 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 
-These SHA-256 digests identify the v5 files used for this checkpoint. The manuscript files are kept separately.
+These SHA-256 digests identify the v6 files used for this checkpoint. The manuscript files are kept separately.
 
 | File | SHA-256 |
 | --- | --- |
-| Manuscript PDF | `b73723186094e6724cbe7315349a5e4b68ab93c3a05f7671b0a865ee60cf62f8` |
-| TeX source | `1878d157377d354cf2c440fb2194a30f2647ec379ddc0f9fdd38f4005eca4715` |
+| Manuscript PDF | `09ca0092a13f115e5fdf182c3734a3118a3c493c2ef21db94e98c23a8920a57d` |
+| TeX source | `da22eafc6827a1e310b2a5dbec7edcbfe4c43a0025accbc49458ab0436631a2e` |
 
 ## Funding
 

@@ -85,6 +85,49 @@ import CISelectedJets
 import CISelection
 import CITransport
 import CITransverse
+import CLPTAtlas
+import CLPTBundle
+import CLPTBundleFrame
+import CLPTComparison
+import CLPTConclusion
+import CLPTDual
+import CLPTDuo
+import CLPTDuoGlue
+import CLPTExact
+import CLPTExtension
+import CLPTGaugeTransport
+import CLPTGreen
+import CLPTIdeal
+import CLPTInverse
+import CLPTLift
+import CLPTLiftAlong
+import CLPTLiftDivisor
+import CLPTMatched
+import CLPTMatchedPhase
+import CLPTMono
+import CLPTMonoDivisor
+import CLPTMonoFrame
+import CLPTMonoMap
+import CLPTMonoOrder
+import CLPTNative
+import CLPTOverlap
+import CLPTPhase
+import CLPTPhaseDb
+import CLPTPhasePotential
+import CLPTPower
+import CLPTRoot
+import CLPTRootFrame
+import CLPTRootSection
+import CLPTSmall
+import CLPTSmallExtension
+import CLPTSmallPotential
+import CLPTSmallTurn
+import CLPTSolvable
+import CLPTSquare
+import CLPTTransport
+import CLPTUnits
+import CLPTVanishing
+import CLPTWindow
 import CanonicalDual
 import CanonicalExt
 import CanonicalUntwist
@@ -529,6 +572,7 @@ import LocalWedge
 import LocalWedgeExact
 import LocalWedgeMatrix
 import LogCoeff
+import MainLinearization
 import Majorant
 import MeasuredCharts
 import MeasuredEstimate
@@ -1274,6 +1318,129 @@ import VolumePoint
 #print axioms KT3.CI.LineAtlas.surj
 #print axioms KT3.CI.LineAtlas.zero_at
 #print axioms KT3.CI.LineAtlas.zeros
+#print axioms KT3.CI.CLPT.ideal_ball
+#print axioms KT3.CI.CLPT.gauge_frames
+#print axioms KT3.CI.CLPT.compatible_atlas
+#print axioms KT3.CI.CLPT.BundleFrame.dual_change
+#print axioms KT3.CI.CLPT.BundleFrame.ratio_reverse
+#print axioms KT3.CI.CLPT.bundleIso
+#print axioms KT3.CI.CLPT.twisted_change
+#print axioms KT3.CI.CLPT.BundleFrame.move_coeff
+#print axioms KT3.CI.CLPT.BundleFrame.on_subopen
+#print axioms KT3.CI.CLPT.BundleFrame.span
+#print axioms KT3.CI.CLPT.BundleFrame.atPoint_ne
+#print axioms KT3.CI.CLPT.BundleFrame.line_span
+#print axioms KT3.CI.CLPT.BundleFrame.basis_eq
+#print axioms KT3.CI.CLPT.BundleFrame.write
+#print axioms KT3.CI.CLPT.BundleFrame.change
+#print axioms KT3.CI.CLPT.rel_dbar
+#print axioms KT3.CI.CLPT.transport_of_duo
+#print axioms KT3.CI.CLPT.of_gauges
+#print axioms KT3.CI.CLPT.exact_of_local
+#print axioms KT3.CI.CLPT.exact_of_frames
+#print axioms KT3.CI.CLPT.exact_dual
+#print axioms KT3.CI.CLPT.Duo.col_eq
+#print axioms KT3.CI.CLPT.Duo.moved_degree
+#print axioms KT3.CI.CLPT.Duo.piece_at
+#print axioms KT3.CI.CLPT.point_eq_of_right
+#print axioms KT3.CI.CLPT.right_ext
+#print axioms KT3.CI.CLPT.moved_change
+#print axioms KT3.CI.CLPT.piece_agree
+#print axioms KT3.CI.CLPT.exists_rel
+#print axioms KT3.AntiParameter.exact_near
+#print axioms KT3.CI.CLPT.phase_transport
+#print axioms KT3.CI.CLPT.gauge_transport
+#print axioms KT3.CI.non_torsion_extension
+#print axioms KT3.CI.hypersurface_assertion
+#print axioms KT3.CI.CLPT.vanish_of_gauge
+#print axioms KT3.CI.CLPT.vanish_near_of_transport
+#print axioms KT3.DolbeaultComplex.primitive_of_green
+#print axioms KT3.EllipticFamily.exact_near
+#print axioms KT3.CI.CLPT.lemma_4_3
+#print axioms KT3.CI.CLPT.ideal_zero
+#print axioms KT3.CI.CLPT.flip_compatible
+#print axioms KT3.CI.CLPT.flip_smooth
+#print axioms KT3.CI.CLPT.exists_rel_inv
+#print axioms KT3.CI.CLPT.rel_left_unique
+#print axioms KT3.CI.CLPT.relEquiv
+#print axioms KT3.CI.CLPT.rel_apply
+#print axioms KT3.CI.CLPT.quotient_test
+#print axioms KT3.CI.CLPT.res_apply
+#print axioms KT3.CI.CLPT.lift
+#print axioms KT3.CI.CLPT.lift_local
+#print axioms KT3.CI.CLPT.lift_along
+#print axioms KT3.CI.CLPT.lift_nonzero
+#print axioms KT3.CI.CLPT.divisor_of_lift
+#print axioms KT3.CI.CLPT.match_ambient
+#print axioms KT3.CI.CLPT.matched
+#print axioms KT3.CI.CLPT.connected_refine
+#print axioms KT3.CI.CLPT.matched_phase
+#print axioms KT3.CI.CLPT.inclusion_image
+#print axioms KT3.CI.CLPT.equation_regular
+#print axioms KT3.CI.CLPT.equation_regular_pow
+#print axioms KT3.CI.CLPT.inclusion_inj_on
+#print axioms KT3.CI.CLPT.joint_frames
+#print axioms KT3.CI.CLPT.inclusion_injective
+#print axioms KT3.CI.CLPT.inclusion_mono
+#print axioms KT3.CI.CLPT.divisor_of_jets
+#print axioms KT3.CI.CLPT.dualFrame_val
+#print axioms KT3.CI.CLPT.dualFrame_coeff
+#print axioms KT3.CI.CLPT.kFrame_val
+#print axioms KT3.CI.CLPT.kCoeff
+#print axioms KT3.CI.CLPT.idealSection_val
+#print axioms KT3.CI.CLPT.idealSection_vec
+#print axioms KT3.CI.CLPT.base_val
+#print axioms KT3.CI.CLPT.rise_val
+#print axioms KT3.CI.CLPT.inclusion_val
+#print axioms KT3.CI.CLPT.value_restricted
+#print axioms KT3.CI.CLPT.inclusion_off
+#print axioms KT3.CI.CLPT.inclusion_zero
+#print axioms KT3.CI.CLPT.read_sub
+#print axioms KT3.CI.CLPT.inclusion_of_order
+#print axioms KT3.CI.CLPT.native_exact
+#print axioms KT3.CI.CLPT.Window.overlap
+#print axioms KT3.CI.CLPT.phase_smooth
+#print axioms KT3.CI.CLPT.phase_dbar
+#print axioms KT3.CI.CLPT.exp_primitive
+#print axioms KT3.HodgeGauge.real_potential_section
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.clpt_pow
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.clpt_overlap
+#print axioms KT3.CI.local_power_root
+#print axioms KT3.CI.flat_of_powers
+#print axioms KT3.CI.first_of_powers
+#print axioms KT3.CI.unit_near_pole
+#print axioms KT3.CI.pole_ratio
+#print axioms KT3.CI.flat_of_inverse_powers
+#print axioms KT3.CI.NonzeroAlong.in_frame
+#print axioms KT3.CI.nonzeroAlong_of_local
+#print axioms KT3.CI.flat_of_pole_section
+#print axioms KT3.CI.divisor_of_section
+#print axioms KT3.CI.CLPT.real_form
+#print axioms KT3.CI.CLPT.coordinates
+#print axioms KT3.CI.CLPT.small_multiple
+#print axioms KT3.CI.CLPT.small_restrict
+#print axioms KT3.CI.CLPT.small_restrict_neg
+#print axioms KT3.CI.CLPT.extension_character
+#print axioms KT3.CI.CLPT.small_extension
+#print axioms KT3.CI.CLPT.realize_inverse
+#print axioms KT3.CI.CLPT.potential_class
+#print axioms KT3.CI.CLPT.small_potentials
+#print axioms KT3.CI.CLPT.gaps
+#print axioms KT3.CI.CLPT.small_turn
+#print axioms KT3.CI.CLPT.solvable_near
+#print axioms KT3.CI.CLPT.column
+#print axioms KT3.CI.CLPT.differential
+#print axioms KT3.CI.CLPT.Transport.of_linear
+#print axioms KT3.CI.CLPT.Transport.primitive
+#print axioms KT3.CI.CLPT.Transport.dual_zero
+#print axioms KT3.CI.CLPT.vanish_of_transport
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.clpt_cancel
+#print axioms KT3.SerreRestriction.StepTwo.ProductCover.clpt_units
+#print axioms KT3.CI.CLPT.of_vanishing
+#print axioms KT3.CI.CLPT.ratio_restrict
+#print axioms KT3.CI.CLPT.window
+#print axioms KT3.CI.CLPT.Window.read_eq
+#print axioms KT3.CI.CLPT.Window.nonzero
 #print axioms KT3.CanonicalDual.twist_zero
 #print axioms KT3.CanonicalDual.represents
 #print axioms KT3.CanonicalDual.closed
@@ -2646,6 +2813,8 @@ import VolumePoint
 #print axioms KT3.LocalWedge.act
 #print axioms KT3.Laurent.log_subst_coeff
 #print axioms KT3.Laurent.log_coeff
+#print axioms KT3.CI.main_linearization_inside
+#print axioms KT3.CI.main_linearization
 #print axioms KT3.Majorant.summable_of_quadratic_le
 #print axioms KT3.Majorant.coeff_rec
 #print axioms KT3.Majorant.formal_equation
