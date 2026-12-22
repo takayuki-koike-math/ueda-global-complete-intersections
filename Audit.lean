@@ -388,6 +388,39 @@ import JetVectorLimit
 import JetVectorNeighborhood
 import JetVectorSelection
 import JetVectorType
+import K2Align
+import K2AlignCoeff
+import K2AlignParallel
+import K2AlignPost
+import K2AlignShift
+import K2Compose
+import K2Convolution
+import K2Directions
+import K2Discs
+import K2Estimate
+import K2EstimateMixed
+import K2EstimateOrbit
+import K2EstimatePivot
+import K2Formal
+import K2Growth
+import K2Hypersurface
+import K2Inverse
+import K2InverseSeries
+import K2Majorant
+import K2MajorantMass
+import K2Overlap
+import K2Pivot
+import K2PolynomialOrder
+import K2Radial
+import K2RadialContact
+import K2Ray
+import K2RayTrunc
+import K2Residual
+import K2Slots
+import K2Taylor
+import K2Torsion
+import K2Tower
+import K2Variation
 import KahlerClosed
 import KahlerEstimate
 import KahlerOne
@@ -538,6 +571,7 @@ import NativeGermEstimate
 import NativePairings
 import NativeTwist
 import NaturalEstimate
+import NonTorsionExtension
 import NormalBasisChange
 import NormalCartesian
 import NormalCharacter
@@ -714,6 +748,7 @@ import ProjectionCenter
 import ProjectionCutoff
 import ProjectionMixed
 import Proposition31
+import Proposition31Complete
 import Proposition41
 import Proposition41Bundles
 import Proposition41Framed
@@ -2205,6 +2240,98 @@ import VolumePoint
 #print axioms KT3.VectorJet.OfType.lower
 #print axioms KT3.VectorJet.OfType.transfer
 #print axioms KT3.VectorJet.tangent_slice
+#print axioms KT3.VectorJet.align_coeff
+#print axioms KT3.VectorJet.align_type
+#print axioms KT3.VectorJet.Leading.lower
+#print axioms KT3.VectorJet.Term.sub
+#print axioms KT3.VectorJet.term_injective
+#print axioms KT3.VectorJet.coeff_of_leading
+#print axioms KT3.VectorJet.shift_coeff
+#print axioms KT3.VectorJet.parallel_coeff
+#print axioms KT3.VectorJet.parallel_of_law
+#print axioms KT3.VectorJet.parallel_difference
+#print axioms KT3.VectorJet.post_analytic
+#print axioms KT3.VectorJet.post_derivative
+#print axioms KT3.VectorJet.ParallelJet.equivariant
+#print axioms KT3.VectorJet.shift_tangent
+#print axioms KT3.VectorJet.joint_limit
+#print axioms KT3.VectorJet.OfType.shift_by
+#print axioms KT3.VectorJet.lead_post
+#print axioms KT3.VectorJet.shift_inverse_coeff
+#print axioms KT3.CI.K2.decompose
+#print axioms KT3.CI.K2.choose_terms
+#print axioms KT3.CI.K2.comparison
+#print axioms KT3.CI.K2.seriesPoly_eval
+#print axioms KT3.CI.K2.seriesPoly_zero
+#print axioms KT3.CI.K2.seriesPoly_coeff
+#print axioms KT3.CI.K2.power_lower
+#print axioms KT3.CI.K2.increments_bound
+#print axioms KT3.CI.K2.compare_bound
+#print axioms KT3.CI.k2_uniform
+#print axioms KT3.CI.Selection.k2_of_directions
+#print axioms KT3.CI.Patch.disc_pull
+#print axioms KT3.CI.Patch.disc_output
+#print axioms KT3.CI.Cover.disc_near
+#print axioms KT3.CI.Selection.k2_discs
+#print axioms KT3.CI.Cover.torsion_character
+#print axioms KT3.CI.Cover.torsion_period
+#print axioms KT3.CI.Cover.torsion_order_pos
+#print axioms KT3.CI.Cover.torsion_mixed_estimate
+#print axioms KT3.CI.Cover.torsion_estimate
+#print axioms KT3.CI.mixed_residual
+#print axioms KT3.CI.signed_mixed_estimate
+#print axioms KT3.CI.signed_estimate
+#print axioms KT3.CI.pivot_section
+#print axioms KT3.CI.K2.advance
+#print axioms KT3.CI.K2.formal
+#print axioms KT3.CI.K2.of_infinite_type
+#print axioms KT3.CI.Selection.k2_growth
+#print axioms KT3.CI.hypersurface_finite_order
+#print axioms KT3.CI.FlatNear.first_divisor
+#print axioms KT3.CI.Selection.k2_series
+#print axioms KT3.CI.Selection.k2_inverse
+#print axioms KT3.CI.Selection.k2_flat
+#print axioms KT3.CI.Selection.k2_first
+#print axioms KT3.CI.k2_term
+#print axioms KT3.CI.k2_factor
+#print axioms KT3.CI.k2_tail
+#print axioms KT3.CI.K2.scaled_nonnegative
+#print axioms KT3.CI.K2.scaled_square
+#print axioms KT3.CI.K2.scaled_growth
+#print axioms KT3.CI.K2.majorant
+#print axioms KT3.CI.K2.mass_eq
+#print axioms KT3.CI.K2.chunk_step
+#print axioms KT3.CI.K2.chunk_bound
+#print axioms KT3.VectorJet.regular_contact
+#print axioms KT3.VectorJet.inverse_overlap
+#print axioms KT3.CI.Cover.k2_swap
+#print axioms KT3.CI.K2.parallel_choice
+#print axioms KT3.CI.K2.Stage.next_of_match
+#print axioms KT3.CI.K2.Stage.assemble
+#print axioms KT3.CI.K2.poly_order_punctured
+#print axioms KT3.CI.K2.poly_order
+#print axioms KT3.CI.K2.jet_vanish_centered
+#print axioms KT3.CI.Cover.k2_planes
+#print axioms KT3.CI.Cover.k2_radial
+#print axioms KT3.CI.Radial.part_contact
+#print axioms KT3.CI.Radial.forward_term
+#print axioms KT3.CI.Cover.k2_ray
+#print axioms KT3.CI.Cover.k2_truncated_ray
+#print axioms KT3.CI.Cover.k2_ray_trunc
+#print axioms KT3.CI.Cover.k2_residual
+#print axioms KT3.CI.K2.slot_succ
+#print axioms KT3.CI.K2.slot_one
+#print axioms KT3.CI.K2.slot_sum
+#print axioms KT3.CI.K2.slot_eval
+#print axioms KT3.CI.K2.slot_good
+#print axioms KT3.CI.K2.taylor
+#print axioms KT3.CI.K2.drop_constant
+#print axioms KT3.CI.Selection.torsion_realization
+#print axioms KT3.CI.Selection.torsion_flat
+#print axioms KT3.CI.Selection.torsion_first
+#print axioms KT3.CI.K2.Stage.coherent
+#print axioms KT3.CI.K2.Stage.diagonal
+#print axioms KT3.CI.K2.variation
 #print axioms KT3.KahlerClosed.representative_eq
 #print axioms KT3.KahlerClosed.connection_closed
 #print axioms KT3.KahlerClosed.partial_closed
@@ -2628,6 +2755,9 @@ import VolumePoint
 #print axioms KT3.LaurentFamily.sequenceDuality
 #print axioms KT3.LaurentFamily.normalized_residue
 #print axioms KT3.LaurentFamily.uniform_of_naturality
+#print axioms KT3.CI.extending_of_nontorsion
+#print axioms KT3.CI.hypersurface_of_nontorsion_extension
+#print axioms KT3.CI.linearization_of_nontorsion_extension
 #print axioms KT3.SerreRestriction.NormalCover.basis_unit
 #print axioms KT3.SerreRestriction.NormalCover.basis_change
 #print axioms ANNS.BoxFormStokes.Polar.angles_volume
@@ -3214,6 +3344,10 @@ import VolumePoint
 #print axioms KT3.CI.torsion_linearization
 #print axioms KT3.CI.proposition_3_1
 #print axioms KT3.CI.linearization_of_remaining_cases
+#print axioms KT3.CI.torsion_divisor_input
+#print axioms KT3.CI.linearization_finite_order
+#print axioms KT3.CI.proposition_3_1_complete
+#print axioms KT3.CI.linearization_of_extending
 #print axioms KT3.LaurentFamily.uniform_of_primitives
 #print axioms KT3.LaurentFamily.proposition_4_1_bundles
 #print axioms KT3.LaurentFamily.proposition_4_1_retract

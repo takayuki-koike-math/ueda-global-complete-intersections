@@ -43,11 +43,18 @@
 2. [収束した級数と共通因子](lean/LinearSeries.lean) から [局所逆](lean/LinearInverse.lean) を構成します。基点も動かして両側の逆写像の等式を示し、[すべての打ち切りの逆変換と比較](lean/LinearInverseJets.lean) します。遷移式の差がイデアルの全冪に入るので、[局所環での分離性](lean/LinearSeparation.lean) から芽が一致します。
 3. [特異曲線版の有限被覆の縮小定理を適用](lean/LinearRealize.lean) して、すべての重なりで同時に式を成立させます。$w_j=\lambda_j u_j$ の単元で [枠を取り直す](lean/LinearGluing.lean) と、大域切断の成分が $u_j$ となります。$Y$ 上では $\lambda_j=1$、外では少なくとも一成分が零でないことから遷移係数の絶対値は 1 です。
 
-[全余次元の定理](lean/Proposition31.lean) では、余次元1なら捩れも超曲面版から従います。余次元2以上の捩れの場合は、[第1成分の零集合内の法方向の変換則](lean/LinearFirstNormal.lean) と、[その因子から元の束への移行](lean/LinearFirstDivisor.lean) を証明しました。§2 が K2 定理1.1(ii) から得る第1因子の局所方程式の存在を `TorsionDivisorInput` として明示しています。
+### §2 の有限位数の場合と命題3.1の結論
+
+[proposition_3_1_complete](lean/Proposition31Complete.lean) は、すべての正の余次元で超曲面版の系を仮定して近傍平坦性を導きます。従来の中間定理にあった `TorsionDivisorInput` は `torsion_divisor_input` で証明しました。ここで扱う [K2 定理1.1(ii)](https://arxiv.org/pdf/1606.01837) の範囲は、同じ直線束の切断が定める完全交叉で、制限直線束が有限位数の場合です。
+
+1. [有限次の解を低次から揃え](lean/K2Align.lean)、次数 $n\ge 2$ で $(L|_Y)^{1-n}$ が自明なときは、固定した一つの局所枠の一点で逆変換の $n$ 次係数を零にします。[平行な補正](lean/K2Pivot.lean) は [低次の係数を変えません](lean/K2AlignShift.lean)。この操作を繰り返して [一つの形式解](lean/K2Formal.lean) を作り、[各斉次項が法変数のスカラー倍](lean/K2Radial.lean) になることを示します。
+2. [ANNS の Čech 評価](lean/K2EstimateOrbit.lean) では、自明な冪で一点正規化を使います。他の冪の類は有限個なので、零からの距離に共通の正の下界があります。[内側の被覆との重なり](lean/K2Estimate.lean) での誤差から、固定した束について次数によらない評価が得られます。
+3. [法方向の直線上の式](lean/K2Ray.lean) で、基点の移動による $n$ 次係数の変化は $n+1$ 次以上です。[特異曲線版の Cauchy 評価](lean/K2Taylor.lean) を使い、[低次の係数だけで誤差を評価](lean/K2Compose.lean) します。[優級数](lean/K2Majorant.lean) で [各方向の指数評価](lean/K2Growth.lean) を得てから、[多変数の共通評価](lean/K2Directions.lean) に戻します。
+4. [torsion_realization](lean/K2Torsion.lean) は収束した逆級数と実際の局所逆、その貼り合わせを与えます。第1成分を取り出せば §2 の局所方程式が得られ、[元の束への移行](lean/LinearFirstDivisor.lean) に使えます。直接の結論 `linearization_finite_order` は余次元1と位数1も含みます。
 
 ### §4 からの接続
 
-[非延長の場合の超曲面版](lean/LinearSectionFour.lean) は、正の法束冪が周囲の空間上のユニタリ平坦線束の制限と同型にならないと仮定します。[枠と生成元の対応](lean/LinearMatched.lean) から、次数ごとに異なる被覆を許した無限型を [§4 の積被覆に移し](lean/LinearProduct.lean)、補正後の定義関数から [因子束の近傍平坦性](lean/LinearDivisor.lean) を導きます。これを命題3.1に代入した `linearization_of_remaining_cases` の入力は、上記の捩れの場合と、正の法束冪が延長できる超曲面の場合の `ExtendingPowerAssertion` です。
+[非延長の場合の超曲面版](lean/LinearSectionFour.lean) は、正の法束冪が周囲の空間上のユニタリ平坦線束の制限と同型にならないと仮定します。[枠と生成元の対応](lean/LinearMatched.lean) から、次数ごとに異なる被覆を許した無限型を [§4 の積被覆に移し](lean/LinearProduct.lean)、補正後の定義関数から [因子束の近傍平坦性](lean/LinearDivisor.lean) を導きます。さらに、[法束が有限位数の超曲面版](lean/K2Hypersurface.lean) が得られます。両者を命題3.1に代入した [linearization_of_nontorsion_extension](lean/NonTorsionExtension.lean) では、法束が非捩れで、ある正の冪が周囲の空間上のユニタリ平坦線束に延長する超曲面の場合だけを `NonTorsionExtensionAssertion` として仮定します。
 
 ## 命題4.1を各次数に適用する
 
