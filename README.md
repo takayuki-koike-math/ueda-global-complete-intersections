@@ -21,9 +21,9 @@ import MainLinearization
 
 [**Corollary 5.1**](lean/MainSemipositive.lean) follows from the same assumptions as the main theorem. The metric has positive semidefinite Chern curvature everywhere and vanishing curvature on a neighborhood of the common zero set.
 
-[**Corollary 1.3**](lean/Corollary13.lean) starts with the degree-one del Pezzo polarization, the chosen members of $|F|$ and a point of their common zero curve. It constructs a smooth Hermitian metric with semipositive Chern curvature on the anticanonical bundle of the point blow-up.
+[**Corollary 1.3**](lean/Corollary13Curve.lean) starts with a degree-one del Pezzo polarization and the transverse intersection curve in the statement. At any point of this curve it constructs a smooth Hermitian metric with semipositive Chern curvature on the anticanonical bundle of the point blow-up. [Bertini for the given curve](lean/DPBertiniReselect.lean) supplies the intermediate flag, and [Kodaira vanishing and Serre duality](lean/DPConnectFlag.lean) give connectedness.
 
-The [generality conditions](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application) of §2.2 are explicit. Each successive intersection is connected and the differentials of the defining sections have full rank there. The proof constructs [the flag](lean/DPLowerSelected.lean), [the transverse sections upstairs](lean/DPGlobalSections.lean) and [the Kähler metrics](lean/DPKahler.lean). [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
+[**Choosing the members in §2.2**](lean/Corollary13Projective.lean) is a separate result. It assumes the degree-one base-point property of [Kuznetsov and Prokhorov, Proposition 2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper) and produces a nonempty open dense family in the product of the complete linear systems, in the complex topology. The [mapping](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application) explains this input. [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
 
 ## From the manuscript to the code
 
@@ -155,7 +155,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,161 project modules** against the prebuilt libraries above. The combined audit verified **3,624 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,195 project modules** against the prebuilt libraries above. The combined audit verified **3,718 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

@@ -16,9 +16,11 @@
 
 **補題5.2・命題5.3**　[lemma_5_2 と proposition_5_3](lean/DPFlagResults.lean) は、ねじれの位数 $\ell$ を Picard 群の元の位数で表す。$a=0$ では [Kodaira 消滅](lean/DPFlagKodaira.lean)、[一点を越える正則1形式の延長](lean/DPDescent.lean)、[Hodge 対称性](lean/DPHodge.lean) によって [ブローアップの前後で両群の消滅](lean/DPModification.lean) を示す。正の指数では [切断から短完全列を作り](lean/DPFlagStep.lean)、[二重帰納](lean/DPFlag.lean) で $a<\ell$ の消滅を証明する。切断の持ち上げ、大域生成、[局所冪根](lean/DPFlagRoots.lean) から近傍平坦性と無限型を得る。
 
-**系1.3**　[corollary_1_3](lean/Corollary13.lean) は、元の偏極 $(V_0,F)$、選んだ切断の組、共通零点 $q$ とそこでのブローアップの座標表示を受け取り、反標準束の滑らかな Hermitian 計量を構成し、各点での曲率の半正値性を示す。次元は $n=r+2$、切断は $r+1$ 本。豊富性を正の冪の非常豊富性で、反標準束の同型を Picard 群での等式で表す。
+**系1.3**　[corollary_1_3_of_curve](lean/Corollary13Curve.lean) は元の偏極 $(V_0,F)$ と、原稿の系で与えられた横断的交叉曲線 $C$ を使う。$C$ 上の任意の点でブローアップした空間の反標準束に、各点で Chern 曲率が半正値になる滑らかな Hermitian 計量を構成する。次元は $n=r+2$、切断は $r+1$ 本。全切断の共通零集合上でのみ微分の全射性を仮定し、[可逆な一次変換](lean/DPBertiniReselect.lean) で曲線を保ったまま中間の交叉も横断的にする。各段の [非空性と連結性](lean/DPConnectFlag.lean) は Kodaira 消滅と Serre 双対から導く。
 
-§2.2 で選ぶ一般の元は切る順の逆に並べる。各段で使う切断の組について、共通零点での [ヤコビアンの全射性](lean/DPLowerJacobian.lean) と [部分交叉の連結性](lean/DPLowerMembers.lean) を仮定する。この選択の存在や多様体の分類は扱わない。[各段への制限の横断性](lean/DPLowerJacobianRank.lean) と [元の旗](lean/DPLowerSelected.lean) を構成し、[最高自己交叉数](lean/DPDegreeTop.lean) を [順に制限して曲線の次数](lean/DPSelectedNumber.lean) を求める。
+**§2.2 の一般の元の選択**　[corollary_1_3_projective](lean/Corollary13Projective.lean) は、[Kuznetsov–Prokhorov 命題2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper) にある「基点が一つで、すべての非零切断の定める因子はそこで滑らか」という条件を [外部入力](lean/DPBertiniPoint.lean) とする。この条件自体の導出は未形式化。基点での [一次微分](lean/DPGenericDual.lean) と [ファイバーの孤立性](lean/DPGenericIsolated.lean) から $h^0(F)=n$ が従う。基点の外の [Sard 型の議論](lean/DPBertiniSard.lean) と [Baire の定理](lean/DPBertiniBaire.lean) で全段の条件を同時に満たす組を選ぶ。完全線形系の積での開稠密性は複素位相に関するもの。Zariski 開性は主張しない。
+
+切る順の逆に切断を並べ、[各段への制限の横断性](lean/DPLowerJacobianRank.lean) と [元の旗](lean/DPLowerSelected.lean) を構成し、[最高自己交叉数](lean/DPDegreeTop.lean) を [順に制限して曲線の次数](lean/DPSelectedNumber.lean) を求める。
 
 [例外因子の局所方程式で割った成分の貼り合わせ](lean/DPDivideExact.lean) により、$L=\pi^*F\otimes[-E]$ の大域切断を一意に得る。[各切断の零集合と狭義変換の一致](lean/DPChosenTransforms.lean)、[共通零集合と横断性](lean/DPGlobalSections.lean)、[曲線上での点による捩り](lean/DPLiftCurveAny.lean)、[上の旗](lean/DPCommutingFlag.lean)、[Kähler 計量](lean/DPKahler.lean) を証明の中で用意する。[元の切断を使う証明](lean/DPOriginalTuple.lean) から [捩れと非捩れの場合の議論](lean/DelPezzoTransforms.lean) に進み、[反標準束に計量を移す](lean/SemiTensor.lean)。
 

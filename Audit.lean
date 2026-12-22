@@ -164,6 +164,10 @@ import CoordinateNested
 import CoordinateWindow
 import Coordinates23
 import Corollary13
+import Corollary13Curve
+import Corollary13General
+import Corollary13Projective
+import Corollary13Selection
 import CorrectionAmbient
 import CorrectionBase
 import CorrectionBounds
@@ -197,6 +201,17 @@ import CutoffSection
 import DPActualTorsion
 import DPApplication
 import DPBack
+import DPBertiniBaire
+import DPBertiniBase
+import DPBertiniComplete
+import DPBertiniFlag
+import DPBertiniOpen
+import DPBertiniPoint
+import DPBertiniReselect
+import DPBertiniSard
+import DPBertiniScale
+import DPBertiniSections
+import DPBertiniShift
 import DPCanonical
 import DPCanonicalCharts
 import DPCanonicalFano
@@ -210,6 +225,14 @@ import DPCanonicalScale
 import DPCanonicalStrict
 import DPChosenTransforms
 import DPCommutingFlag
+import DPConnectCut
+import DPConnectDisk
+import DPConnectFlag
+import DPConnectKodaira
+import DPConnectMember
+import DPConnectNonempty
+import DPConnectScalar
+import DPConnectStep
 import DPDegreeClass
 import DPDegreeCurrent
 import DPDegreeDensity
@@ -252,8 +275,19 @@ import DPFlagTorsion
 import DPFromCurveDegree
 import DPFromDownstairs
 import DPFromSections
+import DPGenericDual
+import DPGenericIsolated
+import DPGenericMatrix
+import DPGenericProjective
+import DPGenericRows
 import DPGlobalSections
 import DPHartogs
+import DPHilbertDifference
+import DPHilbertDimension
+import DPHilbertEuler
+import DPHilbertPolynomial
+import DPHilbertSections
+import DPHilbertVanishing
 import DPHodge
 import DPKahler
 import DPKahlerCutoff
@@ -1689,6 +1723,14 @@ import VolumePoint
 #print axioms KT3.LocalChoice.Selection.equations
 #print axioms KT3.LocalChoice.coordinates_2_3
 #print axioms KT3.CI.corollary_1_3
+#print axioms KT3.CI.corollary_1_3_of_curve
+#print axioms KT3.CI.selected_curve
+#print axioms KT3.CI.corollary_1_3_general
+#print axioms KT3.CI.rank_of_representatives
+#print axioms KT3.CI.corollary_1_3_projective
+#print axioms KT3.CI.corollary_1_3_selection
+#print axioms KT3.CI.corollary_1_3_exists
+#print axioms KT3.CI.selection_of_polynomial
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_solution
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_near
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_transition
@@ -1782,6 +1824,38 @@ import VolumePoint
 #print axioms KT3.CI.DP.Flag.metric_of_flag
 #print axioms KT3.CI.DP.tangent_coord
 #print axioms KT3.CI.DP.back_good
+#print axioms KT3.CI.DP.Down.Bertini.open_goodOn
+#print axioms KT3.CI.DP.Down.Bertini.exceptional
+#print axioms KT3.CI.DP.Down.Bertini.at_base
+#print axioms KT3.CI.DP.Down.Bertini.dense_goodOn
+#print axioms KT3.CI.DP.Down.Bertini.Complete.base_iff
+#print axioms KT3.CI.DP.Down.Bertini.Complete.nonzero
+#print axioms KT3.CI.DP.Down.Bertini.Complete.onto
+#print axioms KT3.CI.DP.Down.Bertini.Complete.transverse
+#print axioms KT3.CI.DP.Down.Bertini.full_rank
+#print axioms KT3.CI.DP.Down.Bertini.open_general
+#print axioms KT3.CI.DP.Down.Bertini.dense_general
+#print axioms KT3.CI.DP.Down.Bertini.general_members
+#print axioms KT3.CI.DP.Down.Bertini.local_formula
+#print axioms KT3.CI.DP.Down.Bertini.deriv_formula
+#print axioms KT3.CI.DP.Down.Bertini.regular_open
+#print axioms KT3.CI.DP.Down.Bertini.Complete.size
+#print axioms KT3.CI.DP.Down.Bertini.PointCondition.dimension
+#print axioms KT3.CI.DP.Down.Bertini.PointCondition.system
+#print axioms KT3.CI.DP.Down.Bertini.rank_identity
+#print axioms KT3.CI.DP.Down.Bertini.same_curve
+#print axioms KT3.CI.DP.Down.Bertini.dense_same_curve
+#print axioms KT3.CI.DP.Down.Bertini.reselect
+#print axioms KT3.CI.DP.Down.Bertini.dense_shift
+#print axioms KT3.CI.DP.Down.Bertini.dense_away
+#print axioms KT3.CI.DP.Down.Bertini.row_scale
+#print axioms KT3.CI.DP.Down.Bertini.scale_regular
+#print axioms KT3.CI.DP.Down.Bertini.coordValue_scalar
+#print axioms KT3.CI.DP.Down.Bertini.combination
+#print axioms KT3.CI.DP.Down.Bertini.shift_zero
+#print axioms KT3.CI.DP.Down.Bertini.continuous_shift
+#print axioms KT3.CI.DP.Down.Bertini.augmented_first
+#print axioms KT3.CI.DP.Down.Bertini.shifted
 #print axioms KT3.CI.DP.Blow.Radial.system
 #print axioms KT3.CI.DP.Blow.Radial.presentation
 #print axioms KT3.CI.DP.Blow.canonical
@@ -1817,6 +1891,22 @@ import VolumePoint
 #print axioms KT3.CI.DP.Down.FullRank.strict_transforms
 #print axioms KT3.CI.DP.Down.commutes
 #print axioms KT3.CI.DP.Down.upper_flag
+#print axioms KT3.CI.DP.Cut.connected
+#print axioms KT3.CI.DP.Down.FullRank.ambient_disk
+#print axioms KT3.CI.DP.Down.FullRank.member_rank
+#print axioms KT3.CI.DP.Down.FullRank.connected
+#print axioms KT3.CI.DP.Down.FullRank.common_zero
+#print axioms KT3.CI.DP.twist_iso
+#print axioms KT3.CI.DP.Cut.idealTwist
+#print axioms KT3.CI.DP.Cut.ideal_vanish
+#print axioms KT3.CI.DP.Down.Member.positive
+#print axioms KT3.CI.DP.Down.FullRank.liftable
+#print axioms KT3.CI.DP.nonempty_of_ideal
+#print axioms KT3.CI.DP.Cut.nonempty
+#print axioms KT3.CI.DP.scalar_lifts
+#print axioms KT3.CI.DP.scalar_restricted
+#print axioms KT3.CI.DP.connected_of_ideal
+#print axioms KT3.CI.DP.Down.FullRank.next_connected
 #print axioms KT3.CI.DP.Degree.ideal_single
 #print axioms KT3.CI.DP.Degree.divisor_class
 #print axioms KT3.CI.DP.Degree.top_divisor
@@ -1950,11 +2040,49 @@ import VolumePoint
 #print axioms KT3.CI.DP.Down.prescribe_top
 #print axioms KT3.CI.DP.Down.metrics
 #print axioms KT3.CI.DP.Down.from_sections
+#print axioms KT3.CI.DP.Down.Bertini.onto_of_rows
+#print axioms KT3.CI.DP.Down.Bertini.jet_surjective
+#print axioms KT3.CI.DP.Down.Bertini.jet_surjective_frames
+#print axioms KT3.CI.DP.Down.Bertini.isolated_dimension
+#print axioms KT3.CI.DP.Down.applyMatrix_apply
+#print axioms KT3.CI.DP.Down.RowRank.suffix
+#print axioms KT3.CI.DP.Down.isOpen_rowRank
+#print axioms KT3.CI.DP.Down.dense_rowRank_of_nonempty
+#print axioms KT3.CI.DP.Down.dense_rowRank
+#print axioms KT3.CI.DP.Down.RowRank.fderiv_comp
+#print axioms KT3.CI.DP.Down.continuous_applyMatrix
+#print axioms KT3.CI.DP.Down.Bertini.projective_open
+#print axioms KT3.CI.DP.Down.Bertini.projective_dense
+#print axioms KT3.CI.DP.Down.rows_apply
+#print axioms KT3.CI.DP.Down.surj_rows
+#print axioms KT3.CI.DP.Down.open_rows
 #print axioms KT3.CI.DP.Strict.factor_germ
 #print axioms KT3.CI.DP.Strict.divided_tuple
 #print axioms KT3.CI.DP.Strict.global_sections
 #print axioms KT3.CI.DP.removable_value
 #print axioms KT3.CI.DP.extend_point
+#print axioms KT3.CI.DP.Hilbert.difference_eq
+#print axioms KT3.CI.DP.Hilbert.sections_of_top_difference
+#print axioms KT3.CI.DP.Hilbert.h_line
+#print axioms KT3.CI.DP.Hilbert.h_global
+#print axioms KT3.CI.DP.Hilbert.dual
+#print axioms KT3.CI.DP.Hilbert.trivial
+#print axioms KT3.CI.DP.Hilbert.one_term
+#print axioms KT3.CI.DP.Hilbert.euler_ample
+#print axioms KT3.CI.DP.Hilbert.euler_negative
+#print axioms KT3.CI.DP.Hilbert.euler_zero
+#print axioms KT3.CI.DP.Hilbert.euler_canonical
+#print axioms KT3.CI.DP.Hilbert.value_at
+#print axioms KT3.CI.DP.Hilbert.difference_of_polynomial
+#print axioms KT3.CI.DP.Hilbert.PolynomialComparison.difference_eq_top
+#print axioms KT3.CI.DP.Hilbert.dimension
+#print axioms KT3.CI.DP.Hilbert.coordinates
+#print axioms KT3.CI.DP.Hilbert.sections_of_finrank
+#print axioms KT3.CI.DP.Hilbert.sections
+#print axioms KT3.CI.DP.Hilbert.canonical_positive
+#print axioms KT3.CI.DP.Hilbert.negative
+#print axioms KT3.CI.DP.Hilbert.upper
+#print axioms KT3.CI.DP.Hilbert.ample
 #print axioms KT3.CI.DP.trivial_zero_iff
 #print axioms KT3.CI.DP.Blow.Kahler.outerModel
 #print axioms KT3.CI.DP.Blow.Kahler.patch_cover
