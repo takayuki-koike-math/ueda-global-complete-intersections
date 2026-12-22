@@ -193,7 +193,69 @@ import Countersequence
 import CoverRotation
 import CoverSpin
 import CutoffSection
+import DPApplication
+import DPBack
+import DPCanonical
+import DPCanonicalCharts
+import DPCanonicalFano
+import DPCanonicalFormula
+import DPCanonicalGauge
+import DPCanonicalJac
+import DPCanonicalLocal
+import DPCanonicalPanel
+import DPCanonicalPower
+import DPCanonicalScale
+import DPCanonicalStrict
+import DPDescent
+import DPElliptic
+import DPEllipticData
+import DPEllipticDegree
+import DPEllipticFlat
+import DPEllipticIntegral
+import DPEllipticSerre
+import DPEllipticTrace
+import DPFlag
+import DPFlagClosed
+import DPFlagElliptic
+import DPFlagExact
+import DPFlagGeneration
+import DPFlagKodaira
+import DPFlagLift
+import DPFlagPicard
+import DPFlagPower
+import DPFlagRestriction
+import DPFlagResults
+import DPFlagRoots
+import DPFlagStep
+import DPFlagTorsion
+import DPHartogs
+import DPHodge
+import DPModification
+import DPPointBlowup
+import DPPositive
+import DPPositiveAdjunction
+import DPPositiveFlag
+import DPPositiveModel
+import DPStrict
+import DPStrictAway
+import DPStrictChart
+import DPStrictClosure
+import DPStrictDirection
+import DPStrictGeometry
+import DPStrictIntersection
+import DPStrictIso
+import DPStrictLift
+import DPStrictOrder
+import DPStrictTransverse
+import DPTransformLine
+import DPVanishing
+import DPVanishingCech
+import DPVanishingElliptic
+import DPVanishingJet
+import DPVanishingStep
 import DeformedSequence
+import DelPezzo
+import DelPezzoTransforms
 import DenseForm
 import DenseInjection
 import DescentCech
@@ -573,6 +635,7 @@ import LocalWedgeExact
 import LocalWedgeMatrix
 import LogCoeff
 import MainLinearization
+import MainSemipositive
 import Majorant
 import MeasuredCharts
 import MeasuredEstimate
@@ -856,6 +919,15 @@ import Section3Slices
 import Section41Fixed
 import Section41Intrinsic
 import Section4InfiniteType
+import SemiBergman
+import SemiCollar
+import SemiCutoff
+import SemiFrames
+import SemiFromFlat
+import SemiLocal
+import SemiMetric
+import SemiPaste
+import SemiTensor
 import SerreAdjunction
 import SerreBoundary
 import SerreDenseLift
@@ -1620,9 +1692,225 @@ import VolumePoint
 #print axioms ANNS.ManifoldFormMaps.Cutoff.germ
 #print axioms ANNS.ManifoldFormMaps.Cutoff.coordinate_germ
 #print axioms ANNS.ManifoldFormMaps.Cutoff.coordinate_smooth
+#print axioms KT3.CI.DP.Flag.both_orders
+#print axioms KT3.CI.DP.Flag.metric_of_flag
+#print axioms KT3.CI.DP.tangent_coord
+#print axioms KT3.CI.DP.back_good
+#print axioms KT3.CI.DP.Blow.Radial.system
+#print axioms KT3.CI.DP.Blow.Radial.presentation
+#print axioms KT3.CI.DP.Blow.canonical
+#print axioms KT3.CI.DP.Blow.raw_admitted
+#print axioms KT3.CI.DP.Blow.raw_cover
+#print axioms KT3.CI.DP.Blow.raw_locus
+#print axioms KT3.CI.DP.Blow.raw_det
+#print axioms KT3.CI.DP.Blow.outer_admitted
+#print axioms KT3.CI.DP.Blow.outer_det
+#print axioms KT3.CI.DP.Blow.corrected_class
+#print axioms KT3.CI.DP.Blow.anticanonical
+#print axioms KT3.CI.DP.Blow.canonical_iso
+#print axioms KT3.CI.DP.Blow.anticanonical_iso
+#print axioms KT3.CI.DP.Blow.canonical_class
+#print axioms KT3.CI.DP.Blow.patch_exists
+#print axioms KT3.CI.DP.Blow.away
+#print axioms KT3.CI.DP.Blow.gauge
+#print axioms KT3.CI.DP.Blow.jac_good
+#print axioms KT3.CI.DP.Blow.jac_ne
+#print axioms KT3.CI.DP.Blow.jac_change
+#print axioms KT3.CI.DP.Blow.local_compare
+#print axioms KT3.CI.DP.Blow.local_factor
+#print axioms KT3.CI.DP.Blow.panel_det
+#print axioms KT3.CI.DP.Blow.read_power
+#print axioms KT3.CI.DP.Blow.power_rule
+#print axioms KT3.CI.DP.Blow.Radial.nonzero
+#print axioms KT3.CI.DP.Blow.Radial.good_equation
+#print axioms KT3.CI.DP.Blow.Radial.ratio
+#print axioms KT3.CI.DP.Blow.Radial.zero_iff
+#print axioms KT3.CI.DP.Blow.Radial.in_pivot
+#print axioms KT3.CI.DP.Blow.Radial.in_frame
+#print axioms KT3.CI.DP.Blow.Radial.pull
+#print axioms KT3.CI.DP.vanishes_dense
+#print axioms KT3.CI.DP.tangent_onto
+#print axioms KT3.CI.DP.no_new_forms
+#print axioms KT3.CI.DP.elliptic_vanish
+#print axioms KT3.CI.DP.elliptic_power
+#print axioms KT3.CI.DP.elliptic_negative
+#print axioms KT3.CI.DP.elliptic_zpow_neg
+#print axioms KT3.CI.DP.elliptic_canonical
+#print axioms KT3.CI.DP.point_twist_degree
+#print axioms KT3.CI.DP.degree_zero_flat
+#print axioms KT3.CI.DP.flat_power
+#print axioms KT3.CI.DP.flat_dual
+#print axioms KT3.CI.DP.flat_h0
+#print axioms KT3.CI.DP.Curve.mass
+#print axioms KT3.CI.DP.Curve.mass_exact
+#print axioms KT3.CI.DP.Curve.mass_degree
+#print axioms KT3.CI.DP.elliptic_twist
+#print axioms KT3.CI.DP.elliptic_serre
+#print axioms KT3.CI.DP.Curve.integralTrace
+#print axioms KT3.CI.DP.Curve.integralTrace_top
+#print axioms KT3.CI.DP.Curve.trace_nonzero
+#print axioms KT3.CI.DP.Curve.primitive_of_mass
+#print axioms KT3.CI.DP.Step.lift
+#print axioms KT3.CI.DP.Step.vanish
+#print axioms KT3.CI.DP.Flag.vanish
+#print axioms KT3.CI.DP.Flag.surjective
+#print axioms KT3.CI.DP.composite_closed
+#print axioms KT3.CI.DP.Flag.inclusion_closed
+#print axioms KT3.CI.DP.Flag.curve_closed
+#print axioms KT3.CI.DP.Flag.boundary_of_order
+#print axioms KT3.CI.DP.Flag.flag_vanishing
+#print axioms KT3.CI.DP.Flag.torsion_of_order
+#print axioms KT3.CI.DP.Divisor.restriction_zero
+#print axioms KT3.CI.DP.Divisor.preimage
+#print axioms KT3.CI.DP.Divisor.zero
+#print axioms KT3.CI.DP.Divisor.short
+#print axioms KT3.CI.DP.nonzero_open
+#print axioms KT3.CI.DP.local_expression
+#print axioms KT3.CI.DP.spans
+#print axioms KT3.CI.DP.generated
+#print axioms KT3.CI.DP.cancel_canonical
+#print axioms KT3.CI.DP.anticanonical_vanish
+#print axioms KT3.CI.DP.BlowupInput.vanish
+#print axioms KT3.CI.DP.ev_eq
+#print axioms KT3.CI.DP.ev_ne
+#print axioms KT3.CI.DP.restrict_zero
+#print axioms KT3.CI.DP.one_of_trivial
+#print axioms KT3.CI.DP.Flag.lift
+#print axioms KT3.CI.DP.Flag.trace_zero
+#print axioms KT3.CI.DP.Flag.section_ne
+#print axioms KT3.CI.DP.Flag.ofCuts_compatible
+#print axioms KT3.CI.DP.Flag.restrict_level
+#print axioms KT3.CI.DP.Flag.restriction
+#print axioms KT3.CI.DP.Flag.restriction_flat
+#print axioms KT3.CI.DP.Flag.non_torsion
+#print axioms KT3.CI.DP.anticanonical_class
+#print axioms KT3.CI.DP.power_coeff
+#print axioms KT3.CI.DP.power_ratio
+#print axioms KT3.CI.DP.localPower_val
+#print axioms KT3.CI.DP.localPower_agree
+#print axioms KT3.CI.DP.power_section
+#print axioms KT3.CI.DP.IsPower.nonzero
+#print axioms KT3.CI.DP.Divisor.pull_val
+#print axioms KT3.CI.DP.Divisor.kernel_on
+#print axioms KT3.CI.DP.Divisor.kernel_iff
+#print axioms KT3.CI.DP.Divisor.epi
+#print axioms KT3.CI.DP.lemma_5_2
+#print axioms KT3.CI.DP.proposition_5_3
+#print axioms KT3.CI.DP.root_frame
+#print axioms KT3.CI.DP.roots
+#print axioms KT3.CI.DP.RootFrames.flat
+#print axioms KT3.CI.DP.infinite
+#print axioms KT3.CI.DP.Divisor.timesIso
+#print axioms KT3.CI.DP.Divisor.traceIso
+#print axioms KT3.CI.DP.Cut.step
+#print axioms KT3.CI.DP.Cut.step_inclusion
+#print axioms KT3.CI.DP.Flag.ofCuts
+#print axioms KT3.CI.DP.generators
+#print axioms KT3.CI.DP.vanish_on_curve
+#print axioms KT3.CI.DP.Flag.torsion_sections
+#print axioms KT3.CI.DP.Flag.torsion
+#print axioms KT3.CI.DP.removable_value
+#print axioms KT3.CI.DP.extend_point
+#print axioms KT3.CI.DP.trivial_zero_iff
+#print axioms KT3.CI.DP.Modification.vanish
+#print axioms KT3.CI.DP.Modification.input
+#print axioms KT3.CI.DP.point_compact
+#print axioms KT3.CI.DP.point_dense
+#print axioms KT3.CI.DP.point_modification
+#print axioms KT3.CI.DP.kahler_of_positive
+#print axioms KT3.CI.DP.transfer_positive
+#print axioms KT3.CI.DP.power_positive
+#print axioms KT3.CI.DP.anticanonical_positive
+#print axioms KT3.CI.DP.Cut.adjunctionIso
+#print axioms KT3.CI.DP.Cut.adjunction
+#print axioms KT3.CI.DP.Cut.index
+#print axioms KT3.CI.DP.Cut.positive
+#print axioms KT3.CI.DP.stage_nonempty
+#print axioms KT3.CI.DP.descend_positive
+#print axioms KT3.CI.DP.descend_index
+#print axioms KT3.CI.DP.genus_of_flag
+#print axioms KT3.CI.DP.PointModel.realize
+#print axioms KT3.CI.DP.Modification.reindex
+#print axioms KT3.CI.DP.Strict.zero_iff
+#print axioms KT3.CI.DP.Strict.zero_closed
+#print axioms KT3.CI.DP.Strict.zero_image
+#print axioms KT3.CI.DP.Strict.section_center
+#print axioms KT3.CI.DP.Strict.section_intersection
+#print axioms KT3.CI.DP.Strict.pull_surj
+#print axioms KT3.CI.DP.Strict.reindex
+#print axioms KT3.CI.DP.Strict.adapted_center
+#print axioms KT3.CI.DP.Strict.admitted_patch
+#print axioms KT3.CI.DP.Strict.mem_patch
+#print axioms KT3.CI.DP.Strict.cover_inner
+#print axioms KT3.CI.DP.Strict.good_exceptional
+#print axioms KT3.CI.DP.Strict.good_equations
+#print axioms KT3.CI.DP.Strict.radial
+#print axioms KT3.CI.DP.Strict.exceptional_iff
+#print axioms KT3.CI.DP.Strict.pull_equations
+#print axioms KT3.CI.DP.Strict.coordinates
+#print axioms KT3.CI.DP.Strict.residual_coord
+#print axioms KT3.CI.DP.Strict.exceptional_coord
+#print axioms KT3.CI.DP.Strict.punctured_iff
+#print axioms KT3.CI.DP.Strict.transform_iff
+#print axioms KT3.CI.DP.Strict.tangent_iff
+#print axioms KT3.CI.DP.Strict.meeting
+#print axioms KT3.CI.DP.Strict.exceptional_point
+#print axioms KT3.CI.DP.Strict.local_equations
+#print axioms KT3.CI.DP.Strict.geometry
+#print axioms KT3.CI.DP.Strict.transform_closed
+#print axioms KT3.CI.DP.Strict.off_iff
+#print axioms KT3.CI.DP.Strict.congr
+#print axioms KT3.CI.DP.Strict.curve_iff
+#print axioms KT3.CI.DP.Strict.divisor_iff
+#print axioms KT3.CI.DP.Strict.shared
+#print axioms KT3.CI.DP.Strict.intersection
+#print axioms KT3.CI.DP.Strict.unique_above
+#print axioms KT3.CI.DP.Strict.on_axis
+#print axioms KT3.CI.DP.Strict.projection_iso
+#print axioms KT3.CI.DP.Strict.map_transform
+#print axioms KT3.CI.DP.Strict.compare_transform
+#print axioms KT3.CI.DP.Strict.any_intersection
+#print axioms KT3.CI.DP.Strict.proj_lift
+#print axioms KT3.CI.DP.Strict.lift_point
+#print axioms KT3.CI.DP.Strict.lift_chart
+#print axioms KT3.CI.DP.Strict.lift_regular
+#print axioms KT3.CI.DP.Strict.lift_range
+#print axioms KT3.CI.DP.Strict.lift_embedding
+#print axioms KT3.CI.DP.Strict.smooth
+#print axioms KT3.CI.DP.Strict.change_exceptional
+#print axioms KT3.CI.DP.Strict.change_mul
+#print axioms KT3.CI.DP.Strict.simple
+#print axioms KT3.CI.DP.Strict.axis_surj
+#print axioms KT3.CI.DP.Strict.change_good
+#print axioms KT3.CI.DP.Strict.normalized_change
+#print axioms KT3.CI.DP.Strict.change_ne
+#print axioms KT3.CI.DP.Strict.change_equations
+#print axioms KT3.CI.DP.Strict.transverse
+#print axioms KT3.CI.DP.PointModel.of_center
+#print axioms KT3.CI.DP.initial
+#print axioms KT3.CI.DP.infinite_jets
+#print axioms KT3.CI.DP.infinite_on_cover
+#print axioms KT3.CI.DP.infinite_of_vanishing
+#print axioms KT3.CI.DP.resolve
+#print axioms KT3.CI.DP.solve_entries
+#print axioms KT3.CI.DP.infinite_elliptic
+#print axioms KT3.CI.DP.jet_law
+#print axioms KT3.CI.DP.obstruction_hol
+#print axioms KT3.CI.DP.near_of_type
+#print axioms KT3.CI.DP.obstruction_closed
+#print axioms KT3.CI.DP.correct_tangent
+#print axioms KT3.CI.DP.correct_coeff
+#print axioms KT3.CI.DP.correct_near
+#print axioms KT3.CI.DP.improve
+#print axioms KT3.CI.DP.advance
 #print axioms KT3.OrthogonalLimit.parameter_limit
 #print axioms KT3.EllipticFamily.sequence
 #print axioms KT3.CoefficientModel.toData
+#print axioms KT3.CI.DP.Modification.upper_kahler
+#print axioms KT3.CI.DP.del_pezzo_of_flag
+#print axioms KT3.CI.DP.PointModel.compact
+#print axioms KT3.CI.DP.realized_levels
+#print axioms KT3.CI.DP.del_pezzo_of_transforms
 #print axioms KT3.IdealSequence.dense_outside
 #print axioms KT3.IdealSequence.dense_outside_pure
 #print axioms KT3.DenseForm.continuous_coordinate
@@ -2815,6 +3103,8 @@ import VolumePoint
 #print axioms KT3.Laurent.log_coeff
 #print axioms KT3.CI.main_linearization_inside
 #print axioms KT3.CI.main_linearization
+#print axioms KT3.CI.semipositive_in
+#print axioms KT3.CI.main_semipositive
 #print axioms KT3.Majorant.summable_of_quadratic_le
 #print axioms KT3.Majorant.coeff_rec
 #print axioms KT3.Majorant.formal_equation
@@ -3683,6 +3973,35 @@ import VolumePoint
 #print axioms KT3.LaurentFamily.section_4_1_fixed
 #print axioms KT3.LaurentFamily.section_4_1_intrinsic
 #print axioms KT3.LaurentFamily.section_4_from_infinite_type
+#print axioms KT3.CI.Semi.bergman_smooth
+#print axioms KT3.CI.Semi.bergman_levi
+#print axioms KT3.CI.Semi.Patches.mem
+#print axioms KT3.CI.Semi.Patches.total_eq
+#print axioms KT3.CI.Semi.Patches.total_cont
+#print axioms KT3.CI.Semi.Patches.collar
+#print axioms KT3.CI.Semi.cutoff_smooth
+#print axioms KT3.CI.Semi.cutoff_levi
+#print axioms KT3.CI.Semi.mass_change
+#print axioms KT3.CI.Semi.mass_zero
+#print axioms KT3.CI.Semi.mass_pos
+#print axioms KT3.CI.Semi.good
+#print axioms KT3.CI.Semi.mass_smooth
+#print axioms KT3.CI.Semi.length_change
+#print axioms KT3.CI.Semi.total_change
+#print axioms KT3.CI.Semi.from_flat
+#print axioms KT3.CI.Semi.Patches.local_weight
+#print axioms KT3.CI.Semi.Patches.flat_weight
+#print axioms KT3.CI.Semi.smooth_log
+#print axioms KT3.CI.Semi.smooth_shift
+#print axioms KT3.CI.Semi.shift_length
+#print axioms KT3.CI.Semi.shift_curvature
+#print axioms KT3.CI.Semi.weight_metric
+#print axioms KT3.CI.Semi.local_section_frame
+#print axioms KT3.CI.Semi.global_sum
+#print axioms KT3.CI.Semi.Patches.inside
+#print axioms KT3.CI.Semi.Patches.outside
+#print axioms KT3.CI.Semi.transfer_curvature
+#print axioms KT3.CI.Semi.power_to
 #print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.right_apply
 #print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.right_metric
 #print axioms ANNS.ChapterIII.ComplexGeometry.Serre.Adjoint.transpose_apply

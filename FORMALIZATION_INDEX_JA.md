@@ -8,6 +8,18 @@
 
 各次数で異なる被覆を許す [InfiniteType](lean/CIFrames.lean) と $L|_Y$ のユニタリ平坦性から、ある開近傍 $V$ 上で $L|_V$ がユニタリ平坦になることを [ANNS 定義2.123](lean/LinearFrameANNS.lean) の意味で証明します。指定された開近傍の中に $V$ を取る版が `main_linearization_inside` です。命題3.1に渡す [超曲面版](lean/LinearHypersurface.lean) は無限型を記述するために横断的な定義切断を使います。スライスへの適用時には証明内でこの切断を用意します。
 
+## §5　半正値性と del Pezzo 多様体への応用
+
+**系5.1**　[main_semipositive](lean/MainSemipositive.lean) は主定理と同じ仮定から、元の可逆層を表す正則線束と滑らかな Hermitian 計量を構成する。[曲率の条件](lean/SemiFromFlat.lean) は、各点で Chern 曲率行列が半正値であり、共通零集合の開近傍ではゼロになるというもの。線束の表示をあらかじめ指定する場合は同じファイルの `semipositive_in` を使う。
+
+切断の成分を $f^\lambda$ とすると、零点の外では重み $\log\sum_\lambda |f^\lambda|^2$ の [Levi 形式](lean/SemiBergman.lean) を計算できる。平坦枠の下で [定数との正則化最大](lean/SemiCutoff.lean) を取り、[境界付近の一様下界](lean/SemiCollar.lean) から [重みを貼り合わせる](lean/SemiPaste.lean)。[得られた計量](lean/SemiMetric.lean) の [局所曲率](lean/SemiLocal.lean) を両領域で調べる。
+
+**補題5.2・命題5.3**　[lemma_5_2 と proposition_5_3](lean/DPFlagResults.lean) は、ねじれの位数 $\ell$ を Picard 群の元の位数で表す。$a=0$ では [Kodaira 消滅](lean/DPFlagKodaira.lean)、[一点を越える正則1形式の延長](lean/DPDescent.lean)、[Hodge 対称性](lean/DPHodge.lean) によって [ブローアップの前後で両群の消滅](lean/DPModification.lean) を示す。正の指数では [切断から短完全列を作り](lean/DPFlagStep.lean)、[二重帰納](lean/DPFlag.lean) で $a<\ell$ の消滅を証明する。切断の持ち上げ、大域生成、[局所冪根](lean/DPFlagRoots.lean) から近傍平坦性と無限型を得る。
+
+**系1.3**　[del_pezzo_of_transforms](lean/DelPezzoTransforms.lean) は §2.2 の旗を出発点とする。[随伴公式](lean/DPPositiveAdjunction.lean) から [各段の反標準束と種数1](lean/DPPositiveFlag.lean) を導く。曲線上で [点を引く](lean/DPEllipticData.lean) と次数がゼロになり、[ユニタリ平坦性](lean/DPEllipticDegree.lean) が従う。非捩れの場合は楕円曲線上の負冪の消滅から [無限型](lean/DPVanishingElliptic.lean) を得る。最後は [両場合をまとめ](lean/DPApplication.lean)、[例外因子と標準束公式](lean/DPCanonical.lean) に基づいて [反標準束に計量を移す](lean/SemiTensor.lean)。
+
+この定理は元の旗と狭義変換の旗、曲線上の次数1と点による捩り、各段の Kähler な点ブローアップ、上の共通零集合を横断的に定める大域切断を入力とする。最上段の交叉数から曲線の次数を導き、同じ点を中心とする全段のデータを一括して構成する部分は残る。[狭義変換の局所方程式と曲線との双正則同型](lean/DPStrictGeometry.lean)、[例外因子の切断との関係](lean/DPCanonicalStrict.lean) は個別に証明済みで、大域切断への貼り合わせが次の接続点となる。
+
 ## 非捩れの法束の正の冪が延長する場合
 
 §4 冒頭で引用される [CLPT 定理4.4](https://arxiv.org/pdf/1512.06623#page=16) のうち、ここで必要な近傍平坦性を [non_torsion_extension](lean/CLPTExtension.lean) として証明します。

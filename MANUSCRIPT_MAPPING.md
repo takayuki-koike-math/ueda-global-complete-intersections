@@ -15,6 +15,25 @@ The entry point is [main_linearization](lean/MainLinearization.lean). Here $M$ i
 
 The [hypersurface statement](lean/LinearHypersurface.lean) uses a transverse defining section to express infinite type. Its normal bundle and divisor line are intrinsic. The sections required in this formulation are supplied by the original complete intersection or the slice construction.
 
+## Section 5
+
+| Manuscript | Formal statement and proof |
+| --- | --- |
+| Corollary 5.1 | [main_semipositive](lean/MainSemipositive.lean) constructs a smooth Hermitian metric on a bundle presenting the given invertible sheaf. `semipositive_in` works with any specified presentation. [Nonnegative and FlatBy](lean/SemiFromFlat.lean) use the Chern curvature matrix at every point and on an open neighborhood of the zero set. |
+| Patching metrics | The [logarithm of the squared norm of the section tuple](lean/SemiBergman.lean) has nonnegative Levi form off its zeros. [Regularization](lean/SemiCutoff.lean) replaces it by a constant near zero. A [uniform bound](lean/SemiCollar.lean) makes the weights agree on a collar. [Gluing](lean/SemiPaste.lean), [metric construction](lean/SemiMetric.lean) and [curvature](lean/SemiLocal.lean) complete the proof. |
+| §2.2, original flag | [Adjunction](lean/DPPositiveAdjunction.lean) and [restriction of the polarization](lean/DPPositiveFlag.lean) give each anticanonical index and genus one on the curve. The [point twist](lean/DPEllipticData.lean) gives degree zero, hence [unitary flatness](lean/DPEllipticDegree.lean). |
+| §2.2, point blow-up | [The exceptional line and its section](lean/DPCanonical.lean) and [the Jacobian in affine charts](lean/DPCanonicalPanel.lean) give the [global canonical class](lean/DPCanonicalFormula.lean). [The corrected polarization](lean/DPCanonicalFano.lean) has the required tensor power. [PointModel.of_center](lean/DPTransformLine.lean) realizes a stage given a Kähler metric upstairs. |
+| Lemma 5.2 | [lemma_5_2](lean/DPFlagResults.lean) treats every exponent below the order. [Kodaira vanishing](lean/DPFlagKodaira.lean), [descent of one-forms](lean/DPDescent.lean) and [Hodge symmetry](lean/DPHodge.lean) prove vanishing for exponent zero on these blow-ups. [The comparison](lean/DPModification.lean) identifies two zero groups in this setting. [Exact sequences](lean/DPFlagStep.lean) and [double induction](lean/DPFlag.lean) treat positive exponents. |
+| Proposition 5.3 | [proposition_5_3](lean/DPFlagResults.lean) proves global generation, roots of the lifted section, flatness near the curve and infinite type. [The local roots](lean/DPFlagRoots.lean) use [the singular-curve library](lean/CLPTRoot.lean). |
+| Corollary 1.3, non-torsion | [Elliptic vanishing](lean/DPVanishingElliptic.lean) gives the negative powers required by the argument cited as K2, Lemma 3.4. [Čech primitives](lean/DPVanishingCech.lean) and [successive corrections](lean/DPVanishing.lean) give infinite type in the scalar case used here. |
+| Corollary 1.3, conclusion | [del_pezzo_of_transforms](lean/DelPezzoTransforms.lean) handles [both cases](lean/DPApplication.lean) and [transfers the tensor power metric](lean/SemiTensor.lean) to the anticanonical line. |
+
+### Geometric inputs to the del Pezzo application
+
+The formal statement begins with the smooth flag downstairs, a very ample positive power of its top polarization and the top anticanonical identity. It takes degree one on the curve, the point-twist identity, Kähler point blow-ups, the upstairs flag and its global transverse defining sections as inputs. The flags specify the successive smooth divisors. Each [point model](lean/DPPositiveModel.lean) supplies a center at its own stage. The construction of all these data from the original general members and the same point on the curve remains separate.
+
+[Strict.geometry](lean/DPStrictGeometry.lean) proves the intersection equality, uniqueness of the exceptional direction, local transversality and the biholomorphism on the curve. [The pullback equations](lean/DPCanonicalStrict.lean) identify the factors of the exceptional section. Further steps include identifying the top intersection number with the curve degree and gluing the local equations into the required global sections on the entire transformed flag.
+
 ## The extending-power case
 
 At the start of Section 4 the manuscript cites [CLPT, Theorem 4.4](https://arxiv.org/pdf/1512.06623#page=16). The Lean target is precisely the neighborhood flatness needed for the non-torsion hypersurface with an extending positive power. It does not include the separate effective-divisor assertion in that reference.

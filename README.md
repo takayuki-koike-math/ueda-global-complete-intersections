@@ -17,6 +17,14 @@ import MainLinearization
 #print axioms KT3.CI.main_linearization
 ```
 
+## Semipositivity and applications
+
+[**Corollary 5.1**](lean/MainSemipositive.lean) follows from the same assumptions as the main theorem. The metric has positive semidefinite Chern curvature everywhere and vanishing curvature on a neighborhood of the common zero set.
+
+[**Lemma 5.2 and Proposition 5.3**](lean/DPFlagResults.lean) give the cohomology vanishing and global generation in the torsion case. [**The final application**](lean/DelPezzoTransforms.lean) treats both orders of the restriction and constructs a semipositive metric on the anticanonical bundle.
+
+The del Pezzo application starts from the smooth flags of §2.2, with the degree on the curve, the point twist, the Kähler blow-up models and the transverse global sections upstairs supplied. The [mapping](MANUSCRIPT_MAPPING.md#section-5) records how this differs from starting with the numerical assumptions of Corollary 1.3 alone.
+
 ## From the manuscript to the code
 
 **Proposition 4.1.** A meromorphic section in a flat frame has a Laurent principal part $P_j$ and a constant term $h_j$. When the differences on overlaps vanish to first order along the divisor, the estimate is
@@ -147,7 +155,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The latest incremental check loaded **1,006 modules** and verified **3,148 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,078 project modules** against the prebuilt libraries above. The combined audit verified **3,395 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 
