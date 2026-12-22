@@ -163,6 +163,7 @@ import CoordinateChoice
 import CoordinateNested
 import CoordinateWindow
 import Coordinates23
+import Corollary13
 import CorrectionAmbient
 import CorrectionBase
 import CorrectionBounds
@@ -193,6 +194,7 @@ import Countersequence
 import CoverRotation
 import CoverSpin
 import CutoffSection
+import DPActualTorsion
 import DPApplication
 import DPBack
 import DPCanonical
@@ -206,7 +208,26 @@ import DPCanonicalPanel
 import DPCanonicalPower
 import DPCanonicalScale
 import DPCanonicalStrict
+import DPChosenTransforms
+import DPCommutingFlag
+import DPDegreeClass
+import DPDegreeCurrent
+import DPDegreeDensity
+import DPDegreeIntegral
+import DPDegreePull
+import DPDegreePullClass
+import DPDegreeSource
+import DPDegreeTop
+import DPDegreeTrace
+import DPDegreeWeight
 import DPDescent
+import DPDivide
+import DPDivideExact
+import DPDivideFrame
+import DPDivideGlue
+import DPDivideOverlap
+import DPDown
+import DPDownModels
 import DPElliptic
 import DPEllipticData
 import DPEllipticDegree
@@ -228,14 +249,64 @@ import DPFlagResults
 import DPFlagRoots
 import DPFlagStep
 import DPFlagTorsion
+import DPFromCurveDegree
+import DPFromDownstairs
+import DPFromSections
+import DPGlobalSections
 import DPHartogs
 import DPHodge
+import DPKahler
+import DPKahlerCutoff
+import DPKahlerExtend
+import DPKahlerLift
+import DPKahlerLog
+import DPKahlerPanel
+import DPKahlerPatch
+import DPKahlerReference
+import DPKahlerScale
+import DPLiftCurve
+import DPLiftCurveAny
+import DPLiftCurveClass
+import DPLiftCurveNative
+import DPLiftCurvePoint
+import DPLiftCurvePull
+import DPLiftCurveRadial
+import DPLiftCurveRange
+import DPLiftCurveSimple
+import DPLower
+import DPLowerFromMembers
+import DPLowerJacobian
+import DPLowerJacobianDisk
+import DPLowerJacobianRank
+import DPLowerLift
+import DPLowerMemberCut
+import DPLowerMembers
+import DPLowerOriginal
+import DPLowerPolarized
+import DPLowerRank
+import DPLowerRestriction
+import DPLowerSelected
+import DPLowerStep
+import DPLowerSurj
 import DPModification
+import DPOriginalSections
+import DPOriginalTuple
 import DPPointBlowup
 import DPPositive
 import DPPositiveAdjunction
 import DPPositiveFlag
 import DPPositiveModel
+import DPProjectedLimit
+import DPRealizedCut
+import DPResidualCenter
+import DPResidualChart
+import DPResidualInput
+import DPResidualLimit
+import DPResidualOff
+import DPResidualOnto
+import DPResidualRank
+import DPSelected
+import DPSelectedNumber
 import DPStrict
 import DPStrictAway
 import DPStrictChart
@@ -245,9 +316,21 @@ import DPStrictGeometry
 import DPStrictIntersection
 import DPStrictIso
 import DPStrictLift
+import DPStrictMembers
 import DPStrictOrder
 import DPStrictTransverse
+import DPTopNumber
 import DPTransformLine
+import DPUpFlag
+import DPUpFlagClosed
+import DPUpFlagCut
+import DPUpFlagGauge
+import DPUpFlagImmersion
+import DPUpFlagLine
+import DPUpFlagMap
+import DPUpFlagRadial
+import DPUpFlagRegular
+import DPUpTopology
 import DPVanishing
 import DPVanishingCech
 import DPVanishingElliptic
@@ -1605,6 +1688,7 @@ import VolumePoint
 #print axioms KT3.CoordinateChoice.finite_selection
 #print axioms KT3.LocalChoice.Selection.equations
 #print axioms KT3.LocalChoice.coordinates_2_3
+#print axioms KT3.CI.corollary_1_3
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_solution
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_near
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_transition
@@ -1692,6 +1776,8 @@ import VolumePoint
 #print axioms ANNS.ManifoldFormMaps.Cutoff.germ
 #print axioms ANNS.ManifoldFormMaps.Cutoff.coordinate_germ
 #print axioms ANNS.ManifoldFormMaps.Cutoff.coordinate_smooth
+#print axioms KT3.CI.DP.Down.flag_vanishing
+#print axioms KT3.CI.DP.Down.generation_on_lift
 #print axioms KT3.CI.DP.Flag.both_orders
 #print axioms KT3.CI.DP.Flag.metric_of_flag
 #print axioms KT3.CI.DP.tangent_coord
@@ -1728,9 +1814,56 @@ import VolumePoint
 #print axioms KT3.CI.DP.Blow.Radial.in_pivot
 #print axioms KT3.CI.DP.Blow.Radial.in_frame
 #print axioms KT3.CI.DP.Blow.Radial.pull
+#print axioms KT3.CI.DP.Down.FullRank.strict_transforms
+#print axioms KT3.CI.DP.Down.commutes
+#print axioms KT3.CI.DP.Down.upper_flag
+#print axioms KT3.CI.DP.Degree.ideal_single
+#print axioms KT3.CI.DP.Degree.divisor_class
+#print axioms KT3.CI.DP.Degree.top_divisor
+#print axioms KT3.CI.DP.Degree.on_source
+#print axioms KT3.CI.DP.Degree.projected_map
+#print axioms KT3.CI.DP.Degree.density
+#print axioms KT3.CI.DP.Degree.source_integral
+#print axioms KT3.CI.DP.Degree.cut_integral
+#print axioms KT3.CI.DP.Degree.pull_product
+#print axioms KT3.CI.DP.Degree.restricted_class
+#print axioms KT3.CI.DP.Degree.image_smooth
+#print axioms KT3.CI.DP.Degree.source
+#print axioms KT3.CI.DP.Degree.prime
+#print axioms KT3.CI.DP.Degree.support
+#print axioms KT3.CI.DP.Degree.compact
+#print axioms KT3.CI.DP.Degree.top
+#print axioms KT3.CI.DP.Degree.curve
+#print axioms KT3.CI.DP.Degree.metric_step
+#print axioms KT3.CI.DP.Degree.step
+#print axioms KT3.CI.DP.Degree.many_trace
+#print axioms KT3.CI.DP.Degree.many_product
+#print axioms KT3.CI.DP.Degree.weight
 #print axioms KT3.CI.DP.vanishes_dense
 #print axioms KT3.CI.DP.tangent_onto
 #print axioms KT3.CI.DP.no_new_forms
+#print axioms KT3.CI.DP.Blow.Divide.neighborhood
+#print axioms KT3.CI.DP.Blow.Divide.from_charts
+#print axioms KT3.CI.DP.Blow.divide_coefficients
+#print axioms KT3.CI.DP.Blow.divide
+#print axioms KT3.CI.DP.Blow.factorizes_unique
+#print axioms KT3.CI.DP.Blow.divide_exact
+#print axioms KT3.CI.DP.Blow.Divide.native_ratio
+#print axioms KT3.CI.DP.Blow.Divide.comparison_exists
+#print axioms KT3.CI.DP.Blow.Divide.basis_ratio
+#print axioms KT3.CI.DP.Blow.Divide.equation_ratio
+#print axioms KT3.CI.DP.Blow.Divide.agree
+#print axioms KT3.CI.DP.Blow.Divide.glue
+#print axioms KT3.CI.DP.Blow.Divide.glue_sub
+#print axioms KT3.CI.DP.Blow.Divide.cancel
+#print axioms KT3.CI.DP.Blow.Divide.compatible
+#print axioms KT3.CI.DP.Down.incl_closed
+#print axioms KT3.CI.DP.Down.marked_next
+#print axioms KT3.CI.DP.Realizes.eq_stage
+#print axioms KT3.CI.DP.Realizes.connected
+#print axioms KT3.CI.DP.Realizes.model
+#print axioms KT3.CI.DP.Down.stages
+#print axioms KT3.CI.DP.Realizes.tuple
 #print axioms KT3.CI.DP.elliptic_vanish
 #print axioms KT3.CI.DP.elliptic_power
 #print axioms KT3.CI.DP.elliptic_negative
@@ -1809,11 +1942,133 @@ import VolumePoint
 #print axioms KT3.CI.DP.vanish_on_curve
 #print axioms KT3.CI.DP.Flag.torsion_sections
 #print axioms KT3.CI.DP.Flag.torsion
+#print axioms KT3.CI.DP.Down.separated_levels
+#print axioms KT3.CI.DP.Down.countable_levels
+#print axioms KT3.CI.DP.Down.from_curve_degree
+#print axioms KT3.CI.DP.Down.hasSemipositive_of_index
+#print axioms KT3.CI.DP.Down.from_downstairs
+#print axioms KT3.CI.DP.Down.prescribe_top
+#print axioms KT3.CI.DP.Down.metrics
+#print axioms KT3.CI.DP.Down.from_sections
+#print axioms KT3.CI.DP.Strict.factor_germ
+#print axioms KT3.CI.DP.Strict.divided_tuple
+#print axioms KT3.CI.DP.Strict.global_sections
 #print axioms KT3.CI.DP.removable_value
 #print axioms KT3.CI.DP.extend_point
 #print axioms KT3.CI.DP.trivial_zero_iff
+#print axioms KT3.CI.DP.Blow.Kahler.outerModel
+#print axioms KT3.CI.DP.Blow.Kahler.patch_cover
+#print axioms KT3.CI.DP.Blow.Kahler.patched
+#print axioms KT3.CI.DP.Blow.point_kahler
+#print axioms KT3.CI.DP.Blow.Kahler.panel_sq
+#print axioms KT3.CI.DP.Blow.Kahler.smooth_adjust
+#print axioms KT3.CI.DP.Blow.Kahler.pole_eq
+#print axioms KT3.CI.DP.Blow.Kahler.pole_far
+#print axioms KT3.CI.DP.Blow.Kahler.small_matrix
+#print axioms KT3.CI.DP.Blow.Kahler.Model.change
+#print axioms KT3.CI.DP.Blow.Kahler.extension_near
+#print axioms KT3.CI.DP.Blow.Kahler.extend
+#print axioms KT3.CI.DP.Blow.Kahler.lift_at
+#print axioms KT3.CI.DP.Blow.Kahler.lift_base
+#print axioms KT3.CI.DP.Blow.Kahler.log_norm_sq
+#print axioms KT3.CI.DP.Blow.Kahler.pole_smooth
+#print axioms KT3.CI.DP.Blow.Kahler.adjust_pull
+#print axioms KT3.CI.DP.Blow.Kahler.zero_pole
+#print axioms KT3.CI.DP.Blow.Kahler.joint_positive
+#print axioms KT3.CI.DP.Blow.Kahler.panel_joint
+#print axioms KT3.CI.DP.Blow.Kahler.direction_pull
+#print axioms KT3.CI.DP.Blow.Kahler.panel_positive
+#print axioms KT3.CI.DP.Blow.Kahler.raw_positive
+#print axioms KT3.CI.DP.Blow.Kahler.inner_off
+#print axioms KT3.CI.DP.Blow.Kahler.inner_positive
+#print axioms KT3.CI.DP.Blow.Kahler.inner_smooth
+#print axioms KT3.CI.DP.Blow.Kahler.inner_closed
+#print axioms KT3.CI.DP.Blow.Kahler.innerModel
+#print axioms KT3.CI.DP.Blow.Kahler.inside
+#print axioms KT3.CI.DP.Blow.Kahler.reference_far
+#print axioms KT3.CI.DP.Blow.Kahler.outside
+#print axioms KT3.CI.DP.Blow.Kahler.compact_positive
+#print axioms KT3.CI.DP.Blow.Kahler.disk_compact
+#print axioms KT3.CI.DP.Blow.Kahler.radius
+#print axioms KT3.CI.DP.Blow.Kahler.far_open
+#print axioms KT3.CI.DP.Blow.Kahler.stable_scale
+#print axioms KT3.CI.DP.Strict.liftMap_regular
+#print axioms KT3.CI.DP.Strict.liftMap
+#print axioms KT3.CI.DP.Strict.liftMap_val
+#print axioms KT3.CI.DP.Strict.liftMap_comp
+#print axioms KT3.CI.DP.Strict.liftMap_range
+#print axioms KT3.CI.DP.Strict.liftMap_closed
+#print axioms KT3.CI.DP.Strict.closed_of_lift
+#print axioms KT3.CI.DP.Strict.lift_exists
+#print axioms KT3.CI.DP.Strict.exceptional_class
+#print axioms KT3.CI.DP.Strict.restricted_class
+#print axioms KT3.CI.DP.Strict.frame_value
+#print axioms KT3.CI.DP.Strict.point_of_native
+#print axioms KT3.CI.DP.Strict.point_of_zero
+#print axioms KT3.CI.DP.Strict.factor_surj
+#print axioms KT3.CI.DP.Strict.point_of_pull
+#print axioms KT3.CI.DP.Strict.radial_derivative
+#print axioms KT3.CI.DP.Strict.exceptional_of_lift
+#print axioms KT3.CI.DP.Strict.restricted_of_lift
+#print axioms KT3.CI.DP.Strict.punctured_dense
+#print axioms KT3.CI.DP.Strict.unique_lift
+#print axioms KT3.CI.DP.Strict.range_of_lift
+#print axioms KT3.CI.DP.Strict.liftMap_proj
+#print axioms KT3.CI.DP.Strict.liftMap_axis
+#print axioms KT3.CI.DP.Strict.liftParameter_immersion
+#print axioms KT3.CI.DP.Strict.liftParameter_surj
+#print axioms KT3.CI.DP.Down.empty_tuple
+#print axioms KT3.CI.DP.Down.Sections.level
+#print axioms KT3.CI.DP.Down.Sections.result
+#print axioms KT3.CI.DP.Down.TopId.transfer
+#print axioms KT3.CI.DP.Down.TopId.conclusion
+#print axioms KT3.CI.DP.Down.from_members
+#print axioms KT3.CI.DP.Down.suffix_initial
+#print axioms KT3.CI.DP.Down.suffix_zero
+#print axioms KT3.CI.DP.Down.partial_closed
+#print axioms KT3.CI.DP.Down.FullRank.submanifold
+#print axioms KT3.CI.DP.Down.FullRank.selected
+#print axioms KT3.CI.DP.Down.rank_dimension
+#print axioms KT3.CI.DP.Down.FullRank.tuple
+#print axioms KT3.CI.DP.Down.tail_zero
+#print axioms KT3.CI.DP.Down.FullRank.disk
+#print axioms KT3.CI.DP.Down.Selected.lifts
+#print axioms KT3.CI.DP.Down.FullRank.transverse
+#print axioms KT3.CI.DP.Down.assemble
+#print axioms KT3.CI.DP.Down.of_vanishing
+#print axioms KT3.CI.DP.Down.compact_level
+#print axioms KT3.CI.DP.Down.vanishing_of_polarization
+#print axioms KT3.CI.DP.Down.sections_of_polarization
+#print axioms KT3.CI.DP.Down.Member.hom_restrict
+#print axioms KT3.CI.DP.Down.Member.value
+#print axioms KT3.CI.DP.Down.Member.contains
+#print axioms KT3.CI.DP.Down.Member.cut_exists
+#print axioms KT3.CI.DP.Down.partial_top
+#print axioms KT3.CI.DP.Down.partial_next
+#print axioms KT3.CI.DP.Down.Selected.top_id
+#print axioms KT3.CI.DP.Down.suffix_all
+#print axioms KT3.CI.DP.Down.FullRank.original
+#print axioms KT3.CI.DP.Down.tuple_of_ample
+#print axioms KT3.CI.DP.Down.block_surj
+#print axioms KT3.CI.DP.Down.flag_rank
+#print axioms KT3.CI.DP.Down.Restricts.head_value
+#print axioms KT3.CI.DP.Down.Restricts.tail_value
+#print axioms KT3.CI.DP.Down.Selected.commutes
+#print axioms KT3.CI.DP.Down.Selected.incl_comp
+#print axioms KT3.CI.DP.Down.Selected.curve_eq
+#print axioms KT3.CI.DP.Down.Selected.point
+#print axioms KT3.CI.DP.Down.Restricts.full_rank
+#print axioms KT3.CI.DP.Down.Restricts.no_extra
+#print axioms KT3.CI.DP.Down.Restricts.step
+#print axioms KT3.CI.DP.Down.restricted_line
+#print axioms KT3.CI.DP.Down.lift_section
+#print axioms KT3.CI.DP.Down.lift_tuple
 #print axioms KT3.CI.DP.Modification.vanish
 #print axioms KT3.CI.DP.Modification.input
+#print axioms KT3.CI.DP.Down.Selected.strict_sections
+#print axioms KT3.CI.DP.Down.TopId.transport_tuple
+#print axioms KT3.CI.DP.Down.Selected.no_extra
+#print axioms KT3.CI.DP.Down.Selected.with_original
 #print axioms KT3.CI.DP.point_compact
 #print axioms KT3.CI.DP.point_dense
 #print axioms KT3.CI.DP.point_modification
@@ -1831,6 +2086,29 @@ import VolumePoint
 #print axioms KT3.CI.DP.genus_of_flag
 #print axioms KT3.CI.DP.PointModel.realize
 #print axioms KT3.CI.DP.Modification.reindex
+#print axioms KT3.CI.DP.Strict.projected_limit
+#print axioms KT3.CI.DP.Realizes.next
+#print axioms KT3.CI.DP.Realizes.first
+#print axioms KT3.CI.DP.Strict.center_division
+#print axioms KT3.CI.DP.Strict.good_residual
+#print axioms KT3.CI.DP.Strict.pack_good
+#print axioms KT3.CI.DP.Strict.pack_center
+#print axioms KT3.CI.DP.Strict.normalized_ratios
+#print axioms KT3.CI.DP.Strict.pair_coord
+#print axioms KT3.CI.DP.Strict.onto_via
+#print axioms KT3.CI.DP.Strict.center_matrix
+#print axioms KT3.CI.DP.Strict.residual_limit
+#print axioms KT3.CI.DP.Strict.residual_onto
+#print axioms KT3.CI.DP.Strict.base_iff
+#print axioms KT3.CI.DP.Strict.outside_division
+#print axioms KT3.CI.DP.Strict.good_pair
+#print axioms KT3.CI.DP.Strict.pair_onto
+#print axioms KT3.CI.DP.Strict.affine_onto
+#print axioms KT3.CI.DP.Strict.joint_onto
+#print axioms KT3.CI.DP.Down.del_pezzo_of_members
+#print axioms KT3.CI.DP.Down.TopId.number
+#print axioms KT3.CI.DP.Down.Selected.integral
+#print axioms KT3.CI.DP.Down.Selected.degree_one
 #print axioms KT3.CI.DP.Strict.zero_iff
 #print axioms KT3.CI.DP.Strict.zero_closed
 #print axioms KT3.CI.DP.Strict.zero_image
@@ -1877,6 +2155,9 @@ import VolumePoint
 #print axioms KT3.CI.DP.Strict.lift_range
 #print axioms KT3.CI.DP.Strict.lift_embedding
 #print axioms KT3.CI.DP.Strict.smooth
+#print axioms KT3.CI.DP.Strict.off_member
+#print axioms KT3.CI.DP.Strict.subfamily
+#print axioms KT3.CI.DP.Strict.member
 #print axioms KT3.CI.DP.Strict.change_exceptional
 #print axioms KT3.CI.DP.Strict.change_mul
 #print axioms KT3.CI.DP.Strict.simple
@@ -1886,7 +2167,38 @@ import VolumePoint
 #print axioms KT3.CI.DP.Strict.change_ne
 #print axioms KT3.CI.DP.Strict.change_equations
 #print axioms KT3.CI.DP.Strict.transverse
+#print axioms KT3.CI.DP.Down.integral_on_flag
+#print axioms KT3.CI.DP.Down.degree_one
+#print axioms KT3.CI.DP.Down.from_top_number
 #print axioms KT3.CI.DP.PointModel.of_center
+#print axioms KT3.CI.DP.Up.onDir_comp
+#print axioms KT3.CI.DP.Up.nonzero_image
+#print axioms KT3.CI.DP.Up.proj_lift
+#print axioms KT3.CI.DP.Up.line_factor
+#print axioms KT3.CI.DP.Up.closed_immersion
+#print axioms KT3.CI.DP.Up.lift_closed
+#print axioms KT3.CI.DP.Up.lift_range
+#print axioms KT3.CI.DP.Up.cut_section
+#print axioms KT3.CI.DP.Up.cut
+#print axioms KT3.CI.DP.Up.cut_comp
+#print axioms KT3.CI.DP.Up.cut_range
+#print axioms KT3.CI.DP.Up.panel_exists
+#print axioms KT3.CI.DP.Up.gauge
+#print axioms KT3.CI.DP.Up.lift_immersion
+#print axioms KT3.CI.DP.Up.lift_injective
+#print axioms KT3.CI.DP.Up.radial_restrict
+#print axioms KT3.CI.DP.Up.exceptional_restrict
+#print axioms KT3.CI.DP.Up.corrected_restrict
+#print axioms KT3.CI.DP.Up.liftMap_comp
+#print axioms KT3.CI.DP.Up.liftMap_closed
+#print axioms KT3.CI.DP.Up.liftMap_range
+#print axioms KT3.CI.DP.Up.radial_factor
+#print axioms KT3.CI.DP.Up.local_factor
+#print axioms KT3.CI.DP.Up.regular_exceptional
+#print axioms KT3.CI.DP.Up.lift_regular
+#print axioms KT3.CI.DP.Strict.up_countable
+#print axioms KT3.CI.DP.Strict.fiber_preconnected
+#print axioms KT3.CI.DP.Strict.up_connected
 #print axioms KT3.CI.DP.initial
 #print axioms KT3.CI.DP.infinite_jets
 #print axioms KT3.CI.DP.infinite_on_cover

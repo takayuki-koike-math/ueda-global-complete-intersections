@@ -21,9 +21,9 @@ import MainLinearization
 
 [**Corollary 5.1**](lean/MainSemipositive.lean) follows from the same assumptions as the main theorem. The metric has positive semidefinite Chern curvature everywhere and vanishing curvature on a neighborhood of the common zero set.
 
-[**Lemma 5.2 and Proposition 5.3**](lean/DPFlagResults.lean) give the cohomology vanishing and global generation in the torsion case. [**The final application**](lean/DelPezzoTransforms.lean) treats both orders of the restriction and constructs a semipositive metric on the anticanonical bundle.
+[**Corollary 1.3**](lean/Corollary13.lean) starts with the degree-one del Pezzo polarization, the chosen members of $|F|$ and a point of their common zero curve. It constructs a smooth Hermitian metric with semipositive Chern curvature on the anticanonical bundle of the point blow-up.
 
-The del Pezzo application starts from the smooth flags of §2.2, with the degree on the curve, the point twist, the Kähler blow-up models and the transverse global sections upstairs supplied. The [mapping](MANUSCRIPT_MAPPING.md#section-5) records how this differs from starting with the numerical assumptions of Corollary 1.3 alone.
+The [generality conditions](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application) of §2.2 are explicit. Each successive intersection is connected and the differentials of the defining sections have full rank there. The proof constructs [the flag](lean/DPLowerSelected.lean), [the transverse sections upstairs](lean/DPGlobalSections.lean) and [the Kähler metrics](lean/DPKahler.lean). [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
 
 ## From the manuscript to the code
 
@@ -155,7 +155,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,078 project modules** against the prebuilt libraries above. The combined audit verified **3,395 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,161 project modules** against the prebuilt libraries above. The combined audit verified **3,624 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

@@ -16,9 +16,11 @@
 
 **補題5.2・命題5.3**　[lemma_5_2 と proposition_5_3](lean/DPFlagResults.lean) は、ねじれの位数 $\ell$ を Picard 群の元の位数で表す。$a=0$ では [Kodaira 消滅](lean/DPFlagKodaira.lean)、[一点を越える正則1形式の延長](lean/DPDescent.lean)、[Hodge 対称性](lean/DPHodge.lean) によって [ブローアップの前後で両群の消滅](lean/DPModification.lean) を示す。正の指数では [切断から短完全列を作り](lean/DPFlagStep.lean)、[二重帰納](lean/DPFlag.lean) で $a<\ell$ の消滅を証明する。切断の持ち上げ、大域生成、[局所冪根](lean/DPFlagRoots.lean) から近傍平坦性と無限型を得る。
 
-**系1.3**　[del_pezzo_of_transforms](lean/DelPezzoTransforms.lean) は §2.2 の旗を出発点とする。[随伴公式](lean/DPPositiveAdjunction.lean) から [各段の反標準束と種数1](lean/DPPositiveFlag.lean) を導く。曲線上で [点を引く](lean/DPEllipticData.lean) と次数がゼロになり、[ユニタリ平坦性](lean/DPEllipticDegree.lean) が従う。非捩れの場合は楕円曲線上の負冪の消滅から [無限型](lean/DPVanishingElliptic.lean) を得る。最後は [両場合をまとめ](lean/DPApplication.lean)、[例外因子と標準束公式](lean/DPCanonical.lean) に基づいて [反標準束に計量を移す](lean/SemiTensor.lean)。
+**系1.3**　[corollary_1_3](lean/Corollary13.lean) は、元の偏極 $(V_0,F)$、選んだ切断の組、共通零点 $q$ とそこでのブローアップの座標表示を受け取り、反標準束の滑らかな Hermitian 計量を構成し、各点での曲率の半正値性を示す。次元は $n=r+2$、切断は $r+1$ 本。豊富性を正の冪の非常豊富性で、反標準束の同型を Picard 群での等式で表す。
 
-この定理は元の旗と狭義変換の旗、曲線上の次数1と点による捩り、各段の Kähler な点ブローアップ、上の共通零集合を横断的に定める大域切断を入力とする。最上段の交叉数から曲線の次数を導き、同じ点を中心とする全段のデータを一括して構成する部分は残る。[狭義変換の局所方程式と曲線との双正則同型](lean/DPStrictGeometry.lean)、[例外因子の切断との関係](lean/DPCanonicalStrict.lean) は個別に証明済みで、大域切断への貼り合わせが次の接続点となる。
+§2.2 で選ぶ一般の元は切る順の逆に並べる。各段で使う切断の組について、共通零点での [ヤコビアンの全射性](lean/DPLowerJacobian.lean) と [部分交叉の連結性](lean/DPLowerMembers.lean) を仮定する。この選択の存在や多様体の分類は扱わない。[各段への制限の横断性](lean/DPLowerJacobianRank.lean) と [元の旗](lean/DPLowerSelected.lean) を構成し、[最高自己交叉数](lean/DPDegreeTop.lean) を [順に制限して曲線の次数](lean/DPSelectedNumber.lean) を求める。
+
+[例外因子の局所方程式で割った成分の貼り合わせ](lean/DPDivideExact.lean) により、$L=\pi^*F\otimes[-E]$ の大域切断を一意に得る。[各切断の零集合と狭義変換の一致](lean/DPChosenTransforms.lean)、[共通零集合と横断性](lean/DPGlobalSections.lean)、[曲線上での点による捩り](lean/DPLiftCurveAny.lean)、[上の旗](lean/DPCommutingFlag.lean)、[Kähler 計量](lean/DPKahler.lean) を証明の中で用意する。[元の切断を使う証明](lean/DPOriginalTuple.lean) から [捩れと非捩れの場合の議論](lean/DelPezzoTransforms.lean) に進み、[反標準束に計量を移す](lean/SemiTensor.lean)。
 
 ## 非捩れの法束の正の冪が延長する場合
 
