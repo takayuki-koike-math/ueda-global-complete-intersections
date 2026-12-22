@@ -1,6 +1,6 @@
 # Manuscript mapping
 
-[Overview](README.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
+[Overview](README.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md) · [arXiv:2612.34962v1](https://arxiv.org/abs/2612.34962v1)
 
 ## Main theorem
 
@@ -19,13 +19,27 @@ The [hypersurface statement](lean/LinearHypersurface.lean) uses a transverse def
 
 [The normal bundle formula](lean/V6Normal.lean) uses the differential of the defining sections along the common zero locus. Its [kernel is the tangent image](lean/V6NormalExact.lean), and the map is surjective. This gives the dimension equality and a holomorphic isomorphism of the tangent quotient with the [direct sum of the restricted lines](lean/V6NormalSum.lean).
 
+## Example 2.1 and Definition 2.3
+
+[Example 2.1](lean/V6Surface.lean) starts with the degree-one del Pezzo surface and its given presentation as a blow-up of the plane at eight distinct points. It identifies the polarization with the anticanonical line and gives a [smooth connected anticanonical curve](lean/V6SurfaceCurve.lean). For a point on the curve outside the exceptional curves, the composite blow-up has [nine distinct centers](lean/V6SurfaceCenters.lean), and the corrected line on it is anticanonical. The del Pezzo property of the initial surface is an input, as in the example.
+
+[Definition 2.3](lean/V6FiniteType.lean) concerns the largest positive order attained by a system. First-order existence follows from transverse sections and flatness on the base. The proof lowers the order of a given system, so failure at the next order characterizes the maximum. The criterion on a fixed product cover uses transfer across covers. [The curve case in the introduction](lean/V6CurveClasses.lean) applies Corollary 1.2 to exclude class $\gamma$ for a smooth curve with unitary flat normal line in a compact Kähler surface.
+
 ## Section 2.2. Local description of unitary flat line bundles
 
 [Lemma 2.2](lean/V6Lemma22.lean) fixes two neighborhoods before quantifying over the line and the sequence. The proof uses the [period quotient of ANNS III.2.138](lean/V6Picard.lean) and [Hodge theory](lean/KahlerOne.lean) to obtain a local inverse at the trivial line. This implements the local statement directly, without formalizing the Albanese pullback argument cited in the paper. The induced norm on `KahlerOne.Space` is the integral norm, and `KahlerOne.holomorphic` identifies this space with the holomorphic cotangent sections.
 
 [The class comparison](lean/V6FlatClass.lean) works on each given line. The phase coefficients glue in [parallel unit frames](lean/V6Parallel.lean). Both [connection and Dolbeault formulas](lean/V6Gauge.lean) are expressed on forms of every degree in those frames. In the converse direction, [arbitrary smooth coefficients](lean/V6ArbitraryFrame.lean) admit [local real logarithms](lean/V6UnitLog.lean). Hence uniqueness concerns the parameter, independently of the frame. [The zero-dimensional case](lean/V6Point.lean) has zero parameter. [Continuity of the inverse](lean/V6Small.lean) gives convergence of the whole sequence and the eventual nontriviality criterion.
 
+## Section 2.4. The Ueda class of a type system
+
+For $\mu=m+1$, the [leading coefficient](lean/V6UedaTerm.lean) of $t_{jk}w_k-w_j$ at degree $\mu+1$ satisfies the [twisted cocycle identity](lean/V6UedaClass.lean). The [conormal frame](lean/V6Conormal.lean) comes from the differential on the tangent quotient. In this frame the usual Čech definition gives [the Ueda class](lean/V6Ueda.lean) of the given system in $H^1(Y,N_{Y/X}^{-\mu})$ via the ANNS comparison map.
+
+The [normalized inverse powers](lean/V6InverseClass.lean) $1/(\mu w_j^\mu)$ give the negative of this class. This fixes the sign in $t_{jk}^{-\mu}F_k-F_j=f_{jk,\mu+1}$. The class vanishes exactly when the [single correction](lean/V6UedaStep.lean) $w_j=u_j+F_j u_j^{\mu+1}$ can raise the order by one and glue the inverse powers through the constant term. This comparison concerns the chosen system. It does not assert independence under arbitrary changes of system.
+
 ## Section 5
+
+[The transformed flag](lean/V6Flag.lean) has the multiplication and restriction short exact sequence for every integer exponent. For positive powers these maps agree with the ones used for the induction.
 
 | Manuscript | Formal statement and proof |
 | --- | --- |
@@ -139,6 +153,8 @@ The [non-torsion theorem](lean/Section3Linearization.lean) assumes the hypersurf
 
 ## Applying the estimate in §§4.1 and 4.3
 
+In §4.1 the [difference of principal parts](lean/V6PrincipalGamma.lean) extends holomorphically on overlaps by hypothesis. Its restriction gives the obstruction. For a nontrivial unitary flat line, [solve_estimate](lean/V6PrincipalEstimate.lean) uses vanishing of this class and the bound of Proposition 4.1 to obtain the unique correction on each patch with norm at most $CM$ for a circle bound $M$.
+
 [Section41Fixed](lean/Section41Fixed.lean) works on a given cover. [Section41Intrinsic](lean/Section41Intrinsic.lean) chooses the cover, the ambient transitions, the constants $C,\rho$ and a radius $r>0$ for the inverse series. All these choices precede the quantifier over the coefficients.
 
 The hypothesis `FiniteSystem` in [CorrectionStages](lean/CorrectionStages.lean) isolates the part of Lemma 2.4 used here. Each positive slot $m$ is $F_{j,m+1}$, indexed by a chart and a point on its base. Each truncation has holomorphic inverse germs and the transition error is $O(w_j^{m+2})$. Neither a bound on the coefficients nor a common domain for the truncated inverses is assumed. [Lemma24](lean/Lemma24.lean) constructs these data and proves uniqueness, with the unused slot zero set to zero.
@@ -154,6 +170,8 @@ The hypothesis `FiniteSystem` in [CorrectionStages](lean/CorrectionStages.lean) 
 | Defining equations | [CorrectionUnit](lean/CorrectionUnit.lean) extends $w_j/u_j$ to a holomorphic unit equal to one on $Y$. [CorrectionDefining](lean/CorrectionDefining.lean) records the common cover, the full equations, and the transition identities for $u_j$ and the reciprocal frames. |
 
 ## Reading Proposition 4.1
+
+In §4.2, Step 1, [green_4_1](lean/V6Green.lean) uses Lemma 4.3 for injectivity at zero. On a common parameter neighborhood the same inverse on smooth forms agrees with the Sobolev inverses at every order. [Smooth dependence](lean/V6GreenDependence.lean) is expressed in the operator norm from $H^k$ to $H^{k+2}$ for each $k\ge 0$.
 
 For the construction from a closed embedding, start at [`KT3.LaurentFamily.proposition_4_1_intrinsic`](lean/Proposition41Intrinsic.lean). This theorem uses [`coordinates_2_3`](lean/Coordinates23.lean) to select the local data. [`BundleEstimate`](lean/Proposition41Bundles.lean) spells out the quantifiers over coefficient lines and sections. The variant `proposition_4_1_within` puts all the closed products inside any prescribed open neighborhood of the hypersurface.
 

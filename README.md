@@ -1,6 +1,6 @@
 # Ueda-type linearization of global complete intersections in compact Kähler manifolds
 
-This repository contains supplementary Lean 4 code for the manuscript *Ueda-type linearization of global complete intersections in compact Kähler manifolds* by Takayuki Koike and Masakazu Takakura. The manuscript is the primary reference for the mathematics.
+This repository contains supplementary Lean 4 code for [*Ueda-type linearization of global complete intersections in compact Kähler manifolds*](https://arxiv.org/abs/2612.34962) by Takayuki Koike and Masakazu Takakura. The preprint [arXiv:2612.34962v1](https://arxiv.org/abs/2612.34962v1) is the primary reference for the mathematics.
 
 OpenAI Codex generated the Lean code from the manuscript and the author's guidance. ChatGPT and Codex helped prepare the documentation. The checks below concern the formal statements. Their correspondence with the manuscript requires mathematical review.
 
@@ -50,27 +50,33 @@ If the restricted line is non-torsion, there is a unique family of holomorphic c
 | Manuscript | What the code establishes | Lean source |
 | --- | --- | --- |
 | Corollary 1.2 | The closed embedding supplies the divisor line and the transverse defining section. | [corollary_1_2](lean/V6Hypersurface.lean) |
+| §2.1, Example 2.1 | Blowing up a point of the curve off the eight exceptional curves gives nine distinct plane centers. The corrected line is anticanonical. | [example_2_1](lean/V6Surface.lean) |
 | §2.2, Lemma 2.2 | One smooth unit frame gives both operator formulas. The small parameter is unique and tends to zero in the fixed metric. | [lemma_2_2](lean/V6Lemma22.lean) · [Picard topology](lean/V6Picard.lean) · [operators](lean/V6Gauge.lean) |
+| Definition 2.3 | The largest attainable order exists precisely in the finite case. On a curve in a compact Kähler surface, Corollary 1.2 excludes class $\gamma$ under its hypotheses. | [definition_2_3](lean/V6FiniteType.lean) · [curve_classes](lean/V6CurveClasses.lean) |
 | §2.3, any codimension | Transverse global sections give products with a common radius. The line frames match the flat structure on the base. | [CISelection](lean/CISelection.lean) · [CICommonRatio](lean/CICommonRatio.lean) |
 | §2.3, hypersurface coordinates | Flat conormal frames lift to defining functions. Each becomes the last coordinate of an adapted holomorphic chart. | [FlatIdeal](lean/FlatIdeal.lean) · [IdealWindow](lean/IdealWindow.lean) · [FlatIdealConormal](lean/FlatIdealConormal.lean) |
 | §2.3, cover and radii | A finite inner cover yields products extending past their closures, unitary phases on overlaps and common radii. | [Coordinates23](lean/Coordinates23.lean) · [IdealProductClosure](lean/IdealProductClosure.lean) · [IdealOverlapRadii](lean/IdealOverlapRadii.lean) |
 | §2, normal line | The holomorphic tangent quotient is isomorphic to the restriction of the dual ideal line. Its class is the normalized Čech class. | [IntrinsicNormal](lean/IntrinsicNormal.lean) · [NormalCharacter](lean/NormalCharacter.lean) |
 | §2, flat extension | A continuous retraction pulls back the locally constant class. A flat holomorphic line realizes the resulting class on the union. | [FlatLineExtension](lean/FlatLineExtension.lean) · [ProductFlatLift](lean/ProductFlatLift.lean) |
+| §2.4, Ueda class | The degree $\mu+1$ term in the conormal frame represents the class. Its vanishing is equivalent to the prescribed single correction. | [representative](lean/V6Ueda.lean) · [sign](lean/V6InverseClass.lean) · [correction](lean/V6UedaStep.lean) |
 | Lemma 3.2 | Regular directions form an open dense set. The first section cuts out $Y$ simply on the connected compact slice. | [SliceLocusDirections](lean/SliceLocusDirections.lean) · [SliceCompact](lean/SliceCompact.lean) |
 | Proposition 3.1, restriction | One formal system restricts to all regular slices and preserves the gluing order. | [SliceSolutions](lean/SliceSolutions.lean) · [SliceIdentification](lean/SliceIdentification.lean) |
 | Lemma 3.3 | Convergent germs in each direction give a common exponential bound and normal convergence. | [lemma_3_3](lean/V6Baire.lean) · [SliceGrowth](lean/SliceGrowth.lean) · [SliceConvergence](lean/SliceConvergence.lean) |
 | §2 and Proposition 3.1, finite order | Normalize coefficients at a point in the trivial powers, bound all powers with one constant and construct the analytic inverse. | [K2Formal](lean/K2Formal.lean) · [K2Estimate](lean/K2Estimate.lean) · [K2Growth](lean/K2Growth.lean) · [K2Torsion](lean/K2Torsion.lean) |
 | Proposition 3.1, linearization | The two inverse identities hold with varying base point. The unitary frames give the original sections their corrected coordinates. | [LinearHypersurface](lean/LinearHypersurface.lean) · [LinearInverse](lean/LinearInverse.lean) · [Proposition31Complete](lean/Proposition31Complete.lean) |
 | §4, hypersurface corollary | Under nonextension, infinite type on varying covers gives flatness of the divisor line near the hypersurface. | [LinearProduct](lean/LinearProduct.lean) · [LinearDivisor](lean/LinearDivisor.lean) · [LinearSectionFour](lean/LinearSectionFour.lean) |
+| §4.1, principal parts | The vanishing obstruction gives the correction and Proposition 4.1 bounds it for nontrivial coefficients. | [solve_estimate](lean/V6PrincipalEstimate.lean) |
 | §4, pole sheaf | In a tensor frame the section has a holomorphic numerator. The order-one overlap relation is equivalent to vanishing of the numerator difference to order at least $\nu+1$. | [ProductPoleFrame](lean/ProductPoleFrame.lean) · [ProductPoleOverlap](lean/ProductPoleOverlap.lean) |
 | §4, Laurent expansion | Normal division recovers the coefficients and the positive-order remainder from the holomorphic numerator. | [LaurentDivideChart](lean/LaurentDivideChart.lean) · [LaurentDivideSections](lean/LaurentDivideSections.lean) |
 | Lemma 4.3 | Cotangent coordinates transform by the complex Jacobian and restrict by the derivative of the inclusion. | [CotangentFiber](lean/CotangentFiber.lean) · [ProductFormRead](lean/ProductFormRead.lean) |
 | Step 1, twisted forms | The smooth bundle of forms, its local Gram integrals, both differentials and the two wedge actions determine the local systems. | [FrameCoordinates](lean/FrameCoordinates.lean) · [LocalOperatorsFromForms](lean/LocalOperatorsFromForms.lean) |
+| §4.2, Step 1 | The Green operator depends smoothly on the parameter at every Sobolev order on a common neighborhood. | [green_4_1](lean/V6Green.lean) |
 | Step 2, regularization | The order-one overlap bound gives a holomorphic difference quotient. The given local equation becomes a transverse coordinate. | [AmbientQuotient](lean/AmbientQuotient.lean) · [IdealSubmersion](lean/IdealSubmersion.lean) · [DivisorGerm](lean/DivisorGerm.lean) |
 | Step 3, contradiction | Stokes' theorem and the residue pairing compare the two limits on a fixed tube. | [AxisFormLimits](lean/AxisFormLimits.lean) · [CompactStokes](lean/CompactStokes.lean) |
 | Proposition 4.1 | The proof chooses a single pair of constants for all framed meromorphic data and respects the prescribed radius cap. | [Proposition41Intrinsic](lean/Proposition41Intrinsic.lean) · [Proposition41Geometric](lean/Proposition41Geometric.lean) |
 | §§4.1 and 4.3, coefficient estimates | One majorant bounds every coefficient, including the first two explicit estimates. | [Section41Fixed](lean/Section41Fixed.lean) · [CorrectionBounds](lean/CorrectionBounds.lean) |
 | §4.3, convergence and gluing | The series converges uniformly on a common closed disk. The inverse functions give generators of the ideal on one neighborhood of the hypersurface. | [Section41Intrinsic](lean/Section41Intrinsic.lean) · [CorrectionDefining](lean/CorrectionDefining.lean) |
+| §5, flag | Multiplication and restriction give the short exact sequences for every integral power on the transformed flag. | [upper_flag_exact](lean/V6Flag.lean) |
 
 After compiling the modules, add their output directory to `LEAN_PATH` and inspect the hypotheses and the order of the quantifiers with
 
@@ -80,6 +86,12 @@ import MainLinearization
 import Section4InfiniteType
 import Corollary13Complete
 import V6Parallel
+import V6UedaStep
+import V6Surface
+import V6CurveClasses
+import V6Flag
+import V6PrincipalEstimate
+import V6Green
 import V6Normal
 import V6Hypersurface
 import V6Baire
@@ -88,6 +100,17 @@ import V6Baire
 #check KT3.CI.Normal.normal_formula
 #check KT3.CI.corollary_1_2
 #check KT3.CI.lemma_2_2
+#check KT3.CI.example_2_1
+#check KT3.CI.definition_2_3
+#check KT3.CI.curve_classes
+#check KT3.CI.no_class_gamma
+#check KT3.CI.Ueda.ueda_value
+#check KT3.CI.Ueda.inverse_class
+#check KT3.CI.Ueda.single_correction
+#check KT3.CI.Principal.solve_estimate
+#check KT3.LaurentFamily.green_4_1
+#check KT3.CI.DP.Cut.flag_sequence
+#check KT3.CI.DP.Down.upper_flag_exact
 #check KT3.CI.lemma_3_3
 
 #check KT3.CI.DP.Hilbert.all_cuts
@@ -173,15 +196,16 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The build covers **1,339 project modules** against the prebuilt libraries above. It reuses unchanged modules from a clean build and recompiles changes and their dependents. The combined audit verified **4,065 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The build covers **1,366 project modules** against the prebuilt libraries above. It reuses unchanged modules from a clean build and recompiles changes and their dependents. The combined audit verified **4,158 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 
-These SHA-256 digests identify the v6 files used for this checkpoint. The manuscript files are kept separately.
+The TeX source in the [arXiv v1 submission](https://arxiv.org/src/2612.34962v1) matches the local v6 source byte for byte. The PDFs come from separate builds. The files themselves are kept outside this repository.
 
 | File | SHA-256 |
 | --- | --- |
-| Manuscript PDF | `09ca0092a13f115e5fdf182c3734a3118a3c493c2ef21db94e98c23a8920a57d` |
+| [arXiv v1 PDF](https://arxiv.org/pdf/2612.34962v1) | `d9bed3b211d3ef219c54aae54f1138ef535f5223cc07cd710f542e167c5631fb` |
+| Local v6 PDF | `09ca0092a13f115e5fdf182c3734a3118a3c493c2ef21db94e98c23a8920a57d` |
 | TeX source | `da22eafc6827a1e310b2a5dbec7edcbfe4c43a0025accbc49458ab0436631a2e` |
 
 ## Funding

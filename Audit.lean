@@ -1315,12 +1315,26 @@ import UniformTubeData
 import UnitLimit
 import V6ArbitraryFrame
 import V6Baire
+import V6Conormal
 import V6Cover
+import V6CurveClasses
 import V6Display
+import V6FiniteType
+import V6Flag
 import V6FlatClass
 import V6FrameClass
 import V6Gauge
+import V6Green
+import V6GreenDependence
+import V6GreenInverse
+import V6GreenSmooth
+import V6GreenStep
 import V6Hypersurface
+import V6InverseClass
+import V6Laurent
+import V6LaurentAxis
+import V6LaurentCorrection
+import V6LaurentGlue
 import V6Lemma22
 import V6LocalInverse
 import V6Normal
@@ -1328,10 +1342,23 @@ import V6NormalDifferential
 import V6NormalDimension
 import V6NormalExact
 import V6NormalSum
+import V6OneStep
 import V6Parallel
 import V6Picard
 import V6Point
+import V6Principal
+import V6PrincipalEstimate
+import V6PrincipalGamma
+import V6PrincipalGlue
 import V6Small
+import V6StepTerms
+import V6Surface
+import V6SurfaceCenters
+import V6SurfaceCurve
+import V6Ueda
+import V6UedaClass
+import V6UedaStep
+import V6UedaTerm
 import V6UnitLog
 import VanishingIdeal
 import VerticalOrientation
@@ -5346,17 +5373,43 @@ import VolumePoint
 #print axioms KT3.CI.Deformation.SmoothFrame
 #print axioms KT3.CI.Deformation.smooth_frame_potential
 #print axioms KT3.CI.lemma_3_3
+#print axioms KT3.CI.Ueda.dw_project
+#print axioms KT3.CI.Ueda.normal_ratio
+#print axioms KT3.CI.Ueda.conormal_ratio
+#print axioms KT3.CI.Ueda.conormal_presents
 #print axioms KT3.CI.Deformation.balls
 #print axioms KT3.CI.Deformation.unit_phase
 #print axioms KT3.CI.Deformation.parallel_ratios
+#print axioms KT3.CI.no_class_gamma
+#print axioms KT3.CI.curve_classes
 #print axioms KT3.CI.Deformation.smooth_of_displayed
 #print axioms KT3.CI.Deformation.class_of_smooth
 #print axioms KT3.CI.Deformation.display_of_class
+#print axioms KT3.CI.HasType.mono
+#print axioms KT3.CI.finiteTypeAt_iff
+#print axioms KT3.CI.FiniteTypeAt.unique
+#print axioms KT3.CI.FiniteType.not_infinite
+#print axioms KT3.CI.finite_of_not_infinite
+#print axioms KT3.CI.Cover.finiteTypeAt_iff
+#print axioms KT3.CI.type_one
+#print axioms KT3.CI.definition_2_3
+#print axioms KT3.CI.DP.Divisor.timesIsoInt
+#print axioms KT3.CI.DP.Divisor.traceIsoInt
+#print axioms KT3.CI.DP.Cut.integerStep
+#print axioms KT3.CI.DP.Cut.flag_sequence
+#print axioms KT3.CI.DP.Cut.positive_maps
+#print axioms KT3.CI.DP.Down.upper_flag_exact
 #print axioms KT3.CI.Deformation.HasFrames
 #print axioms KT3.CI.Deformation.has_frames_iff
 #print axioms KT3.CI.Deformation.frame_class
 #print axioms KT3.CI.Deformation.representative
 #print axioms KT3.HodgeGauge.operator_formulas
+#print axioms KT3.LaurentFamily.green_4_1
+#print axioms KT3.TwistedFrames.green_dependence
+#print axioms KT3.TwistedFrames.invertible_sobolev
+#print axioms KT3.TwistedFrames.smooth_inverse_at
+#print axioms KT3.TwistedFrames.smooth_sobolev
+#print axioms KT3.LaurentFamily.green_product
 #print axioms KT3.CI.Hypersurface.divisorIso
 #print axioms KT3.CI.Hypersurface.canonicalSection
 #print axioms KT3.CI.Hypersurface.canonical_local
@@ -5365,6 +5418,21 @@ import VolumePoint
 #print axioms KT3.CI.Hypersurface.canonical_transverse
 #print axioms KT3.CI.HypersurfaceInfiniteType
 #print axioms KT3.CI.corollary_1_2
+#print axioms KT3.CI.Ueda.inverse_diff
+#print axioms KT3.CI.Ueda.inverse_extends
+#print axioms KT3.CI.Ueda.inverse_gamma
+#print axioms KT3.CI.Ueda.same_correction
+#print axioms KT3.CI.Ueda.inverse_class
+#print axioms KT3.CI.UedaExpansion.inverse_power
+#print axioms KT3.CI.Ueda.expansion_value
+#print axioms KT3.CI.Ueda.laurent_asymptotic
+#print axioms KT3.CI.UedaExpansion.normalized_correction
+#print axioms KT3.CI.UedaExpansion.correction_asymptotic
+#print axioms KT3.CI.UedaExpansion.inverse_asymptotic
+#print axioms KT3.CI.UedaExpansion.correction_overlap
+#print axioms KT3.CI.Ueda.inverse_extension
+#print axioms KT3.CI.Ueda.inverse_value
+#print axioms KT3.CI.Ueda.through_constant_iff
 #print axioms KT3.CI.lemma_2_2
 #print axioms KT3.CI.Deformation.local_inverse
 #print axioms KT3.CI.Normal.quotientIso_apply
@@ -5385,6 +5453,10 @@ import VolumePoint
 #print axioms KT3.CI.Normal.exact_fiber
 #print axioms KT3.CI.Normal.copies
 #print axioms KT3.CI.Normal.copies_good
+#print axioms KT3.CI.Ueda.lifted
+#print axioms KT3.CI.Ueda.inverse_step
+#print axioms KT3.CI.Ueda.inverse_estimate
+#print axioms KT3.CI.Ueda.inverse_unit
 #print axioms KT3.CI.Deformation.parallel_from_phases
 #print axioms KT3.CI.Deformation.parameter_class
 #print axioms KT3.CI.Deformation.parameter_zero
@@ -5392,7 +5464,55 @@ import VolumePoint
 #print axioms KT3.CI.Deformation.point_zero
 #print axioms KT3.CI.Deformation.zero_class
 #print axioms KT3.CI.Deformation.point_formulas
+#print axioms KT3.CI.Principal.obstruction
+#print axioms KT3.CI.Principal.zero_iff
+#print axioms KT3.CI.Principal.unique
+#print axioms KT3.CI.Principal.solve
+#print axioms KT3.CI.Principal.slots_hol
+#print axioms KT3.CI.Principal.slots_value
+#print axioms KT3.CI.Principal.closed
+#print axioms KT3.CI.Principal.character
+#print axioms KT3.CI.Principal.tau
+#print axioms KT3.CI.Principal.estimate
+#print axioms KT3.CI.Principal.solve_estimate
+#print axioms KT3.CI.Principal.read_gamma
+#print axioms KT3.CI.Principal.hol_gamma
+#print axioms KT3.CI.Principal.cocycle
+#print axioms KT3.CI.Principal.lift_good
+#print axioms KT3.CI.Principal.constant_iff
+#print axioms KT3.CI.Principal.overlap
 #print axioms KT3.CI.Deformation.small_parameters
+#print axioms KT3.CI.Ueda.step_difference
+#print axioms KT3.CI.Ueda.step_terms
+#print axioms KT3.CI.Ueda.step_system
+#print axioms KT3.CI.DP.Surface.corrected_line
+#print axioms KT3.CI.example_2_1
+#print axioms KT3.CI.DP.Surface.AtPoints.finite
+#print axioms KT3.CI.DP.Surface.AtPoints.over
+#print axioms KT3.CI.DP.Surface.AtPoints.steps
+#print axioms KT3.CI.DP.Surface.AtPoints.exceptional
+#print axioms KT3.CI.DP.Surface.AtPoints.curves
+#print axioms KT3.CI.DP.Surface.Exceptional.off
+#print axioms KT3.CI.DP.Surface.ninth
+#print axioms KT3.CI.DP.Surface.anticanonical_line
+#print axioms KT3.CI.DP.Surface.curve_eq
+#print axioms KT3.CI.DP.Surface.anticanonical_curve
+#print axioms KT3.CI.Ueda.of_type
+#print axioms KT3.CI.Ueda.system_project
+#print axioms KT3.CI.Ueda.uedaClass
+#print axioms KT3.CI.Ueda.ueda_value
+#print axioms KT3.CI.Ueda.uedaClass_zero
+#print axioms KT3.CI.Ueda.uedaClass_gluing
+#print axioms KT3.CI.Ueda.cocycle
+#print axioms KT3.CI.Ueda.obstruction
+#print axioms KT3.CI.Ueda.zero_iff
+#print axioms KT3.CI.Ueda.next_iff
+#print axioms KT3.CI.Ueda.improves_iff
+#print axioms KT3.CI.Ueda.single_correction
+#print axioms KT3.CI.Ueda.transition_germ
+#print axioms KT3.CI.Ueda.read_coeff
+#print axioms KT3.CI.Ueda.hol_coeff
+#print axioms KT3.CI.Ueda.expansion
 #print axioms KT3.CI.Deformation.unit_log
 #print axioms KT3.IdealSequence.mem
 #print axioms KT3.IdealSequence.kernelIso
