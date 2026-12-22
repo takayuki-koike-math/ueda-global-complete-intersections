@@ -6,21 +6,21 @@ The Lean formalization follows the main proof strategy of the paper. Takayuki Ko
 
 ## From the manuscript to the code
 
-**Theorem 1.1** concerns a smooth connected complete intersection $Y$ of positive dimension in a connected compact Kähler manifold $X$. The defining sections of a single line bundle $L$ vanish transversely along $Y$. If $L|_Y$ is unitary flat and the pair $(Y,X)$ has infinite type, then $L$ is unitary flat on a neighborhood of $Y$.
+**Theorem 1.1.** Let $X$ be a connected compact Kähler manifold and $L$ a holomorphic line bundle on $X$. Suppose that the common zero set $Y$ of $r>0$ global holomorphic sections of $L$ is smooth, connected and of positive dimension, and that the sections vanish transversely along $Y$. If $L|_Y$ is unitary flat and $(Y,X)$ has infinite type, then $L$ is unitary flat on a neighborhood of $Y$.
 
 The Lean statements of Theorem 1.1 and Corollaries 1.2 and 1.3 take the geometric data as inputs. **They require no additional background theorem as an argument.** For instance, the proof of Theorem 1.1 supplies the hypersurface assertion used in Proposition 3.1.
 
 [All numbered statements](MANUSCRIPT_MAPPING.md#numbered-statements) · [Proofs and hypotheses](MANUSCRIPT_MAPPING.md) · [Reproducing the checks](#reproducing-the-checks) · [日本語の案内](FORMALIZATION_INDEX_JA.md)
 
-| Paper | Conclusion or construction | Lean declaration |
+| Paper | Conclusion under the paper’s hypotheses | Lean declaration |
 | --- | --- | --- |
 | Theorem 1.1 | Unitary flatness near the complete intersection, with codimension deduced from transversality. | [`KT3.CI.main_linearization_of_transverse`](lean/CINormalFormula.lean) |
-| Corollary 1.2 | The divisor line of a smooth hypersurface is unitary flat near the hypersurface. | [`KT3.CI.corollary_1_2`](lean/Corollary12.lean) |
+| Corollary 1.2 | For a smooth closed hypersurface of infinite type with unitary flat normal line, the divisor line is unitary flat near the hypersurface. | [`KT3.CI.corollary_1_2`](lean/Corollary12.lean) |
 | Corollary 1.3 | The anticanonical bundle of the blow-up is semipositive for every point of the given transverse intersection curve. | [`KT3.CI.corollary_1_3_of_curve`](lean/Corollary13Curve.lean) |
 | Corollary 1.3, choice of members | The numerical hypotheses give a nonempty open dense family of tuples in the complex topology. | [`KT3.CI.corollary_1_3_complete`](lean/Corollary13Complete.lean) |
 | Corollary 5.1 | The metric has semipositive curvature everywhere and is flat near the common zero set. | [`KT3.CI.main_semipositive`](lean/MainSemipositive.lean) |
 
-For Corollary 1.3, the two entries separate the choice of general members from the assertion for **every** point of the resulting curve. The second entry also chooses a blow-up chart at that point.
+**Corollary 1.3** starts with a smooth projective variety of dimension $n\ge 2$ and an ample line bundle $F$ with $K^{-1}\cong F^{\otimes(n-1)}$ and top self-intersection one. The first entry takes a transverse intersection of $n-1$ members, a point on it and blow-up coordinates. The second also chooses general members and the coordinates. Both give semipositivity for **every** point of the curve.
 
 To read the statements in Lean, open [Inspect.lean](Inspect.lean) after building the project. For example, the following commands display the hypotheses of Theorem 1.1 and the axioms used by its proof.
 
@@ -33,9 +33,9 @@ import CINormalFormula
 
 ## How the proof is organized
 
-1. [Formal corrections](lean/Lemma24Ambient.lean) in §2 give a unique family of coefficients when the restricted line is non-torsion. Each order of infinite type may use a different cover.
-2. [Proposition 3.1](lean/CanonicalReduction.lean) reduces the problem to Corollary 1.2, stated using the canonical divisor section. In the non-torsion case, convergence on [compact slices](lean/SliceCompact.lean) gives a common convergence radius in all normal directions. The [torsion case](lean/K2Torsion.lean) uses a normalized inverse.
-3. [Proposition 4.1](lean/Proposition41Geometric.lean) bounds the constant terms of local meromorphic sections by their principal parts. The constants are uniform in the nontrivial flat coefficient line and the pole order. [The convergence argument](lean/Section4InfiniteType.lean) uses this estimate when no positive power of the normal line extends. [The extending-power case](MANUSCRIPT_MAPPING.md#the-extending-power-case) is proved separately.
+1. For a pair of infinite type with $L|_Y$ non-torsion, [Lemma 2.4](lean/Lemma24Ambient.lean) gives unique formal inverse coefficients on a fixed adapted cover. The systems witnessing infinite type may use a different cover at each order.
+2. [Proposition 3.1](lean/CanonicalReduction.lean) reduces the problem to Corollary 1.2, stated using the canonical divisor section. In the non-torsion case, convergence on [compact slices](lean/SliceCompact.lean) gives a common polydisc of convergence in the original normal variables. The [torsion case](lean/K2Torsion.lean) uses a normalized inverse.
+3. When no positive power of the normal line extends to a unitary flat line on $X$, [Proposition 4.1](lean/Proposition41Geometric.lean) bounds the constant terms of local meromorphic sections by their principal parts. Their differences in parallel frames must vanish to at least first order along $Y$. The bound is uniform in the nontrivial unitary flat coefficient line and the pole order. [The convergence proof](lean/Section4InfiniteType.lean) uses this estimate. [The extending-power case](MANUSCRIPT_MAPPING.md#the-extending-power-case) is treated separately.
 4. [Section 5](lean/MainSemipositive.lean) constructs a semipositive metric. For the del Pezzo application, [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) give the vanishing and global generation used in the torsion case.
 
 The [manuscript mapping](MANUSCRIPT_MAPPING.md) explains the conventions for infinite type and the normal bundle, how cited results enter the proof, and where the Lean argument differs from the exposition. The supplement formalizes the results needed here. It does not cover the full scope of each reference.
@@ -51,15 +51,17 @@ python3 verify.py --check
 export LEAN_NUM_THREADS=4
 lake exe cache get
 lake build PaperImports
-lake env python3 verify.py -j 2 --output .build/lean
+LEAN_NUM_THREADS=1 lake env python3 verify.py -j 2 --output .build/lean
 lake env sh -c 'LEAN_PATH="$PWD/.build/lean:$LEAN_PATH" lean Inspect.lean'
 ```
 
 - **Check the source files.** `--check` verifies the hashes, imports and audit list offline. It does not run Lean.
 - **Build the dependencies.** The cache supplies mathlib. Lake compiles the dependencies listed in [PaperImports.lean](PaperImports.lean). This first build can take several hours. On a machine with limited memory, reduce `LEAN_NUM_THREADS` and use `-j 1`.
-- **Verify the paper.** [verify.py](verify.py) compiles all 1,367 project modules in dependency order, then runs the 4,160 axiom checks in [Audit.lean](Audit.lean). The last command prints types and sample axiom reports. For another clean run, choose a new output directory or omit `--output` to use a temporary directory.
+- **Check the Lean proofs.** [verify.py](verify.py) compiles all 1,367 project modules in dependency order, then runs the 4,160 axiom checks in [Audit.lean](Audit.lean). The reports are saved in `.build/audit.log`. The last command prints types and sample axiom reports. For another clean run, choose a new output directory or omit `--output` to use a temporary directory.
 
-A successful verification ends with `Verified 1367 modules and 4160 axiom reports.` The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The audit concerns the formal statements. Comparing those statements with the paper requires mathematical judgment.
+A clean build on Ubuntu under WSL with the pinned dependencies and the mathlib cache finished with `Verified 1367 modules and 4160 axiom reports.` Lake reported linter warnings in the pinned singular-curve dependency. The verifier treats warnings in the paper modules as errors.
+
+The audit allows only `propext`, `Classical.choice` and `Quot.sound`. It checks the axioms used by the listed declarations. To judge how the formal statements correspond to the paper, compare their hypotheses and conclusions in [Inspect.lean](Inspect.lean) with the [numbered statements](MANUSCRIPT_MAPPING.md#numbered-statements).
 
 ## Funding
 
