@@ -1,6 +1,6 @@
 import DPKPEllipticMass
 
-/-! # §2.2. A degree-one section generates the ideal of its point in local frames -/
+/-! # §2.1. A degree-one section generates the ideal of its point in local frames -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

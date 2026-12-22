@@ -1,6 +1,6 @@
 import DPLower
 
-/-! # §2.2. Lifting the remaining defining sections through one divisor sequence -/
+/-! # §2.1. Lifting the remaining defining sections through one divisor sequence -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

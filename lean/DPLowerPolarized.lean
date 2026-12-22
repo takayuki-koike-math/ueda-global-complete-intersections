@@ -1,7 +1,7 @@
 import DPLowerLift
 import ANNS.ChapterIII.KodairaEmbeddingTheorem
 
-/-! # §2.2. The downstairs complete intersection for the chosen ample polarization -/
+/-! # §2.1. The downstairs complete intersection for the chosen ample polarization -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -2,7 +2,7 @@ import DPKPNumbers
 import DPKPFlag
 import DPBertiniReselect
 
-/-! # §2.2. The base locus is nonempty, and transversality on a given curve suffices -/
+/-! # §2.1. The base locus is nonempty, and transversality on a given curve suffices -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

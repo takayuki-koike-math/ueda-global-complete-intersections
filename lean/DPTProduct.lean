@@ -1,7 +1,7 @@
 import DPTProductMul
 import IdealSequence
 
-/-! # §2.2. The degree zero and degree one pieces of the section algebra -/
+/-! # §2.1. The degree zero and degree one pieces of the section algebra -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

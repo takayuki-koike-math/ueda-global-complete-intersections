@@ -2,7 +2,7 @@ import DPLowerSurj
 import DPPositiveFlag
 import DPFlagKodaira
 
-/-! # §2.2. Compatible defining sections from the original polarized flag
+/-! # §2.1. Compatible defining sections from the original polarized flag
 
 Kodaira vanishing on each original stage of dimension at least two
 allows one to choose global lifts of the sections defining the lower

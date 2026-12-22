@@ -3,7 +3,7 @@ import DPKPCut
 import DPTopNumber
 import DPLowerLift
 
-/-! # §2.2. The degree-one base point along the smooth flag of polarizations -/
+/-! # §2.1. The degree-one base point along the smooth flag of polarizations -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

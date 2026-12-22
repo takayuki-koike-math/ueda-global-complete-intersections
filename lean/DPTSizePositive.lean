@@ -1,6 +1,6 @@
 import DPTSize
 
-/-! # §2.2. A nonzero ideal has positive top difference -/
+/-! # §2.1. A nonzero ideal has positive top difference -/
 
 open Filter
 open scoped Classical

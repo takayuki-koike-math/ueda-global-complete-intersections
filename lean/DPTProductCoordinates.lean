@@ -1,7 +1,7 @@
 import DPTProductFrame
 import DPBertiniSections
 
-/-! # §2.2. Evaluation in powers of one frame at each point -/
+/-! # §2.1. Evaluation in powers of one frame at each point -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

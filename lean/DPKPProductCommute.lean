@@ -2,7 +2,7 @@ import DPKPProduct
 import DPKPParts
 import SliceLocus
 
-/-! # §2.2. Multiplication descends through the preceding cuts -/
+/-! # §2.1. Multiplication descends through the preceding cuts -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -1,7 +1,7 @@
 import DPLiftCurveClass
 import DPLiftCurveRange
 
-/-! # §2.2. The exceptional line on any lift of the embedded curve
+/-! # §2.1. The exceptional line on any lift of the embedded curve
 
 In an arbitrary blow-up chart the derivative of the embedding is the
 derivative of the scalar radial variable times the normalized vector.

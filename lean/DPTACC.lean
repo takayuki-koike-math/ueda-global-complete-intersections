@@ -1,6 +1,6 @@
 import DPTColon
 
-/-! # §2.2. Lifting the ascending chain condition along an auxiliary section -/
+/-! # §2.1. Lifting the ascending chain condition along an auxiliary section -/
 
 open Filter
 open scoped Classical

@@ -2,7 +2,7 @@ import DPTPrefix
 import DPTDelta
 import DPTFlagChain
 
-/-! # §2.2. The degree and the auxiliary chain for the original section ring -/
+/-! # §2.1. The degree and the auxiliary chain for the original section ring -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

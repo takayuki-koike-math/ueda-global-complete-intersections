@@ -3,7 +3,7 @@ import DPTViewStep
 import DPTViewRegular
 import DPTViewDivision
 
-/-! # §2.2. An auxiliary regular sequence from the smooth high-power flag -/
+/-! # §2.1. An auxiliary regular sequence from the smooth high-power flag -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

@@ -1,6 +1,6 @@
 import DPLiftCurve
 
-/-! # §2.2. The radial parameter on the original source of the embedding -/
+/-! # §2.1. The radial parameter on the original source of the embedding -/
 
 open TopologicalSpace Filter Set CategoryTheory
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

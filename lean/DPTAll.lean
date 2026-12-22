@@ -1,7 +1,7 @@
 import DPTInduction
 import DPTUnit
 
-/-! # §2.2. The fundamental equations and the base point in every dimension -/
+/-! # §2.1. The fundamental equations and the base point in every dimension -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame
@@ -51,7 +51,7 @@ theorem all_cuts (s : Fin (r+2) → sec T.L.sheaf ⊤) (hc : Complete s)
 theorem later_cuts (s : Fin (r+2) → sec T.L.sheaf ⊤) (hc : Complete s) : LaterCuts s :=
   fun j _ => Eventually.of_forall (all_cuts b hm hp he hd s hc j)
 
-/-- The base-point assertion used in §2.2 (smooth degree-one case of
+/-- The base-point assertion used in §2.1 (smooth degree-one case of
 KP, Proposition 2.2(ii)). -/
 theorem point_of_numbers : PointCondition b := by
   obtain ⟨s,hc⟩ := system_of_numbers b hm hp he hd

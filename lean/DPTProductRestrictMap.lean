@@ -2,7 +2,7 @@ import DPTProduct
 import DPKPCutRestrict
 import ANNS.ChapterII.PullbackTensorMap
 
-/-! # §2.2. The zero set in the power frames and restriction to a divisor -/
+/-! # §2.1. The zero set in the power frames and restriction to a divisor -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

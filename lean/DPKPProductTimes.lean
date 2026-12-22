@@ -2,7 +2,7 @@ import DPFlag
 import CITransverse
 import ANNS.ChapterIII.KodairaSectionSpace
 
-/-! # §2.2. Multiplication by one section in the powers of the fundamental bundle -/
+/-! # §2.1. Multiplication by one section in the powers of the fundamental bundle -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

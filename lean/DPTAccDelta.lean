@@ -2,7 +2,7 @@ import DPTACC
 import DPTQdim
 import DPTDeltaOps
 
-/-! # §2.2. Differences of quotient dimensions along an ascending chain -/
+/-! # §2.1. Differences of quotient dimensions along an ascending chain -/
 
 open Filter
 open scoped Classical

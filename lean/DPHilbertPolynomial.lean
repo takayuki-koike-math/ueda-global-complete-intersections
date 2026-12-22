@@ -1,7 +1,7 @@
 import DPHilbertDifference
 import Mathlib.Algebra.Group.ForwardDiff
 
-/-! # §2.2. The leading Hilbert coefficient and the dimension of the complete system -/
+/-! # §2.1. The leading Hilbert coefficient and the dimension of the complete system -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

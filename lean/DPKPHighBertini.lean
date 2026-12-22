@@ -1,7 +1,7 @@
 import DPBertiniComplete
 import DPLiftCurveNative
 
-/-! # §2.2. A transverse divisor from Kodaira interpolation -/
+/-! # §2.1. A transverse divisor from Kodaira interpolation -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

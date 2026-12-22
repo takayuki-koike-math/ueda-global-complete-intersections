@@ -1,6 +1,6 @@
 import DPLowerMembers
 
-/-! # §2.2. A restricted defining section cuts out the next intersection -/
+/-! # §2.1. A restricted defining section cuts out the next intersection -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

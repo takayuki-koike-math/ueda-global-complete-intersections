@@ -1,6 +1,6 @@
 import DPLiftCurve
 
-/-! # §2.2. A lift of the embedded curve over any center
+/-! # §2.1. A lift of the embedded curve over any center
 
 The punctured curve is dense by its one-dimensional local chart.
 This pins down the lift over the exceptional point independently of

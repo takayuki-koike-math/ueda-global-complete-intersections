@@ -1,5 +1,5 @@
 import DPStrictAway
-/-! # §2.2. Local equations for the entire strict transform of the curve
+/-! # §2.1. Local equations for the entire strict transform of the curve
 
 All dimensions in the ambient differential are computed using the
 admitted charts of the actual ANNS point blow-up. -/

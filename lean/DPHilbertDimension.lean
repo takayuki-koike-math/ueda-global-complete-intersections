@@ -3,7 +3,7 @@ import DPPositive
 import ANNS.ChapterIII.CurveGenusIndex
 import ANNS.ChapterIII.KodairaEmbeddingTheorem
 
-/-! # §2.2. Cohomology dimensions on Picard classes and duality in pure dimension -/
+/-! # §2.1. Cohomology dimensions on Picard classes and duality in pure dimension -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

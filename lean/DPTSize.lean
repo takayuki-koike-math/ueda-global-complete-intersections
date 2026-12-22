@@ -1,7 +1,7 @@
 import DPTChainStep
 import DPTAccDelta
 
-/-! # §2.2. Differences of Hilbert functions of homogeneous subquotients -/
+/-! # §2.1. Differences of Hilbert functions of homogeneous subquotients -/
 
 open Filter
 open scoped Classical

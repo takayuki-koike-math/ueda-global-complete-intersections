@@ -1,6 +1,6 @@
 import DPTRealizePairImage
 
-/-! # §2.2. Identifying regularity of the first three multiplication maps -/
+/-! # §2.1. Identifying regularity of the first three multiplication maps -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

@@ -1,7 +1,7 @@
 import DPLowerRank
 import DPLowerRestriction
 
-/-! # §2.2. Adding a cut to a transverse tuple on the preceding stage -/
+/-! # §2.1. Adding a cut to a transverse tuple on the preceding stage -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

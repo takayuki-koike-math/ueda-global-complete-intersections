@@ -64,7 +64,7 @@ abbrev transforms (L : HolBundle.Object (V 0).A 1) : ℕ → Stage
 attribute [local instance] CurveIndex.carrierCompact
 include hm hp he cuts models
 
-/-- Start after the geometric choices of Section 2.2. The degree on the
+/-- Start after the geometric choices of Section 2.1. The degree on the
 curve, the transverse strict-transform sections, and the smooth flags
 are supplied. The genus, lower anticanonical indices, blow-up formula,
 and both cases of Section 5 are obtained within this proof chain. -/

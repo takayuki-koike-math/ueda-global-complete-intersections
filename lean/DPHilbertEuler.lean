@@ -1,6 +1,6 @@
 import DPHilbertVanishing
 
-/-! # §2.2. Euler characteristics in the full range used by the top difference -/
+/-! # §2.1. Euler characteristics in the full range used by the top difference -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

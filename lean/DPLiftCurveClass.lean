@@ -3,7 +3,7 @@ import DPLiftCurvePull
 import DPCanonicalStrict
 import DPCanonicalFano
 
-/-! # §2.2. Restricting the exceptional and corrected lines to the original curve -/
+/-! # §2.1. Restricting the exceptional and corrected lines to the original curve -/
 
 open TopologicalSpace Filter Set CategoryTheory
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -1,7 +1,7 @@
 import DPHilbertSections
 import ANNS.ChapterIII.KodairaDirections
 
-/-! # §2.2. Evaluation of a section and its first derivative in a specified direction -/
+/-! # §2.1. Evaluation of a section and its first derivative in a specified direction -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

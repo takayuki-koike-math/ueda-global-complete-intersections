@@ -1,7 +1,7 @@
 import DPKPProductTimes
 import DPKPQuotient
 
-/-! # Degree pieces of the successive ideals of sections in §2.2 -/
+/-! # Degree pieces of the successive ideals of sections in §2.1 -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

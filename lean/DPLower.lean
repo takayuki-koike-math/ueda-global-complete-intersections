@@ -1,7 +1,7 @@
 import DPDown
 import DPLowerStep
 
-/-! # §2.2. Successive transverse restrictions of the same global sections
+/-! # §2.1. Successive transverse restrictions of the same global sections
 
 Stage k has dimension k+1. Its tuple consists of the k equations still
 to be imposed. On restricting to the next smaller stage the first

@@ -1,7 +1,7 @@
 import Corollary13Projective
 import DPTAll
 
-/-! # §2.2 and Corollary 1.3 from the polarization in every dimension -/
+/-! # §2.1 and Corollary 1.3 from the polarization in every dimension -/
 open CategoryTheory TopologicalSpace Filter
 open scoped Topology Classical ContDiff ComplexOrder
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame
@@ -42,7 +42,7 @@ variable (b : T.A.Pure (r+2)) {m : ℕ} (hm : 0 < m)
 
 include hm hp he hd
 
-/-- The projective family of §2.2. Openness and density are in the
+/-- The projective family of §2.1. Openness and density are in the
 complex topology. Every representative gives the asserted flag, and
 the conclusion on the blow-up holds for every point of the curve. -/
 theorem corollary_1_3_of_numbers :

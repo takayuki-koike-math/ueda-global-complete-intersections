@@ -3,7 +3,7 @@ import DPKPParts
 import DPKPDomain
 import DPBertiniComplete
 
-/-! # §2.2. Identifying the graded quotient by the first two sections -/
+/-! # §2.1. Identifying the graded quotient by the first two sections -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

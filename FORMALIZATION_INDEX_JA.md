@@ -4,9 +4,17 @@
 
 ## 主定理
 
-[main_linearization](lean/MainLinearization.lean) は同じ直線束の大域切断の共通零点集合 $Y$ を扱います。[IsTransverse](lean/CITransverse.lean) が $Y$ 上での消滅と微分の全射性を、[NoOtherZeros](lean/SliceZero.lean) が逆の包含を表します。$Y$ の次元を $q+1$、切断の本数を $r+1$ とし、横断性から従う余次元の等式を $X$ の次元の型に組み込みました。
+[main_linearization](lean/MainLinearization.lean) は同じ直線束の大域切断の共通零点集合 $Y$ を扱います。[IsTransverse](lean/CITransverse.lean) が $Y$ 上での消滅と微分の全射性を、[NoOtherZeros](lean/SliceZero.lean) が逆の包含を表します。$Y$ の次元を $q+1$、切断の本数を $r+1$ とし、[main_linearization_of_transverse](lean/V6Normal.lean) では $X$ の次元を独立に与えます。[横断性から余次元を導き](lean/V6NormalDimension.lean)、切断の微分の[核と像](lean/V6NormalExact.lean)を計算して、接束の商である法束を制限線束の直和と正則に同定します。
 
 各次数で異なる被覆を許す [InfiniteType](lean/CIFrames.lean) と $L|_Y$ のユニタリ平坦性から、ある開近傍 $V$ 上で $L|_V$ がユニタリ平坦になることを [ANNS 定義2.123](lean/LinearFrameANNS.lean) の意味で証明します。指定された開近傍の中に $V$ を取る版が `main_linearization_inside` です。命題3.1に渡す [超曲面版](lean/LinearHypersurface.lean) は無限型を記述するために横断的な定義切断を使います。スライスへの適用時には証明内でこの切断を用意します。
+
+**系1.2**　[corollary_1_2](lean/V6Hypersurface.lean) は閉埋め込みから因子束の標準切断を構成し、共通零点の一致と横断性を証明します。無限型をこの切断で記述できるので、定義切断を別に与える必要はありません。
+
+## §2.2　ユニタリ平坦線束の局所表示
+
+[補題2.2](lean/V6Lemma22.lean) は自明束と正則1形式の零点の近傍を先に固定します。原稿が引用する Albanese 写像による引き戻しの箇所には、[ANNS III.2.138 の周期格子による商](lean/V6Picard.lean)と [Hodge 同型](lean/KahlerOne.lean)を用いました。正則1形式は固定計量の積分ノルムを持つ `KahlerOne.Space` で表し、`holomorphic` で正則余接切断と同定します。
+
+[与えた線束上の局所枠](lean/V6FlatClass.lean)の係数が重なりで整合し、[遷移関数が局所定数で絶対値1](lean/V6Parallel.lean) であることを確かめます。[同一の単位枠での接続と Dolbeault 作用素の式](lean/V6Gauge.lean)は任意次数の形式に対する局所表示です。[任意の滑らかな単位枠から逆にポテンシャルを取る](lean/V6ArbitraryFrame.lean)ことで、枠を変えても小さい正則1形式が一意であることを示します。[逆写像の連続性](lean/V6Small.lean)から列全体の $L^2$ 収束と、十分大きい添字での非自明性の判定が従います。[零次元](lean/V6Point.lean)も含みます。
 
 ## §5　半正値性と del Pezzo 多様体への応用
 
@@ -18,7 +26,7 @@
 
 **系1.3**　[corollary_1_3_complete](lean/Corollary13Complete.lean) は偏極の仮定から一般の元を選び、交叉曲線上の各点でブローアップの座標を選んで反標準束の半正値性を示す。[corollary_1_3_of_curve](lean/Corollary13Curve.lean) は元の偏極 $(V_0,F)$ と、原稿の系で与えられた横断的交叉曲線 $C$ を使う。$C$ 上の任意の点でブローアップした空間の反標準束に、各点で Chern 曲率が半正値になる滑らかな Hermitian 計量を構成する。次元は $n=r+2$、切断は $r+1$ 本。全切断の共通零集合上でのみ微分の全射性を仮定し、[可逆な一次変換](lean/DPBertiniReselect.lean) で曲線を保ったまま中間の交叉も横断的にする。各段の [非空性と連結性](lean/DPConnectFlag.lean) は Kodaira 消滅と Serre 双対から導く。
 
-**§2.2 の一般の元の選択**　[corollary_1_3_of_numbers](lean/Corollary13Complete.lean) では、全次元 $n\ge2$ で $|F|^{n-1}$ の空でない開稠密集合を複素位相で選ぶ。[Kuznetsov–Prokhorov 命題2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper) のうち、滑らかな次数1の場合に使う [基点の一意性と各基本因子のそこでの滑らかさ](lean/DPTAll.lean) を偏極の仮定から導く。
+**§2.1 の一般の元の選択**　[corollary_1_3_of_numbers](lean/Corollary13Complete.lean) では、全次元 $n\ge2$ で $|F|^{n-1}$ の空でない開稠密集合を複素位相で選ぶ。[Kuznetsov–Prokhorov 命題2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper) のうち、滑らかな次数1の場合に使う [基点の一意性と各基本因子のそこでの滑らかさ](lean/DPTAll.lean) を偏極の仮定から導く。
 
 - 全次元で [切断空間の次元は $n$](lean/DPKPNumbers.lean) であり、[基点が存在する](lean/DPKPBase.lean)。原稿どおり曲線 $C$ が既に与えられた場合は、[point_of_curve](lean/DPKPBase.lean) が一意性と滑らかさも与える。
 - [有効因子への分解の排除](lean/DPKPFactor.lean) と [局所商の貼り合わせ](lean/DPKPCoprime.lean) から、第2切断までの乗法の単射性が従う。曲面ではこれで切断環の商が高次数で1次元と分かる。[二点での値](lean/DPKPTwoPoints.lean) と [一点での値と方向微分](lean/DPKPTestJet.lean) の補間により、二つの基点も共通の非零接方向も生じない。
@@ -72,7 +80,7 @@
 1. [補題3.2](lean/SliceCompact.lean) では、局所枠によらない方程式で $\widehat S_v$ を定め、$Y$ を含む連結成分を取ります。全方向で $Y$ に沿う正則性が成り立ちます。外側での例外方向は比写像の臨界値です。[臨界値集合が第一類であること](lean/SliceLocusSard.lean) とコンパクト性から、正則方向全体が開稠密になります。測度零はこの証明では扱いません。
 2. [横断円板](lean/SliceDisk.lean) 上で切断の値は $t(1,v)$ です。第一成分の単純零点性と大域的な共通零点の仮定から、[因子と法束の同型](lean/SliceNormal.lean) を得ます。[引き戻した計量](lean/SliceAtlasMetric.lean) は Kähler で、さらに $Y$ に制限した計量も一致します。
 3. [無限型の移送](lean/SliceInfinite.lean) では、切断の一次微分と重なりの誤差が属するイデアルの冪を引き戻します。[共通因子](lean/SliceRadialFactor.lean) から、補題2.4の各有限打ち切りの逆関数もスライスを保ちます。[元の基底座標を保つ積被覆](lean/SliceLocusProductsCover.lean) で、[一変数の逆変換の係数](lean/SliceIdentification.lean) が $F^1_{j,\mu}(z;(1,v))$ と一致します。
-4. [補題3.3](lean/SliceGrowth.lean) では方向ごとに正則な和の芽があれば、各方向の収束半径が異なっても、全方向で共通の指数評価と[正規収束](lean/SliceConvergence.lean) が得られます。結論は内側の被覆の閉包上で一様です。
+4. [補題3.3](lean/V6Baire.lean) では共通因子をもつ級数について、方向ごとに正則な和の芽があれば、各方向の収束半径が異なっても、全方向で共通の指数評価と[正規収束](lean/SliceConvergence.lean) が得られます。結論は内側の被覆の閉包上で一様です。
 
 ### 命題3.1 の線形化
 

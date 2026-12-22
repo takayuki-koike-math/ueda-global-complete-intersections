@@ -1,7 +1,7 @@
 import DPTKernelConvex
 import DPTGrowth
 
-/-! # §2.2. Regularity of the third equation from the linear dimension bound -/
+/-! # §2.1. Regularity of the third equation from the linear dimension bound -/
 
 open Filter
 open scoped Classical

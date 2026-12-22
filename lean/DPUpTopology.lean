@@ -1,7 +1,7 @@
 import ANNS.ChapterIII.BlowupProper
 import ANNS.ChapterIII.ProjectiveConnected
 
-/-! # §2.2. Connectedness and second countability of the point blow-up
+/-! # §2.1. Connectedness and second countability of the point blow-up
 
 Blowdown is a closed surjection. Its only non-singleton fiber is the
 image of a connected complex projective space. -/

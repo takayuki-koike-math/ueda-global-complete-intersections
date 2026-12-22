@@ -1,6 +1,6 @@
 import DPLowerJacobian
 
-/-! # §2.2. A disk on the preceding intersection, transverse to the next equation -/
+/-! # §2.1. A disk on the preceding intersection, transverse to the next equation -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

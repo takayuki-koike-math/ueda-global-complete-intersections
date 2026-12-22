@@ -2,7 +2,7 @@ import Corollary13Selection
 import DPBertiniScale
 import DPGenericProjective
 
-/-! # §2.2. Simultaneous choice in the product of projective linear systems -/
+/-! # §2.1. Simultaneous choice in the product of projective linear systems -/
 open CategoryTheory TopologicalSpace Filter
 open scoped Topology Classical ContDiff ComplexOrder
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

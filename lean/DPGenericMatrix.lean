@@ -1,6 +1,6 @@
 import DPLowerJacobian
 
-/-! # §2.2. General linear combinations of a tuple at a simple base point -/
+/-! # §2.1. General linear combinations of a tuple at a simple base point -/
 open Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open scoped Topology Classical

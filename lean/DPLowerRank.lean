@@ -1,6 +1,6 @@
 import CITransverse
 
-/-! # §2.2. Full rank from a transverse cut and full rank on its zero locus -/
+/-! # §2.1. Full rank from a transverse cut and full rank on its zero locus -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

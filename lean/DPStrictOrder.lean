@@ -1,6 +1,6 @@
 import DPStrictGeometry
 
-/-! # §2.2. Simple intersection of the curve with the exceptional divisor
+/-! # §2.1. Simple intersection of the curve with the exceptional divisor
 
 On the lifted curve the radial variable itself is a holomorphic local
 parameter, so the contribution of the exceptional divisor is one point. -/

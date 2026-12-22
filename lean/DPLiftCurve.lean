@@ -1,6 +1,6 @@
 import DPStrictOrder
 
-/-! # §2.2. The curve as a closed embedding in the blow-up
+/-! # §2.1. The curve as a closed embedding in the blow-up
 
 Use the original source of the closed embedding and its original
 holomorphic structure. The lifted morphism has the strict transform as

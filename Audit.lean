@@ -1313,6 +1313,26 @@ import UniformOriented
 import UniformSupremum
 import UniformTubeData
 import UnitLimit
+import V6ArbitraryFrame
+import V6Baire
+import V6Cover
+import V6Display
+import V6FlatClass
+import V6FrameClass
+import V6Gauge
+import V6Hypersurface
+import V6Lemma22
+import V6LocalInverse
+import V6Normal
+import V6NormalDifferential
+import V6NormalDimension
+import V6NormalExact
+import V6NormalSum
+import V6Parallel
+import V6Picard
+import V6Point
+import V6Small
+import V6UnitLog
 import VanishingIdeal
 import VerticalOrientation
 import VolumeFrame
@@ -5323,6 +5343,57 @@ import VolumePoint
 #print axioms KT3.Laurent.Linked.equal_norm
 #print axioms KT3.Laurent.unit_constants
 #print axioms KT3.Laurent.rotate_limit
+#print axioms KT3.CI.Deformation.SmoothFrame
+#print axioms KT3.CI.Deformation.smooth_frame_potential
+#print axioms KT3.CI.lemma_3_3
+#print axioms KT3.CI.Deformation.balls
+#print axioms KT3.CI.Deformation.unit_phase
+#print axioms KT3.CI.Deformation.parallel_ratios
+#print axioms KT3.CI.Deformation.smooth_of_displayed
+#print axioms KT3.CI.Deformation.class_of_smooth
+#print axioms KT3.CI.Deformation.display_of_class
+#print axioms KT3.CI.Deformation.HasFrames
+#print axioms KT3.CI.Deformation.has_frames_iff
+#print axioms KT3.CI.Deformation.frame_class
+#print axioms KT3.CI.Deformation.representative
+#print axioms KT3.HodgeGauge.operator_formulas
+#print axioms KT3.CI.Hypersurface.divisorIso
+#print axioms KT3.CI.Hypersurface.canonicalSection
+#print axioms KT3.CI.Hypersurface.canonical_local
+#print axioms KT3.CI.Hypersurface.canonical_components
+#print axioms KT3.CI.Hypersurface.canonical_noOtherZeros
+#print axioms KT3.CI.Hypersurface.canonical_transverse
+#print axioms KT3.CI.HypersurfaceInfiniteType
+#print axioms KT3.CI.corollary_1_2
+#print axioms KT3.CI.lemma_2_2
+#print axioms KT3.CI.Deformation.local_inverse
+#print axioms KT3.CI.Normal.quotientIso_apply
+#print axioms KT3.CI.Normal.normalIso
+#print axioms KT3.CI.Normal.project_holomorphic
+#print axioms KT3.CI.Normal.normal_sequence
+#print axioms KT3.CI.Normal.normal_formula
+#print axioms KT3.CI.main_linearization_of_transverse
+#print axioms KT3.CI.Normal.Transverse.at_frame
+#print axioms KT3.CI.Normal.grad_entry
+#print axioms KT3.CI.Normal.differential_read
+#print axioms KT3.CI.Normal.codimension
+#print axioms KT3.CI.Normal.dimension
+#print axioms KT3.CI.Normal.differential_holomorphic
+#print axioms KT3.CI.Normal.onto
+#print axioms KT3.CI.Normal.vanishes
+#print axioms KT3.CI.Normal.kernel_eq
+#print axioms KT3.CI.Normal.exact_fiber
+#print axioms KT3.CI.Normal.copies
+#print axioms KT3.CI.Normal.copies_good
+#print axioms KT3.CI.Deformation.parallel_from_phases
+#print axioms KT3.CI.Deformation.parameter_class
+#print axioms KT3.CI.Deformation.parameter_zero
+#print axioms KT3.CI.Deformation.local_parameter
+#print axioms KT3.CI.Deformation.point_zero
+#print axioms KT3.CI.Deformation.zero_class
+#print axioms KT3.CI.Deformation.point_formulas
+#print axioms KT3.CI.Deformation.small_parameters
+#print axioms KT3.CI.Deformation.unit_log
 #print axioms KT3.IdealSequence.mem
 #print axioms KT3.IdealSequence.kernelIso
 #print axioms KT3.IdealSequence.defining_zero

@@ -1,7 +1,7 @@
 import Corollary13Projective
 import DPKPSurface
 
-/-! # §2.2 and Corollary 1.3 from the polarization on a del Pezzo surface -/
+/-! # §2.1 and Corollary 1.3 from the polarization on a del Pezzo surface -/
 open CategoryTheory TopologicalSpace Filter
 open scoped Topology Classical ContDiff ComplexOrder
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame
@@ -56,7 +56,7 @@ variable (b : T.A.Pure (r+2)) {m : ℕ} (hm : 0 < m)
 
 include hm hp he hd in
 /-- In higher dimensions only the equations after the first pair
-still require a cancellation hypothesis for one ordered basis. -/
+need cancellation here. DPTAll proves it for all later cuts. -/
 theorem corollary_1_3_of_later_cuts (h : ∃ s : Fin (r+2) → sec T.L.sheaf ⊤,
     Complete s ∧ Hilbert.LaterCuts s) :
     ∃ s : Fin (r+2) → sec T.L.sheaf ⊤, Complete s ∧

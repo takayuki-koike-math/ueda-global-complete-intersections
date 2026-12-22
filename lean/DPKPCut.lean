@@ -1,6 +1,6 @@
 import DPKPCutRank
 
-/-! # Inductive base-point statement along a smooth cut, §2.2 -/
+/-! # Inductive base-point statement along a smooth cut, §2.1 -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

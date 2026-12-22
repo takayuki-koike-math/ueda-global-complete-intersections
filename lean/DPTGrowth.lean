@@ -1,6 +1,6 @@
 import Mathlib.Order.Filter.AtTopBot.Basic
 
-/-! # §2.2. Growth of the dimensions in the third multiplication step -/
+/-! # §2.1. Growth of the dimensions in the third multiplication step -/
 
 namespace KT3.CI.DP.Hilbert
 open Filter

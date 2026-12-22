@@ -1,7 +1,7 @@
 import DPBertiniPoint
 import ANNS.ChapterIII.CurveSmallDegree
 
-/-! # §2.2. The zero divisor of a nonzero section in degree one -/
+/-! # §2.1. The zero divisor of a nonzero section in degree one -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

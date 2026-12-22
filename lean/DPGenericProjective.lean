@@ -1,6 +1,6 @@
 import DPGenericMatrix
 
-/-! # §2.2. Passing to the product of projective linear systems -/
+/-! # §2.1. Passing to the product of projective linear systems -/
 open Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open scoped Topology Classical

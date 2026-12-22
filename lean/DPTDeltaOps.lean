@@ -1,6 +1,6 @@
 import DPTDelta
 
-/-! # §2.2. Shifts and subtraction of Hilbert functions -/
+/-! # §2.1. Shifts and subtraction of Hilbert functions -/
 
 open Filter
 open scoped Classical

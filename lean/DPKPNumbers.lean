@@ -1,7 +1,7 @@
 import DPKPLeading
 import DPBertiniPoint
 
-/-! # §2.2. Dimension and a basis from the two numerical identities -/
+/-! # §2.1. Dimension and a basis from the two numerical identities -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

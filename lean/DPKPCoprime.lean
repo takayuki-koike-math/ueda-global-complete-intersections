@@ -1,6 +1,6 @@
 import DPKPCoprimeGlue
 
-/-! # §2.2. The second cancellation for the fundamental system -/
+/-! # §2.1. The second cancellation for the fundamental system -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

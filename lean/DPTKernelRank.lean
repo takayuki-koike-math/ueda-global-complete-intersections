@@ -1,6 +1,6 @@
 import DPTSeries
 
-/-! # §2.2. Ranks of multiplication on subspaces of the graded pieces -/
+/-! # §2.1. Ranks of multiplication on subspaces of the graded pieces -/
 
 open Filter
 open scoped Classical

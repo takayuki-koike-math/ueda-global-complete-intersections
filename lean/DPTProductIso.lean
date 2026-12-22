@@ -1,6 +1,6 @@
 import DPTProductFrame
 
-/-! # §2.2. Tensor frames on arbitrary pairs of powers -/
+/-! # §2.1. Tensor frames on arbitrary pairs of powers -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

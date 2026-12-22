@@ -1,6 +1,6 @@
 import DPKPCoprimeLocal
 
-/-! # §2.2. Equality of two zero divisors gives a global function relating the sections -/
+/-! # §2.1. Equality of two zero divisors gives a global function relating the sections -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

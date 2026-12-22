@@ -1,7 +1,7 @@
 import DPTChain
 import DPTKernel
 
-/-! # §2.2. Ideal quotients by a homogeneous section -/
+/-! # §2.1. Ideal quotients by a homogeneous section -/
 
 open Filter
 open scoped Classical

@@ -2,7 +2,7 @@ import DPStrictIso
 import DPStrictTransverse
 import SliceZero
 
-/-! # §2.2. The strict transforms of a transverse system of global sections
+/-! # §2.1. The strict transforms of a transverse system of global sections
 
 Apply the chart calculation to the original holomorphic sections, with
 the same notion of transversality and no other zeros as in the main theorem.

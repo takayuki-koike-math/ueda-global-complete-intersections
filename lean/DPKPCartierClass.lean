@@ -3,7 +3,7 @@ import IdealSequence
 import ANNS.ChapterIII.DivisorBundle
 import ANNS.ChapterIII.DivisorIdealMembership
 
-/-! # §2.2. Effective Cartier divisors and the trivial class -/
+/-! # §2.1. Effective Cartier divisors and the trivial class -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

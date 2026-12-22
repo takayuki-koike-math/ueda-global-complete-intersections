@@ -1,7 +1,7 @@
 import DPTProductRestrictMap
 import DPHilbertDimension
 
-/-! # §2.2. Restricting each graded piece to an auxiliary smooth divisor -/
+/-! # §2.1. Restricting each graded piece to an auxiliary smooth divisor -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

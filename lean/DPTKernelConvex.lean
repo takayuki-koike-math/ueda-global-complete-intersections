@@ -1,7 +1,7 @@
 import DPTKernelRank
 import DPTIdeal
 
-/-! # §2.2. Convexity and lower bounds for the dimensions of the kernel -/
+/-! # §2.1. Convexity and lower bounds for the dimensions of the kernel -/
 
 open Filter
 open scoped Classical

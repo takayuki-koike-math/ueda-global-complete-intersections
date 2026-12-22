@@ -1,6 +1,6 @@
 import DPTProductKernelBound
 
-/-! # §2.2. The dimension bound for sections vanishing on a smooth divisor -/
+/-! # §2.1. The dimension bound for sections vanishing on a smooth divisor -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -2,7 +2,7 @@ import DPKPParts
 import DPKPProduct
 import DPKPBase
 
-/-! # §2.2. Separating two putative base points by a high power -/
+/-! # §2.1. Separating two putative base points by a high power -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

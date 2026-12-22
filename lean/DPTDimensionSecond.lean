@@ -1,7 +1,7 @@
 import DPKPSurface
 import DPTProduct
 
-/-! # §2.2. Independence at degree one and cancellation in every degree -/
+/-! # §2.1. Independence at degree one and cancellation in every degree -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

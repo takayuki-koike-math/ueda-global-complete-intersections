@@ -1,7 +1,7 @@
 import DPKPProductTimes
 import ANNS.ChapterIII.LineSectionZeros
 
-/-! # §2.2. Multiplication by a nonzero global section is injective -/
+/-! # §2.1. Multiplication by a nonzero global section is injective -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

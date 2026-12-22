@@ -1,6 +1,6 @@
 import DPKPThroughSystem
 
-/-! # §2.2. A smooth auxiliary divisor through a prescribed point -/
+/-! # §2.1. A smooth auxiliary divisor through a prescribed point -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

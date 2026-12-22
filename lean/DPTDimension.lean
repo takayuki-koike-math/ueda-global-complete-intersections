@@ -1,6 +1,6 @@
 import DPTDimensionSecond
 
-/-! # §2.2. Linear growth after the first two fundamental equations in dimension three -/
+/-! # §2.1. Linear growth after the first two fundamental equations in dimension three -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

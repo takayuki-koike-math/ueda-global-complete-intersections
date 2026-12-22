@@ -1,7 +1,7 @@
 import DPLiftCurvePoint
 import ANNS.ChapterIII.KodairaOpenSections
 
-/-! # §2.2. Detecting a simple point divisor in a holomorphic bundle frame -/
+/-! # §2.1. Detecting a simple point divisor in a holomorphic bundle frame -/
 
 open TopologicalSpace Filter Set CategoryTheory
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

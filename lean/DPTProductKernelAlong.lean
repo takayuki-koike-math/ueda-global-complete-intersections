@@ -1,6 +1,6 @@
 import DPTProductRestrict
 
-/-! # §2.2. Vanishing on a cut and cancellation in the graded pieces -/
+/-! # §2.1. Vanishing on a cut and cancellation in the graded pieces -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

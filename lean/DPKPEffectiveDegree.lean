@@ -1,6 +1,6 @@
 import DPKPEffectiveSections
 
-/-! # §2.2. A nonzero restricted section with a zero has positive degree -/
+/-! # §2.1. A nonzero restricted section with a zero has positive degree -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

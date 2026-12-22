@@ -2,7 +2,7 @@ import DPTQdim
 import DPTDeltaOps
 import DPTACC
 
-/-! # §2.2. Finite differences after adjoining a regular section -/
+/-! # §2.1. Finite differences after adjoining a regular section -/
 
 open Filter
 open scoped Classical

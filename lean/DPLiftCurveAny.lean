@@ -1,6 +1,6 @@
 import DPLiftCurveRadial
 
-/-! # §2.2. Existence of the embedded strict transform for an arbitrary point blow-up -/
+/-! # §2.1. Existence of the embedded strict transform for an arbitrary point blow-up -/
 
 open TopologicalSpace Filter Set CategoryTheory
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

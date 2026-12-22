@@ -1,6 +1,6 @@
 import DPKPPositiveIncrement
 
-/-! # The two integral summands of the degree-one polarization in §2.2 -/
+/-! # The two integral summands of the degree-one polarization in §2.1 -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

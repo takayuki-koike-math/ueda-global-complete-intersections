@@ -2,7 +2,7 @@ import DPKPProduct
 import ANNS.ChapterIII.LineSectionZeros
 import ANNS.ChapterIII.CoprimeSections
 
-/-! # §2.2. Reading multiplication in compatible tensor frames -/
+/-! # §2.1. Reading multiplication in compatible tensor frames -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

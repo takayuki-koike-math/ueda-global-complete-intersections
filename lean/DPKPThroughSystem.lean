@@ -2,7 +2,7 @@ import DPKPJet
 import DPKPHighBertini
 import DPKPMember
 
-/-! # §2.2. The linear system of high sections through a fixed point -/
+/-! # §2.1. The linear system of high sections through a fixed point -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

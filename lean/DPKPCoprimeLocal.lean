@@ -1,6 +1,6 @@
 import DPKPCoprimeFrame
 
-/-! # §2.2. Germwise division for two relatively prime equations -/
+/-! # §2.1. Germwise division for two relatively prime equations -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

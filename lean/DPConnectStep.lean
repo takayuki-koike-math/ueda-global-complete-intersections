@@ -1,7 +1,7 @@
 import DPConnectDisk
 import DPConnectCut
 
-/-! # §2.2. Restricting one more defining section to a connected member -/
+/-! # §2.1. Restricting one more defining section to a connected member -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

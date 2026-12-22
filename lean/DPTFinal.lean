@@ -3,7 +3,7 @@ import DPTDimension
 import DPTKernel
 import DPTRealizePair
 
-/-! # §2.2. The third fundamental equation on a degree-one threefold -/
+/-! # §2.1. The third fundamental equation on a degree-one threefold -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

@@ -2,7 +2,7 @@ import DPKPIndependentRatio
 import DPBertiniComplete
 import IdealSequence
 
-/-! # §2.2. The first two generators define distinct effective divisors -/
+/-! # §2.1. The first two generators define distinct effective divisors -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

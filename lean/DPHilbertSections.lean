@@ -1,6 +1,6 @@
 import DPHilbertPolynomial
 
-/-! # §2.2. Basis of the complete linear system in sheaf coordinates -/
+/-! # §2.1. Basis of the complete linear system in sheaf coordinates -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

@@ -1,7 +1,7 @@
 import DPHilbertEuler
 import DPDegreeTop
 
-/-! # §2.2. Top finite difference of the Euler characteristic -/
+/-! # §2.1. Top finite difference of the Euler characteristic -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

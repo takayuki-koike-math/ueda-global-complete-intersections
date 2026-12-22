@@ -1,6 +1,6 @@
 import DPTGenericPencil
 
-/-! # §2.2. Choosing the third equation in the pencil modulo the first two -/
+/-! # §2.1. Choosing the third equation in the pencil modulo the first two -/
 
 open scoped Classical
 

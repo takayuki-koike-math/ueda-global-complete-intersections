@@ -1,6 +1,6 @@
 import DPKPDifference
 
-/-! # §2.2. Positivity of the difference from high-degree cuts -/
+/-! # §2.1. Positivity of the difference from high-degree cuts -/
 
 namespace KT3.CI.DP.Hilbert
 

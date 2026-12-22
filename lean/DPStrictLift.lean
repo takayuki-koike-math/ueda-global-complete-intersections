@@ -2,7 +2,7 @@ import DPStrictIntersection
 import ANNS.ChapterIII.ProperInclusion
 import ANNS.ChapterIII.EmbeddingEquations
 
-/-! # §2.2. Lifting the smooth curve across the exceptional fiber -/
+/-! # §2.1. Lifting the smooth curve across the exceptional fiber -/
 open TopologicalSpace Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open ANNS.Projective Atlas ProjectiveAtlas PointBlowup Tautological

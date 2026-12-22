@@ -1,7 +1,7 @@
 import DPBertiniComplete
 import DPConnectCut
 
-/-! # §2.2. A smooth fundamental divisor from regularity along the base -/
+/-! # §2.1. A smooth fundamental divisor from regularity along the base -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

@@ -4,7 +4,7 @@ import DPKPDifference
 import DPKPHighCut
 import DPKPScale
 
-/-! # §2.2. Computing the needed Euler difference by smooth high powers -/
+/-! # §2.1. Computing the needed Euler difference by smooth high powers -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

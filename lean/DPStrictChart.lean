@@ -2,7 +2,7 @@ import ANNS.ChapterIII.BlowupIncidence
 import ANNS.ChapterIII.BlowupHypersurface
 import AmbientIdealCoordinates
 
-/-! # §2.2. Coordinates around the center and equations on the blow-up
+/-! # §2.1. Coordinates around the center and equations on the blow-up
 
 The distinguished projective frame e selects the tangent line of the
 curve. The frame f may be arbitrary, so the factorization holds over

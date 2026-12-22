@@ -2,7 +2,7 @@ import DPKPScale
 import DPHilbertPolynomial
 import ANNS.ChapterIII.CurveRiemannRochFormula
 
-/-! # §2.2. The first difference on the curve at the end of the auxiliary cuts -/
+/-! # §2.1. The first difference on the curve at the end of the auxiliary cuts -/
 
 open CategoryTheory TopologicalSpace
 open ANNS.ChapterII ANNS.ChapterII.Ringed

@@ -1,7 +1,7 @@
 import DPTProductCoordinates
 import DPTProductIso
 
-/-! # §2.2. Graded multiplication and its expression in compatible frames -/
+/-! # §2.1. Graded multiplication and its expression in compatible frames -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

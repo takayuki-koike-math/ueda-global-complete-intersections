@@ -1,7 +1,7 @@
 import DPKPEllipticMass
 import JetDivisionGerm
 
-/-! # §2.2. Local generator of the point ideal on a smooth curve -/
+/-! # §2.1. Local generator of the point ideal on a smooth curve -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

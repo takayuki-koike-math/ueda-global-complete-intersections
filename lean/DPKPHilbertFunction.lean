@@ -1,6 +1,6 @@
 import DPKPNumbers
 
-/-! # §2.2. Top difference of the section dimensions -/
+/-! # §2.1. Top difference of the section dimensions -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

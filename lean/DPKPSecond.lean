@@ -3,7 +3,7 @@ import DPKPCartierClass
 import DPKPPencil
 import DPKPIndependent
 
-/-! # §2.2. The first two fundamental sections have relatively prime local equations -/
+/-! # §2.1. The first two fundamental sections have relatively prime local equations -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

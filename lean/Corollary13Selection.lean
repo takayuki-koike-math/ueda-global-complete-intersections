@@ -1,7 +1,7 @@
 import Corollary13General
 import DPBertiniPoint
 
-/-! # Selection in the complete linear system in §2.2 -/
+/-! # Selection in the complete linear system in §2.1 -/
 open CategoryTheory TopologicalSpace Filter
 open scoped Topology Classical ContDiff ComplexOrder
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame
@@ -48,7 +48,7 @@ def GeneralSelection : Prop :=
 include hm hp he hd
 
 /-- Uses only the base-point statement of Kuznetsov–Prokhorov, Proposition 2.2(ii),
-as external geometric input. The number of sections follows from the isolated fibre. -/
+as input at this stage. DPTAll supplies it. The number of sections follows from the isolated fibre. -/
 theorem corollary_1_3_selection (h : PointCondition b) : GeneralSelection b := by
   obtain ⟨s,hc,hs⟩ := h.system b
   exact ⟨s,hc,corollary_1_3_general b hm hp he hd s hs⟩

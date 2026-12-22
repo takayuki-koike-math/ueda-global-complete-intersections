@@ -1,6 +1,6 @@
 import DPTView
 
-/-! # §2.2. Lifting a defining equation from a flag member -/
+/-! # §2.1. Lifting a defining equation from a flag member -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

@@ -2,7 +2,7 @@ import DPLiftCurveNative
 import ANNS.ChapterIII.AdjunctionPull
 import ANNS.ChapterIII.AdjunctionInclusion
 
-/-! # §2.2. Restriction of a holomorphic section to the curve -/
+/-! # §2.1. Restriction of a holomorphic section to the curve -/
 
 open TopologicalSpace Filter Set CategoryTheory
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

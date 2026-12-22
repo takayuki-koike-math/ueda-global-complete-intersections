@@ -1,7 +1,7 @@
 import DPFromCurveDegree
 import DPLowerSelected
 
-/-! # §2.2 and §5. The original general members and an arbitrary point on their curve -/
+/-! # §2.1 and §5. The original general members and an arbitrary point on their curve -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

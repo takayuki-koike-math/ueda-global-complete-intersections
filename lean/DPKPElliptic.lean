@@ -1,7 +1,7 @@
 import DPKPEllipticIdeal
 import DPKPEllipticRank
 
-/-! # §2.2. Kuznetsov–Prokhorov 2.2(ii), the degree-one elliptic curve at the end of the flag -/
+/-! # §2.1. Kuznetsov–Prokhorov 2.2(ii), the degree-one elliptic curve at the end of the flag -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

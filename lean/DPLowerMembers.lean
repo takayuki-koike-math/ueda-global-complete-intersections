@@ -2,7 +2,7 @@ import DPDown
 import DPStrict
 import DPLowerRestriction
 
-/-! # §2.2. Partial intersections of one tuple of members of the polarization
+/-! # §2.1. Partial intersections of one tuple of members of the polarization
 
 The members are numbered in reverse order, so the k-th level has
 dimension k+1 and level zero is the common zero locus of all members.

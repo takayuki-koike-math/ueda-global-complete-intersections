@@ -4,7 +4,7 @@ import DPKPElliptic
 import DPKPCut
 import DPPositiveFlag
 
-/-! # §2.2. Reduction of the degree-one base-point assertion to one member -/
+/-! # §2.1. Reduction of the degree-one base-point assertion to one member -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

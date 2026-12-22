@@ -1,6 +1,6 @@
 import DPLowerJacobianDisk
 
-/-! # §2.2. Full ambient Jacobian rank gives the successive transverse cuts -/
+/-! # §2.1. Full ambient Jacobian rank gives the successive transverse cuts -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

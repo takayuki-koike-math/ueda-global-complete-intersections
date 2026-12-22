@@ -1,6 +1,6 @@
 import DPKPCoprimeLocal
 
-/-! # §2.2. Cancellation of a nonzero section and gluing the local quotients -/
+/-! # §2.1. Cancellation of a nonzero section and gluing the local quotients -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

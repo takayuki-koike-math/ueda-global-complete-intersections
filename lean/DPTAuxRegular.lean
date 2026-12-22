@@ -2,7 +2,7 @@ import DPTProductRestrictMap
 import DPKPHighBertini
 import DPKPMember
 
-/-! # §2.2. A smooth divisor in a base-point-free power of the polarization -/
+/-! # §2.1. A smooth divisor in a base-point-free power of the polarization -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

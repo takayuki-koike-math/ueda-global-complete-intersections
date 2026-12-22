@@ -1,7 +1,7 @@
 import DPConnectMember
 import DPConnectStep
 
-/-! # §2.2. The full-rank condition implies connectedness at every stage -/
+/-! # §2.1. The full-rank condition implies connectedness at every stage -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

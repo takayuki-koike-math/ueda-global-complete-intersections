@@ -8,7 +8,7 @@ OpenAI Codex generated the Lean code from the manuscript and the author's guidan
 
 [**KT3.CI.main_linearization**](lean/MainLinearization.lean) proves unitary flatness of the original line bundle on an open neighborhood of the common zero set. The companion theorem `main_linearization_inside` chooses that neighborhood inside any prescribed one.
 
-The [transverse sections](lean/CITransverse.lean) vanish along the closed submanifold $Y$, and [NoOtherZeros](lean/SliceZero.lean) imposes the converse inclusion. The dimensions encode the codimension equality coming from transversality. The proof takes [infinite type](lean/CIFrames.lean) at every positive order and unitary flatness of the restricted line as hypotheses. It proves the [hypersurface assertion used for the slices](lean/CLPTExtension.lean) internally.
+The [transverse sections](lean/CITransverse.lean) vanish along the closed submanifold $Y$, and [NoOtherZeros](lean/SliceZero.lean) imposes the converse inclusion. [main_linearization_of_transverse](lean/V6Normal.lean) derives the codimension from these conditions. The same module identifies the holomorphic normal bundle with the direct sum of the restricted lines. The proof takes [infinite type](lean/CIFrames.lean) at every positive order and unitary flatness of the restricted line as hypotheses. It proves the [hypersurface assertion used for the slices](lean/CLPTExtension.lean) internally.
 
 ```lean
 import MainLinearization
@@ -23,7 +23,7 @@ import MainLinearization
 
 [**Corollary 1.3**](lean/Corollary13Complete.lean) starts with the degree-one del Pezzo polarization in any dimension $n\ge 2$. It gives a nonempty open dense family of tuples in the product of $n-1$ copies of the complete linear system, in the complex topology. For every point $q$ of the resulting curve it constructs a smooth Hermitian metric with semipositive Chern curvature on the anticanonical bundle of the point blow-up. [The version for a given transverse curve](lean/Corollary13Curve.lean) applies directly to the curve in the statement.
 
-[**Choosing the members in §2.2**](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application). The proof derives [the unique base point and smoothness of every fundamental divisor there](lean/DPTAll.lean), the smooth degree-one case of [Kuznetsov and Prokhorov, Proposition 2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper). The [threefold calculation](lean/DPTThreefold.lean) uses linear growth after the first two equations. The [argument in arbitrary dimension](lean/DPTInduction.lean) proves injectivity of multiplication modulo all preceding equations. [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
+[**Choosing the members in §2.1**](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application). The proof derives [the unique base point and smoothness of every fundamental divisor there](lean/DPTAll.lean), the smooth degree-one case of [Kuznetsov and Prokhorov, Proposition 2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper). The [threefold calculation](lean/DPTThreefold.lean) uses linear growth after the first two equations. The [argument in arbitrary dimension](lean/DPTInduction.lean) proves injectivity of multiplication modulo all preceding equations. [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
 
 ## From the manuscript to the code
 
@@ -49,6 +49,8 @@ If the restricted line is non-torsion, there is a unique family of holomorphic c
 
 | Manuscript | What the code establishes | Lean source |
 | --- | --- | --- |
+| Corollary 1.2 | The closed embedding supplies the divisor line and the transverse defining section. | [corollary_1_2](lean/V6Hypersurface.lean) |
+| §2.2, Lemma 2.2 | One smooth unit frame gives both operator formulas. The small parameter is unique and tends to zero in the fixed metric. | [lemma_2_2](lean/V6Lemma22.lean) · [Picard topology](lean/V6Picard.lean) · [operators](lean/V6Gauge.lean) |
 | §2.3, any codimension | Transverse global sections give products with a common radius. The line frames match the flat structure on the base. | [CISelection](lean/CISelection.lean) · [CICommonRatio](lean/CICommonRatio.lean) |
 | §2.3, hypersurface coordinates | Flat conormal frames lift to defining functions. Each becomes the last coordinate of an adapted holomorphic chart. | [FlatIdeal](lean/FlatIdeal.lean) · [IdealWindow](lean/IdealWindow.lean) · [FlatIdealConormal](lean/FlatIdealConormal.lean) |
 | §2.3, cover and radii | A finite inner cover yields products extending past their closures, unitary phases on overlaps and common radii. | [Coordinates23](lean/Coordinates23.lean) · [IdealProductClosure](lean/IdealProductClosure.lean) · [IdealOverlapRadii](lean/IdealOverlapRadii.lean) |
@@ -56,7 +58,7 @@ If the restricted line is non-torsion, there is a unique family of holomorphic c
 | §2, flat extension | A continuous retraction pulls back the locally constant class. A flat holomorphic line realizes the resulting class on the union. | [FlatLineExtension](lean/FlatLineExtension.lean) · [ProductFlatLift](lean/ProductFlatLift.lean) |
 | Lemma 3.2 | Regular directions form an open dense set. The first section cuts out $Y$ simply on the connected compact slice. | [SliceLocusDirections](lean/SliceLocusDirections.lean) · [SliceCompact](lean/SliceCompact.lean) |
 | Proposition 3.1, restriction | One formal system restricts to all regular slices and preserves the gluing order. | [SliceSolutions](lean/SliceSolutions.lean) · [SliceIdentification](lean/SliceIdentification.lean) |
-| Lemma 3.3 | Convergent germs in each direction give a common exponential bound and normal convergence. | [SliceGrowth](lean/SliceGrowth.lean) · [SliceConvergence](lean/SliceConvergence.lean) |
+| Lemma 3.3 | Convergent germs in each direction give a common exponential bound and normal convergence. | [lemma_3_3](lean/V6Baire.lean) · [SliceGrowth](lean/SliceGrowth.lean) · [SliceConvergence](lean/SliceConvergence.lean) |
 | §2 and Proposition 3.1, finite order | Normalize coefficients at a point in the trivial powers, bound all powers with one constant and construct the analytic inverse. | [K2Formal](lean/K2Formal.lean) · [K2Estimate](lean/K2Estimate.lean) · [K2Growth](lean/K2Growth.lean) · [K2Torsion](lean/K2Torsion.lean) |
 | Proposition 3.1, linearization | The two inverse identities hold with varying base point. The unitary frames give the original sections their corrected coordinates. | [LinearHypersurface](lean/LinearHypersurface.lean) · [LinearInverse](lean/LinearInverse.lean) · [Proposition31Complete](lean/Proposition31Complete.lean) |
 | §4, hypersurface corollary | Under nonextension, infinite type on varying covers gives flatness of the divisor line near the hypersurface. | [LinearProduct](lean/LinearProduct.lean) · [LinearDivisor](lean/LinearDivisor.lean) · [LinearSectionFour](lean/LinearSectionFour.lean) |
@@ -77,6 +79,16 @@ import Lemma24Ambient
 import MainLinearization
 import Section4InfiniteType
 import Corollary13Complete
+import V6Parallel
+import V6Normal
+import V6Hypersurface
+import V6Baire
+
+#check KT3.CI.main_linearization_of_transverse
+#check KT3.CI.Normal.normal_formula
+#check KT3.CI.corollary_1_2
+#check KT3.CI.lemma_2_2
+#check KT3.CI.lemma_3_3
 
 #check KT3.CI.DP.Hilbert.all_cuts
 #check KT3.CI.DP.Hilbert.point_of_numbers
@@ -161,7 +173,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,319 project modules** against the prebuilt libraries above. The combined audit verified **4,014 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. The build covers **1,339 project modules** against the prebuilt libraries above. It reuses unchanged modules from a clean build and recompiles changes and their dependents. The combined audit verified **4,065 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 

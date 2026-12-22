@@ -1,6 +1,6 @@
 import DPKPEllipticParameter
 
-/-! # §2.2. A section generating the point ideal has full rank -/
+/-! # §2.1. A section generating the point ideal has full rank -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

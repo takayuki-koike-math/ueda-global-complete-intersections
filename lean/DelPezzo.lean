@@ -1,7 +1,7 @@
 import DPApplication
 import DPModification
 
-/-! # Section 5. The anticanonical metric from the geometric flag of Section 2.2 -/
+/-! # Section 5. The anticanonical metric from the geometric flag of Section 2.1 -/
 open CategoryTheory TopologicalSpace Filter
 open scoped Topology Classical ContDiff ComplexOrder
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame
@@ -40,7 +40,7 @@ abbrev topModel := D r (Nat.lt_succ_self r)
 attribute [local instance] CurveIndex.carrierCompact
 
 /-- Input is the smooth flag after strict transform, with the curve data
-and the three Picard identities of Section 2.2. No type condition, cohomology
+and the three Picard identities of Section 2.1. No type condition, cohomology
 vanishing or assumption on the order of the restriction is required. -/
 theorem del_pezzo_of_flag
     [T2Space (stages 0).X] [SecondCountableTopology (stages 0).X]

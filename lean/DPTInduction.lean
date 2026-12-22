@@ -1,7 +1,7 @@
 import DPTStart
 import DPTChainStep
 
-/-! # §2.2. Passing the degree-one condition to successive fundamental equations -/
+/-! # §2.1. Passing the degree-one condition to successive fundamental equations -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

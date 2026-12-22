@@ -1,6 +1,6 @@
 import DPKPProductTimes
 
-/-! # §2.2. Local divisibility of a section multiplied by a fundamental section -/
+/-! # §2.1. Local divisibility of a section multiplied by a fundamental section -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

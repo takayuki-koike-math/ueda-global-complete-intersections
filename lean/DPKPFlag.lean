@@ -4,7 +4,7 @@ import DPLowerJacobianRank
 import DPLowerFromMembers
 import DPSelectedNumber
 
-/-! # §2.2. The degree-one base point from full-rank partial intersections -/
+/-! # §2.1. The degree-one base point from full-rank partial intersections -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

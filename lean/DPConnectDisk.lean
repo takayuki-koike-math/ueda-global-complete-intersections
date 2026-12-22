@@ -1,6 +1,6 @@
 import DPLowerJacobianRank
 
-/-! # §2.2. Transverse disks before establishing connectedness -/
+/-! # §2.1. Transverse disks before establishing connectedness -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

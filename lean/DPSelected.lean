@@ -35,7 +35,7 @@ variable {T : Stage} [T2Space T.X] [CompactSpace T.X]
     {s : Fin (r+1) → sec T.L.sheaf ⊤} (P : Selected s) (b : T.A.Pure (r+2))
 
 /-- The original numerical conditions and the choice of smooth connected
-successive transverse intersections in Section 2.2. The output metric is
+successive transverse intersections in Section 2.1. The output metric is
 on the actual anticanonical bundle of the specified point blow-up. -/
 theorem del_pezzo_of_members (tr : P.Transverse b) {m : ℕ} (hm : 0 < m)
     (hp : VeryAmple (Line.power T.L m))

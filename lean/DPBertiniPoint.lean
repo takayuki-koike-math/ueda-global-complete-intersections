@@ -51,7 +51,7 @@ theorem Complete.size {s : Fin n → sec T.L.sheaf ⊤} (h : Complete s)
   exact (c.right_inv ht).symm.trans (congrArg c he)
 
 /-- The geometric information in Kuznetsov–Prokhorov, Proposition 2.2(ii),
-in the degree-one case. This predicate names an external input. -/
+in the degree-one case. DPTAll derives this condition from the polarization. -/
 def PointCondition : Prop :=
   ∃ p : T.X, (∀ x, Base T x ↔ x = p) ∧ Simple b p
 

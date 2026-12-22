@@ -1,6 +1,6 @@
 import DPHilbertDimension
 
-/-! # §2.2. The Kodaira interval for a del Pezzo polarization -/
+/-! # §2.1. The Kodaira interval for a del Pezzo polarization -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

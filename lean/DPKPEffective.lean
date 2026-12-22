@@ -1,7 +1,7 @@
 import DPKPEffectiveTrace
 import DPKPEffectiveDegree
 
-/-! # §2.2. Intersections of the two effective parts of the polarization with an auxiliary curve -/
+/-! # §2.1. Intersections of the two effective parts of the polarization with an auxiliary curve -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -1,7 +1,7 @@
 import DPKPHighBertini
 import DPConnectCut
 
-/-! # §2.2. Smooth connected divisors at every sufficiently large power -/
+/-! # §2.1. Smooth connected divisors at every sufficiently large power -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

@@ -1,7 +1,7 @@
 import DPTProductKernelAlong
 import DPHilbertVanishing
 
-/-! # §2.2. The kernel of restriction to a divisor is controlled by the ideal twist -/
+/-! # §2.1. The kernel of restriction to a divisor is controlled by the ideal twist -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

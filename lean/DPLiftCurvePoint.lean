@@ -2,7 +2,7 @@ import DPLiftCurve
 import SliceIdealLine
 import ANNS.ChapterIII.CurvePointClass
 
-/-! # §2.2. The class of a section with one simple zero -/
+/-! # §2.1. The class of a section with one simple zero -/
 
 open TopologicalSpace Filter Set CategoryTheory
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -1,7 +1,7 @@
 import DPFlagStep
 import CLPTBundleFrame
 
-/-! # §2.2. Restricting the residual sections along one member of the flag -/
+/-! # §2.1. Restricting the residual sections along one member of the flag -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

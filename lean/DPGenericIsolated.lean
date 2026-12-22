@@ -1,6 +1,6 @@
 import DPGenericDual
 
-/-! # §2.2. An isolated regular fibre has dimension zero -/
+/-! # §2.1. An isolated regular fibre has dimension zero -/
 open Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open scoped Topology Classical

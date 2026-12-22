@@ -1,7 +1,7 @@
 import DPStrictClosure
 import DPStrictDirection
 
-/-! # §2.2. The intersection of the strict transforms is the strict transform of the curve -/
+/-! # §2.1. The intersection of the strict transforms is the strict transform of the curve -/
 open TopologicalSpace Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open ANNS.Projective Atlas ProjectiveAtlas PointBlowup Tautological

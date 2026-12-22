@@ -1,7 +1,7 @@
 import DPConnectDisk
 import DPPositiveFlag
 
-/-! # §2.2. A connected intermediate member inherits the polarization -/
+/-! # §2.1. A connected intermediate member inherits the polarization -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

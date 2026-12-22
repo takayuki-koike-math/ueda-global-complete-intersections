@@ -1,6 +1,6 @@
 import DPStrictChart
 
-/-! # §2.2. The residual equations cut out the strict transforms
+/-! # §2.1. The residual equations cut out the strict transforms
 
 Take the topological closure of the inverse image away from the center.
 The calculation works both for an individual equation and for their tuple. -/

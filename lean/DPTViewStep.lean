@@ -1,7 +1,7 @@
 import DPTView
 import DPTFlagVanish
 
-/-! # §2.2. Restricting the section series and preserving generation in degree m -/
+/-! # §2.1. Restricting the section series and preserving generation in degree m -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

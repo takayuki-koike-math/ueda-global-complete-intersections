@@ -2,7 +2,7 @@ import DPStrictLift
 import ANNS.ChapterIII.SubmanifoldMaps
 import ANNS.ChapterIII.BlowupOver
 
-/-! # §2.2. Identifying the strict transform with the original curve -/
+/-! # §2.1. Identifying the strict transform with the original curve -/
 open TopologicalSpace Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open ANNS.Projective Atlas ProjectiveAtlas PointBlowup Tautological

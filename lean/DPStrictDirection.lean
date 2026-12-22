@@ -1,6 +1,6 @@
 import DPStrictChart
 
-/-! # §2.2. Only the tangent direction survives on the exceptional divisor -/
+/-! # §2.1. Only the tangent direction survives on the exceptional divisor -/
 open TopologicalSpace Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open ANNS.Projective Atlas ProjectiveAtlas PointBlowup Tautological

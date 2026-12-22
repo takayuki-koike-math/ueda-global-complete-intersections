@@ -1,6 +1,6 @@
 import DPGenericMatrix
 
-/-! # §2.2. Open projections onto successive lists of rows -/
+/-! # §2.1. Open projections onto successive lists of rows -/
 open Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
 open scoped Topology Classical

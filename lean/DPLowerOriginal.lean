@@ -1,6 +1,6 @@
 import DPLowerJacobianRank
 
-/-! # §2.2. The common zero curve is cut out by the original tuple -/
+/-! # §2.1. The common zero curve is cut out by the original tuple -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

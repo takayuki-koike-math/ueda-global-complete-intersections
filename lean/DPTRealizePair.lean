@@ -1,6 +1,6 @@
 import DPTRealizePairRegular
 
-/-! # §2.2. The third member does not belong to the degree-one span of the first two -/
+/-! # §2.1. The third member does not belong to the degree-one span of the first two -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

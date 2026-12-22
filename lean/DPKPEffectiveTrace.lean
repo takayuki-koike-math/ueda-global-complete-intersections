@@ -1,6 +1,6 @@
 import DPKPEffectiveProduct
 
-/-! # §2.2. The kernel of restriction to a high multiple of the polarization -/
+/-! # §2.1. The kernel of restriction to a high multiple of the polarization -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

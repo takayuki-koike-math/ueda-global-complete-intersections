@@ -1,7 +1,7 @@
 import DPKPCoprime
 import VolumeFrame
 
-/-! # §2.2. Compatible frames for the tensor powers of the fundamental bundle -/
+/-! # §2.1. Compatible frames for the tensor powers of the fundamental bundle -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -1,6 +1,6 @@
 import DPTSizePositive
 
-/-! # §2.2. Cancellation from the degree-one condition on successive sections -/
+/-! # §2.1. Cancellation from the degree-one condition on successive sections -/
 
 open Filter
 open scoped Classical

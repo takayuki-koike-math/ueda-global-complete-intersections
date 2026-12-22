@@ -1,6 +1,6 @@
 import DPLowerMemberCut
 
-/-! # §2.2. Constructing the flag in the original ambient manifold -/
+/-! # §2.1. Constructing the flag in the original ambient manifold -/
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII
 open ANNS.ChapterIII.ComplexGeometry ComplexTangent

@@ -1,7 +1,7 @@
 import Corollary13KP
 import DPTThreefold
 
-/-! # §2.2 and Corollary 1.3 from the polarization on a del Pezzo threefold -/
+/-! # §2.1 and Corollary 1.3 from the polarization on a del Pezzo threefold -/
 open CategoryTheory TopologicalSpace Filter
 open scoped Topology Classical ContDiff ComplexOrder
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame
@@ -36,7 +36,7 @@ open ComplexTangent
 open scoped LinearAlgebra.Projectivization
 
 /-- The smooth threefold case, starting only with the numerical
-hypotheses and ampleness in §2.2. -/
+hypotheses and ampleness in §2.1. -/
 theorem corollary_1_3_threefold (b : T.A.Pure 3) {m : ℕ} (hm : 0 < m)
     (hp : VeryAmple (Line.power T.L m))
     (he : -Line.cl (Tangent.canonical b) = 2 • Line.cl T.L)

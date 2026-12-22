@@ -1,7 +1,7 @@
 import DPTFlagChain
 import DPTFinal
 
-/-! # §2.2. The third fundamental equation on a smooth del Pezzo threefold -/
+/-! # §2.1. The third fundamental equation on a smooth del Pezzo threefold -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

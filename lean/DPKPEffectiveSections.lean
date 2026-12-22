@@ -4,7 +4,7 @@ import DPFlagLift
 import ANNS.ChapterIII.FlatLineTrivial
 import ANNS.ChapterIII.CurveSmallDegree
 
-/-! # §2.2. Global sections of an effective class and a zero of a nontrivial class -/
+/-! # §2.1. Global sections of an effective class and a zero of a nontrivial class -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

@@ -1,6 +1,6 @@
 import DPLowerSelected
 
-/-! # §2.2. Regular partial intersections from the Jacobian in the ambient space
+/-! # §2.1. Regular partial intersections from the Jacobian in the ambient space
 
 For 0 ≤ j ≤ r we impose exactly the sections s_j, …, s_r. The
 hypothesis is full rank at every common zero of this subtuple, in

@@ -1,6 +1,6 @@
 import DPHilbertPolynomial
 
-/-! # §2.2. The Euler difference from consecutive high powers -/
+/-! # §2.1. The Euler difference from consecutive high powers -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

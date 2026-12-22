@@ -1,6 +1,6 @@
 import DPTAuxRegular
 
-/-! # §2.2. The reduced auxiliary divisor on a curve and a disjoint second section -/
+/-! # §2.1. The reduced auxiliary divisor on a curve and a disjoint second section -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

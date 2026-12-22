@@ -1,6 +1,6 @@
 import DPTColon
 
-/-! # §2.2. Exact dimensions for a homogeneous equation and its ideal quotient -/
+/-! # §2.1. Exact dimensions for a homogeneous equation and its ideal quotient -/
 
 open Filter
 open scoped Classical

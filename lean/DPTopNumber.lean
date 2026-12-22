@@ -53,7 +53,7 @@ theorem degree_one
   exact_mod_cast h
 
 /-- Corollary 1.3 after choosing the smooth connected transverse
-polarization flag as in Section 2.2. The numerical hypothesis is the
+polarization flag as in Section 2.1. The numerical hypothesis is the
 top integral of the polarization on the original manifold. -/
 theorem from_top_number
     {m : ℕ} (hm : 0 < m) (hp : VeryAmple (Line.power (V (Fin.last (r+1))).L m))

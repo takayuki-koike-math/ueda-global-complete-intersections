@@ -1,6 +1,6 @@
 import DPKPEffectiveTrace
 
-/-! # §2.2. Preserving both effective summands on an auxiliary hyperplane section -/
+/-! # §2.1. Preserving both effective summands on an auxiliary hyperplane section -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

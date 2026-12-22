@@ -1,6 +1,6 @@
 import DPTSeries
 
-/-! # §2.2. The pencil argument for commuting multiplication maps -/
+/-! # §2.1. The pencil argument for commuting multiplication maps -/
 
 open scoped Classical
 

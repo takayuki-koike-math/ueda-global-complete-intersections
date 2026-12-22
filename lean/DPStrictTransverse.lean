@@ -1,7 +1,7 @@
 import DPStrictClosure
 import DPStrictDirection
 
-/-! # §2.2. Transversality in the blow-up charts
+/-! # §2.1. Transversality in the blow-up charts
 
 Compute the derivative in the distinguished chart and then pass to
 an arbitrary ambient chart and an arbitrary trivialization of the

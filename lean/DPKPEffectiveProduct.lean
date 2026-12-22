@@ -1,6 +1,6 @@
 import DPKPEffectiveSections
 
-/-! # §2.2. Nonzero sections give a nonzero product on the connected surface -/
+/-! # §2.1. Nonzero sections give a nonzero product on the connected surface -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed ANNS.ChapterIII

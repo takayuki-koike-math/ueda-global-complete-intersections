@@ -1,6 +1,6 @@
 import DPKPParts
 
-/-! # §2.2. Degree one on the last quotient of the section ring -/
+/-! # §2.1. Degree one on the last quotient of the section ring -/
 
 open CategoryTheory TopologicalSpace Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

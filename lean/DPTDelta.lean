@@ -1,6 +1,6 @@
 import DPTKernel
 
-/-! # §2.2. Changing the step in the finite differences of section dimensions -/
+/-! # §2.1. Changing the step in the finite differences of section dimensions -/
 
 open Filter
 set_option maxHeartbeats 1600000

@@ -2,7 +2,7 @@ import DPTProduct
 import DPTIdeal
 import DPTKernelRank
 
-/-! # §2.2. The graded section algebra in the chosen fibre coordinates -/
+/-! # §2.1. The graded section algebra in the chosen fibre coordinates -/
 
 open CategoryTheory TopologicalSpace Filter Set Opposite
 open ANNS.ChapterII ANNS.ChapterII.Ringed Descent Descent.Frame

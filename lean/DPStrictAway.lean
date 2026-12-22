@@ -1,5 +1,5 @@
 import DPStrict
-/-! # §2.2. The pullback off the exceptional fiber retains full rank -/
+/-! # §2.1. The pullback off the exceptional fiber retains full rank -/
 
 open TopologicalSpace Filter Set
 open ANNS.ChapterIII ANNS.ChapterIII.ComplexGeometry ComplexTangent
