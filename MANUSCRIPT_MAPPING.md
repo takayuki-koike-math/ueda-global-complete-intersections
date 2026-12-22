@@ -2,44 +2,79 @@
 
 [Overview](README.md) · [日本語の案内](FORMALIZATION_INDEX_JA.md) · [arXiv:2612.34962v1](https://arxiv.org/abs/2612.34962v1)
 
+## Numbered statements
+
+This index follows [arXiv:2612.34962v1](https://arxiv.org/abs/2612.34962v1). The two entries for Corollary 1.3 give different ways to specify the curve. [Inspect.lean](Inspect.lean) displays the full Lean types in one file. The links below go to the source of each declaration.
+
+| Paper | What to look for | Lean declaration |
+| --- | --- | --- |
+| Theorem 1.1 | Unitary flatness near the complete intersection, with codimension deduced from transversality. | [`KT3.CI.main_linearization_of_transverse`](lean/CINormalFormula.lean) |
+| Corollary 1.2 | The divisor line of a smooth hypersurface is unitary flat near the hypersurface. | [`KT3.CI.corollary_1_2`](lean/Corollary12.lean) |
+| Corollary 1.3 | The anticanonical bundle of the blow-up is semipositive for every point of the given transverse intersection curve. | [`KT3.CI.corollary_1_3_of_curve`](lean/Corollary13Curve.lean) |
+| Corollary 1.3, choice of members | The numerical hypotheses give a nonempty open dense family of tuples in the complex topology. | [`KT3.CI.corollary_1_3_complete`](lean/Corollary13Complete.lean) |
+| Example 2.1 | Blowing up a ninth point off the exceptional curves | [`KT3.CI.example_2_1`](lean/DPExample21.lean) |
+| Lemma 2.2 | The local parameter, the unit frame and both operators | [`KT3.CI.lemma_2_2`](lean/Lemma22.lean) |
+| Definition 2.3 | The largest finite order and the infinite-type alternative | [`KT3.CI.definition_2_3`](lean/CIFiniteType.lean) |
+| Lemma 2.4 | The formal corrections and the inverse of each truncation | [`KT3.CI.lemma_2_4_ambient`](lean/Lemma24Ambient.lean) |
+| Lemma 2.5 | The common scalar factor of the vector corrections | [`KT3.CI.Cover.common_factor`](lean/SliceRadialFactor.lean) |
+| Proposition 3.1 | Reduction to the hypersurface assertion in all positive codimensions | [`KT3.CI.proposition_3_1_complete`](lean/Proposition31Complete.lean) |
+| Lemma 3.2 | Regular directions and the compact slice containing the base | [`KT3.CI.compact_slices`](lean/SliceCompact.lean) |
+| Lemma 3.3 | A common convergence radius from one-variable germs | [`KT3.CI.lemma_3_3`](lean/Lemma33.lean) |
+| Proposition 4.1 | A uniform bound on the constant terms for the fixed adapted cover | [`KT3.LaurentFamily.proposition_4_1_geometric`](lean/Proposition41Geometric.lean) |
+| Lemma 4.2 | The principal and constant terms before and after correction | [`KT3.Laurent.before_correction`](lean/Lemma42.lean) · [`KT3.Laurent.after_correction`](lean/Lemma42.lean) · [`KT3.Laurent.overlap`](lean/Lemma42.lean) |
+| Lemma 4.3 | Injectivity on one-forms and both cohomology vanishings | [`KT3.CI.CLPT.lemma_4_3`](lean/CLPTIdeal.lean) |
+| Lemma 4.4 | The residue class with pairing equal to one | [`KT3.LaurentFamily.Transverse.metric_normalized_sheaf_residue`](lean/PanelNormalization.lean) |
+| Corollary 5.1 | The metric has semipositive curvature everywhere and is flat near the common zero set. | [`KT3.CI.main_semipositive`](lean/MainSemipositive.lean) |
+| Lemma 5.2 | Vanishing on the flag below the torsion order | [`KT3.CI.DP.lemma_5_2`](lean/DPFlagResults.lean) |
+| Proposition 5.3 | Global generation of the torsion power, flatness near the curve and infinite type | [`KT3.CI.DP.proposition_5_3`](lean/DPFlagResults.lean) |
+
+## Reading the comparison
+
+The statements above are entry points. A proof can call the lemmas that establish a result without calling the named wrapper. For example, the proof of Corollary 1.3 uses the induction underlying [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean). The [axiom audit](Audit.lean) checks which axioms the proofs use. To see the hypotheses of a theorem, inspect its type.
+
+- **Theorem 1.1 and Corollary 1.2.** Proposition 3.1 takes [the hypersurface assertion](lean/LinearHypersurface.lean) for a transverse defining section. [The proof in §4](lean/CLPTExtension.lean) supplies this assertion. [Corollary 1.2](lean/Corollary12.lean) specializes it to the canonical divisor section. This avoids assuming the corollary in the final theorem.
+- **Regular directions in §3.** The proof uses a [category argument](lean/SliceAtlasSard.lean) to find regular directions. The conclusion used here is open density in the complex topology. A measure-zero statement about the exceptional set is not needed.
+- **Proposition 4.1.** The [fixed-cover estimate](lean/Proposition41Geometric.lean) takes the adapted data of §2.3. The [intrinsic version](lean/Proposition41Intrinsic.lean) constructs the data. In the contradiction argument, [normalization](lean/GeneralCounter.lean), [small parameters](lean/DirectLimit.lean) and [oscillation control after adjusting phases](lean/OscillationLimit.lean) provide the limits used for [Stokes' theorem](lean/CompactStokes.lean). This part of the proof differs from the Montel subsequence argument in the paper.
+- **Cited results.** The proofs treat the particular cases needed for this paper. For example, the argument for Lemma 5.2 at exponent zero proves [vanishing for the blow-up in this setting](lean/DPModification.lean). The existence and classification of del Pezzo manifolds in all dimensions are outside the statement of Corollary 1.3.
+
 ## Main theorem
 
 The entry point is [main_linearization](lean/MainLinearization.lean). Here $M$ is the sheaf of sections of the line bundle $L$. The proof combines [Proposition 3.1](lean/Proposition31Complete.lean) with [hypersurface_assertion](lean/CLPTExtension.lean). The stronger neighborhood choice in `main_linearization_inside` specializes to the stated conclusion by taking the prescribed open set to be all of $X$.
 
 | Manuscript | Lean statement |
 | --- | --- |
-| A positive-dimensional connected submanifold of a connected compact Kähler manifold | A closed embedding of complex manifolds with $Y$ of dimension $q+1$, $r+1$ sections and ambient dimension $(q+1)+(r+1)$. [main_linearization_of_transverse](lean/V6Normal.lean) also accepts the ambient dimension independently and derives the equality. |
+| A positive-dimensional connected submanifold of a connected compact Kähler manifold | A closed embedding of complex manifolds with $Y$ of dimension $q+1$, $r+1$ sections and ambient dimension $(q+1)+(r+1)$. [main_linearization_of_transverse](lean/CINormalFormula.lean) also accepts the ambient dimension independently and derives the equality. |
 | Transverse common zero set | [IsTransverse](lean/CITransverse.lean) gives vanishing and a surjective derivative. [NoOtherZeros](lean/SliceZero.lean) gives the other inclusion. |
 | Infinite type | [Frames.OfType](lean/CIFrames.lean) uses [the same first derivative](lean/CINormalized.lean) and membership in the [stalk ideal power](lean/JetDivisionIdeal.lean) $\mathcal I_Y^{m+1}$. Each order may choose its own cover. |
 | Flat restriction and conclusion | Both restrictions use ANNS Definition 2.123. [FlatOn](lean/LinearFrameANNS.lean) applies it to the pullback of $M$ to the actual open submanifold. |
 
 The [hypersurface statement](lean/LinearHypersurface.lean) uses a transverse defining section to express infinite type. Its normal bundle and divisor line are intrinsic. The sections required in this formulation are supplied by the original complete intersection or the slice construction.
 
-[Corollary 1.2](lean/V6Hypersurface.lean) starts with the embedding and constructs the canonical section of the dual ideal line. It proves transversality and excludes further zeros. The infinite-type predicate refers to this canonical equation.
+[Corollary 1.2](lean/Corollary12.lean) starts with the embedding and constructs the canonical section of the dual ideal line. It proves transversality and excludes further zeros. The infinite-type predicate refers to this canonical equation.
 
-[The normal bundle formula](lean/V6Normal.lean) uses the differential of the defining sections along the common zero locus. Its [kernel is the tangent image](lean/V6NormalExact.lean), and the map is surjective. This gives the dimension equality and a holomorphic isomorphism of the tangent quotient with the [direct sum of the restricted lines](lean/V6NormalSum.lean).
+[The normal bundle formula](lean/CINormalFormula.lean) uses the differential of the defining sections along the common zero locus. Its [kernel is the tangent image](lean/CINormalExact.lean), and the map is surjective. This gives the dimension equality and a holomorphic isomorphism of the tangent quotient with the [direct sum of the restricted lines](lean/CINormalSum.lean).
 
 ## Example 2.1 and Definition 2.3
 
-[Example 2.1](lean/V6Surface.lean) starts with the degree-one del Pezzo surface and its given presentation as a blow-up of the plane at eight distinct points. It identifies the polarization with the anticanonical line and gives a [smooth connected anticanonical curve](lean/V6SurfaceCurve.lean). For a point on the curve outside the exceptional curves, the composite blow-up has [nine distinct centers](lean/V6SurfaceCenters.lean), and the corrected line on it is anticanonical. The del Pezzo property of the initial surface is an input, as in the example.
+[Example 2.1](lean/DPExample21.lean) starts with the degree-one del Pezzo surface and its given presentation as a blow-up of the plane at eight distinct points. It identifies the polarization with the anticanonical line and gives a [smooth connected anticanonical curve](lean/DPExampleCurve.lean). For a point on the curve outside the exceptional curves, the composite blow-up has [nine distinct centers](lean/DPExampleCenters.lean), and the corrected line on it is anticanonical. The del Pezzo property of the initial surface is an input, as in the example.
 
-[Definition 2.3](lean/V6FiniteType.lean) concerns the largest positive order attained by a system. First-order existence follows from transverse sections and flatness on the base. The proof lowers the order of a given system, so failure at the next order characterizes the maximum. The criterion on a fixed product cover uses transfer across covers. [The curve case in the introduction](lean/V6CurveClasses.lean) applies Corollary 1.2 to exclude class $\gamma$ for a smooth curve with unitary flat normal line in a compact Kähler surface.
+[Definition 2.3](lean/CIFiniteType.lean) concerns the largest positive order attained by a system. First-order existence follows from transverse sections and flatness on the base. The proof lowers the order of a given system, so failure at the next order characterizes the maximum. The criterion on a fixed product cover uses transfer across covers. [The curve case in the introduction](lean/CurveClasses.lean) applies Corollary 1.2 to exclude class $\gamma$ for a smooth curve with unitary flat normal line in a compact Kähler surface.
 
 ## Section 2.2. Local description of unitary flat line bundles
 
-[Lemma 2.2](lean/V6Lemma22.lean) fixes two neighborhoods before quantifying over the line and the sequence. The proof uses the [period quotient of ANNS III.2.138](lean/V6Picard.lean) and [Hodge theory](lean/KahlerOne.lean) to obtain a local inverse at the trivial line. This implements the local statement directly, without formalizing the Albanese pullback argument cited in the paper. The induced norm on `KahlerOne.Space` is the integral norm, and `KahlerOne.holomorphic` identifies this space with the holomorphic cotangent sections.
+[Lemma 2.2](lean/Lemma22.lean) fixes two neighborhoods before quantifying over the line and the sequence. The proof uses the [period quotient of ANNS III.2.138](lean/FlatParameterPicard.lean) and [Hodge theory](lean/KahlerOne.lean) to obtain a local inverse at the trivial line. This implements the local statement directly, without formalizing the Albanese pullback argument cited in the paper. The induced norm on `KahlerOne.Space` is the integral norm, and `KahlerOne.holomorphic` identifies this space with the holomorphic cotangent sections.
 
-[The class comparison](lean/V6FlatClass.lean) works on each given line. The phase coefficients glue in [parallel unit frames](lean/V6Parallel.lean). Both [connection and Dolbeault formulas](lean/V6Gauge.lean) are expressed on forms of every degree in those frames. In the converse direction, [arbitrary smooth coefficients](lean/V6ArbitraryFrame.lean) admit [local real logarithms](lean/V6UnitLog.lean). Hence uniqueness concerns the parameter, independently of the frame. [The zero-dimensional case](lean/V6Point.lean) has zero parameter. [Continuity of the inverse](lean/V6Small.lean) gives convergence of the whole sequence and the eventual nontriviality criterion.
+[The class comparison](lean/FlatPotentialClass.lean) works on each given line. The phase coefficients glue in [parallel unit frames](lean/FlatParallelFrames.lean). Both [connection and Dolbeault formulas](lean/FlatGaugeOperators.lean) are expressed on forms of every degree in those frames. In the converse direction, [arbitrary smooth coefficients](lean/FlatArbitraryFrame.lean) admit [local real logarithms](lean/FlatUnitLog.lean). Hence uniqueness concerns the parameter, independently of the frame. [The zero-dimensional case](lean/FlatParameterPoint.lean) has zero parameter. [Continuity of the inverse](lean/FlatSmallParameters.lean) gives convergence of the whole sequence and the eventual nontriviality criterion.
 
 ## Section 2.4. The Ueda class of a type system
 
-For $\mu=m+1$, the [leading coefficient](lean/V6UedaTerm.lean) of $t_{jk}w_k-w_j$ at degree $\mu+1$ satisfies the [twisted cocycle identity](lean/V6UedaClass.lean). The [conormal frame](lean/V6Conormal.lean) comes from the differential on the tangent quotient. In this frame the usual Čech definition gives [the Ueda class](lean/V6Ueda.lean) of the given system in $H^1(Y,N_{Y/X}^{-\mu})$ via the ANNS comparison map.
+For $\mu=m+1$, the [leading coefficient](lean/UedaLeadingTerm.lean) of $t_{jk}w_k-w_j$ at degree $\mu+1$ satisfies the [twisted cocycle identity](lean/UedaCocycleClass.lean). The [conormal frame](lean/UedaConormalFrame.lean) comes from the differential on the tangent quotient. In this frame the usual Čech definition gives [the Ueda class](lean/HypersurfaceUedaClass.lean) of the given system in $H^1(Y,N_{Y/X}^{-\mu})$ via the ANNS comparison map.
 
-The [normalized inverse powers](lean/V6InverseClass.lean) $1/(\mu w_j^\mu)$ give the negative of this class. This fixes the sign in $t_{jk}^{-\mu}F_k-F_j=f_{jk,\mu+1}$. The class vanishes exactly when the [single correction](lean/V6UedaStep.lean) $w_j=u_j+F_j u_j^{\mu+1}$ can raise the order by one and glue the inverse powers through the constant term. This comparison concerns the chosen system. It does not assert independence under arbitrary changes of system.
+The [normalized inverse powers](lean/UedaInverseClass.lean) $1/(\mu w_j^\mu)$ give the negative of this class. This fixes the sign in $t_{jk}^{-\mu}F_k-F_j=f_{jk,\mu+1}$. The class vanishes exactly when the [single correction](lean/UedaSingleCorrection.lean) $w_j=u_j+F_j u_j^{\mu+1}$ can raise the order by one and glue the inverse powers through the constant term. This comparison concerns the chosen system. It does not assert independence under arbitrary changes of system.
 
 ## Section 5
 
-[The transformed flag](lean/V6Flag.lean) has the multiplication and restriction short exact sequence for every integer exponent. For positive powers these maps agree with the ones used for the induction.
+[The transformed flag](lean/DPFlagSequence.lean) has the multiplication and restriction short exact sequence for every integer exponent. For positive powers these maps agree with the ones used for the induction.
 
 | Manuscript | Formal statement and proof |
 | --- | --- |
@@ -127,8 +162,8 @@ The [product-coordinate statement](lean/Lemma24Ideal.lean) treats any finite pos
 | Lemma 3.2, regular directions | [The equations](lean/SliceLocus.lean) are independent of a local frame. Along the base [their differential is onto](lean/SliceLocusRank.lean). Off the base [the ratio map](lean/SliceLocusRegular.lean) identifies exceptional directions with critical values. [Analytic Sard](lean/SliceAtlasSard.lean) and [the chart reduction](lean/SliceLocusSard.lean) prove meagreness of those values. This suffices for density. No measure-zero conclusion is used. [Compact incidence](lean/SliceLocusOpen.lean) gives openness. |
 | Lemma 3.2, geometry | [The connected component](lean/SliceLocusBranch.lean) through $Y$ has an [induced atlas](lean/SliceAtlasBranch.lean) and [Kähler metric](lean/SliceAtlasMetric.lean). [Transverse disks](lean/SliceTransverse.lean) show that the first section vanishes simply. [Ideal frames](lean/SliceIdealLine.lean) identify the divisor line, and [LinesOn](lean/SliceNormal.lean) gives isomorphisms of the associated sheaves, including the intrinsic tangent quotient on $Y$. |
 | Products and types | [Disk coordinates](lean/SliceLocusProductsCover.lean) keep the original base coordinate. The radius is divided by $\|(1,v)\|$. The [common margin](lean/SliceLocusProducts.lean) uses [CompactWidths](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/blob/93f9337745c16a3e8a3b735a3163d0e5160443fc/LeanProjects/UedaTypeLinearization/UedaTypeLinearization/LocalExtension/CompactWidths.lean). [SliceInfinite](lean/SliceInfinite.lean) restricts first jets and ideal powers along the factorization at every order. |
-| The inverse series | [The common factor](lean/SliceRadialFactor.lean) follows from vanishing of the obstruction to preserving each linear relation. [OnSlice](lean/SliceSolutions.lean) uses the actual local inverse of each truncation. The [identification theorem](lean/SliceIdentification.lean) characterizes every solution of the rank-one equations on these products. Degree $d+2$ corresponds to entry $d$. |
-| Lemma 3.3 | [lemma_3_3](lean/V6Baire.lean) takes the common factor and convergent one-variable germs directly. [Cauchy recovery](lean/SliceGrowth.lean) bounds coefficients on compact subsets for each direction. [Baire and homogeneity](lean/SliceRadialBaire.lean) give a bound independent of the direction. [Normal convergence](lean/SliceConvergence.lean) holds for both the common factor and the vector series over the closures of the inner cover. |
+| Lemma 2.5 and the inverse series | [The common factor](lean/SliceRadialFactor.lean) follows from vanishing of the obstruction to preserving each linear relation. [OnSlice](lean/SliceSolutions.lean) uses the actual local inverse of each truncation. The [identification theorem](lean/SliceIdentification.lean) characterizes every solution of the rank-one equations on these products. Degree $d+2$ corresponds to entry $d$. |
+| Lemma 3.3 | [lemma_3_3](lean/Lemma33.lean) takes the common factor and convergent one-variable germs directly. [Cauchy recovery](lean/SliceGrowth.lean) bounds coefficients on compact subsets for each direction. [Baire and homogeneity](lean/SliceRadialBaire.lean) give a bound independent of the direction. [Normal convergence](lean/SliceConvergence.lean) holds for both the common factor and the vector series over the closures of the inner cover. |
 
 ### Proposition 3.1 and its inputs
 
@@ -153,7 +188,7 @@ The [non-torsion theorem](lean/Section3Linearization.lean) assumes the hypersurf
 
 ## Applying the estimate in §§4.1 and 4.3
 
-In §4.1 the [difference of principal parts](lean/V6PrincipalGamma.lean) extends holomorphically on overlaps by hypothesis. Its restriction gives the obstruction. For a nontrivial unitary flat line, [solve_estimate](lean/V6PrincipalEstimate.lean) uses vanishing of this class and the bound of Proposition 4.1 to obtain the unique correction on each patch with norm at most $CM$ for a circle bound $M$.
+In §4.1 the [difference of principal parts](lean/PrincipalCorrectionGamma.lean) extends holomorphically on overlaps by hypothesis. Its restriction gives the obstruction. For a nontrivial unitary flat line, [solve_estimate](lean/PrincipalCorrectionEstimate.lean) uses vanishing of this class and the bound of Proposition 4.1 to obtain the unique correction on each patch with norm at most $CM$ for a circle bound $M$.
 
 [Section41Fixed](lean/Section41Fixed.lean) works on a given cover. [Section41Intrinsic](lean/Section41Intrinsic.lean) chooses the cover, the ambient transitions, the constants $C,\rho$ and a radius $r>0$ for the inverse series. All these choices precede the quantifier over the coefficients.
 
@@ -171,7 +206,7 @@ The hypothesis `FiniteSystem` in [CorrectionStages](lean/CorrectionStages.lean) 
 
 ## Reading Proposition 4.1
 
-In §4.2, Step 1, [green_4_1](lean/V6Green.lean) uses Lemma 4.3 for injectivity at zero. On a common parameter neighborhood the same inverse on smooth forms agrees with the Sobolev inverses at every order. [Smooth dependence](lean/V6GreenDependence.lean) is expressed in the operator norm from $H^k$ to $H^{k+2}$ for each $k\ge 0$.
+In §4.2, Step 1, [green_4_1](lean/TwistedGreen.lean) uses Lemma 4.3 for injectivity at zero. On a common parameter neighborhood the same inverse on smooth forms agrees with the Sobolev inverses at every order. [Smooth dependence](lean/TwistedGreenDependence.lean) is expressed in the operator norm from $H^k$ to $H^{k+2}$ for each $k\ge 0$.
 
 For the construction from a closed embedding, start at [`KT3.LaurentFamily.proposition_4_1_intrinsic`](lean/Proposition41Intrinsic.lean). This theorem uses [`coordinates_2_3`](lean/Coordinates23.lean) to select the local data. [`BundleEstimate`](lean/Proposition41Bundles.lean) spells out the quantifiers over coefficient lines and sections. The variant `proposition_4_1_within` puts all the closed products inside any prescribed open neighborhood of the hypersurface.
 
@@ -191,7 +226,9 @@ For a cover fixed as in the proposition, use [`KT3.LaurentFamily.proposition_4_1
 | Meromorphic input | A [datum](lean/ProductInput.lean) specifies the flat cocycle, the pole cap, the local sections and their holomorphic numerators. [Normal division](lean/LaurentDivideNormal.lean) computes each coefficient. [ProductNumerator](lean/ProductNumerator.lean) transfers the order-one condition to the truncation. |
 | Common radii | [ProductDisc](lean/ProductDisc.lean) restricts the overlap estimate to a normal line. [ProductExtension](lean/ProductExtension.lean) and [agreement](lean/ProductExtensionAgreement.lean) supply the changes near compact mixed regions. [CompactDiscs](lean/CompactDiscs.lean) chooses the radii by compactness. |
 | Family construction | [ProductFamily](lean/ProductFamily.lean) constructs a single family indexed by all data. [ProductSections](lean/ProductSections.lean) identifies its sections with the input numerators. [ProductEstimate](lean/ProductEstimate.lean) also exposes the estimate for an independently supplied family. |
-| Lemma 4.3 | [ProductCotangent](lean/ProductCotangent.lean) differentiates the axis inclusion and derives the change of one-form coefficients from fiber formulas. [Lemma43](lean/Lemma43.lean) uses restriction of one-forms. |
+| Lemma 4.2 | [The Laurent formulas](lean/Lemma42.lean) describe the known polynomial, the next correction and the first-order error on overlaps. |
+| Lemma 4.3 | [Restriction and vanishing](lean/CLPTIdeal.lean) proves injectivity on holomorphic one-forms and the two cohomology vanishings. [ProductCotangent](lean/ProductCotangent.lean) computes the restriction in coordinates. |
+| Lemma 4.4 | [The normalized residue pairing](lean/PanelNormalization.lean) equals one for every representative of the residue class. The separate trace version uses the normal differential first. |
 | Step 1 | [SobolevForms](lean/SobolevForms.lean) constructs the continuous linear equivalence in both directions. [The fiber metric](lean/SobolevMatchMetric.lean) and [its integral](lean/SobolevMatchFrames.lean) come from the Hodge matrices. [SobolevFormsOperators](lean/SobolevFormsOperators.lean) uses local tests and support preservation to obtain the adjoint formulas. |
 | Step 2 | [DivisorGerm](lean/DivisorGerm.lean) combines [common transition neighborhoods](lean/CommonTransitions.lean), [holomorphic difference quotients](lean/AmbientQuotient.lean) and [prescribed transverse coordinates](lean/IdealSubmersion.lean). [BandSupply](lean/BandSupply.lean) constructs the common tube atlas. |
 | Step 3 | [AxisFormLimits](lean/AxisFormLimits.lean) and [AxisEstimate](lean/AxisEstimate.lean) feed the integral limits into the Stokes contradiction. |
@@ -233,7 +270,7 @@ The choice theorem establishes existence. The fixed-cover result retains the ori
 - [ProjectionMixed](lean/ProjectionMixed.lean) constructs the real-linear connection form by pullback and cutoff and proves its restriction at the zero section. [ProjectedFamily](lean/ProjectedFamily.lean) constructs parallel frames on a common ball. [StepTwoWeights](lean/StepTwoWeights.lean) supplies a partition and local balls for small tubes.
 - [PoleTwistedNumerator](lean/PoleTwistedNumerator.lean) and [PoleNumeratorDegree](lean/PoleNumeratorDegree.lean) derive the covariant equation and full holomorphic degree of the actual local numerator. [RotatedParallel](lean/RotatedParallel.lean) uses the normalized Laurent coefficients.
 - [PointedFrames](lean/PointedFrames.lean) propagates an initial phase match across a connected overlap. [RegularizedGluing](lean/RegularizedGluing.lean) extends the derivative comparison by density. [RegularizedCutoff](lean/RegularizedCutoff.lean) constructs tests preserving the boundary germ of the primitive and the germ of its regularized derivative throughout the closed tube.
-- [RotatedSequence](lean/RotatedSequence.lean) uses the same subsequence and twisted representatives as the analytic argument. [ParallelPatchLimits](lean/ParallelPatchLimits.lean) and [ParallelFamily](lean/ParallelFamily.lean) prove local convergence results.
+- [RotatedSequence](lean/RotatedSequence.lean) tracks the phase changes of the twisted representatives. [ParallelPatchLimits](lean/ParallelPatchLimits.lean) and [ParallelFamily](lean/ParallelFamily.lean) prove local convergence results.
 - [ScalarDegreeSign](lean/ScalarDegreeSign.lean) tracks the sign of the degree-one comparison. [LinearTurns](lean/LinearTurns.lean) extends real potentials from a basis. [PhaseAlignment](lean/PhaseAlignment.lean) normalizes the sequence over a connected cover. [AxisFrames](lean/AxisFrames.lean) proves overlap agreement from the differential equation on connected slices.
 - [OpenWindows](lean/OpenWindows.lean) constructs the compact sets used for the estimates from open charts and transverse coordinates. [PoleCompactLimit](lean/PoleCompactLimit.lean) obtains uniform convergence of numerators from point evaluations. [NativeAxis](lean/NativeAxis.lean) applies this to the ANNS form topology.
 - [AxisFormLimits](lean/AxisFormLimits.lean) treats the boundary primitive away from the pole and the regularized derivative on the closed tube. [BoundaryLimit](lean/BoundaryLimit.lean) and [BulkLimit](lean/BulkLimit.lean) pass from these local estimates to the two integrals at fixed radius.

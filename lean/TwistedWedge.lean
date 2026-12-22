@@ -28,7 +28,7 @@ set_option synthInstance.maxHeartbeats 240000
 variable {X : Type} [TopologicalSpace X] {A : Atlas X} {n r q : ℕ}
     {B : HolBundle.Object A r} {V : Type} [AddCommGroup V] [Module ℂ V]
 
-/-- In the notation of v5, the forms are the conjugates of the lifted
+/-- In the notation of the paper, the forms are the conjugates of the lifted
 holomorphic one-forms, in the displays of the dual bundle. -/
 structure AntiParameter (B : HolBundle.Object A r) (V : Type) [AddCommGroup V] [Module ℂ V] where
   form : V → (dualPresentation B).BaseForm ⊤

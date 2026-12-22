@@ -2,35 +2,52 @@
 
 [英語の概要](README.md)　[原稿と Lean の対応表](MANUSCRIPT_MAPPING.md)　[検査対象](Audit.lean)　[arXiv:2612.34962v1](https://arxiv.org/abs/2612.34962v1)
 
+## 番号から証明を探す
+
+[arXiv 版の番号別一覧](MANUSCRIPT_MAPPING.md#numbered-statements) からすべての定理・系・命題・補題と定義・例のソースに移れます。[Inspect.lean](Inspect.lean) は対応する宣言の型をまとめて表示します。
+
+| 原稿 | 読み始めるファイル |
+| --- | --- |
+| 定理1.1、系1.2 | [余次元を横断性から導く主定理](lean/CINormalFormula.lean) と [超曲面の標準切断を使う系](lean/Corollary12.lean) |
+| 系1.3 | [与えた横断的な交叉曲線](lean/Corollary13Curve.lean) と [一般の元の選択を含む定式化](lean/Corollary13Complete.lean)。後者の開稠密性は複素位相に関するものです。 |
+| §2 | [例2.1](lean/DPExample21.lean)・[補題2.2](lean/Lemma22.lean)・[定義2.3](lean/CIFiniteType.lean)・[補題2.4](lean/Lemma24Ambient.lean)・[補題2.5](lean/SliceRadialFactor.lean) |
+| §3 | [命題3.1](lean/Proposition31Complete.lean)・[補題3.2](lean/SliceCompact.lean)・[補題3.3](lean/Lemma33.lean) |
+| §4 | [命題4.1](lean/Proposition41Geometric.lean)・[補題4.2](lean/Lemma42.lean)・[補題4.3](lean/CLPTIdeal.lean)・[補題4.4](lean/PanelNormalization.lean) |
+| §5 | [系5.1](lean/MainSemipositive.lean)・[補題5.2と命題5.3](lean/DPFlagResults.lean) |
+
+命題3.1の入力は、任意の横断的な定義切断を用いた[超曲面版](lean/LinearHypersurface.lean)です。[§4の証明](lean/CLPTExtension.lean)でこの入力を用意するため、主定理に超曲面版を仮定として残していません。系1.2ではこれを標準切断に適用します。
+
+原稿の手順と異なる箇所もあります。§3の正則方向の存在には Baire のカテゴリーの議論を用います。命題4.1の反証法では、Montel の定理で部分列を取る箇所を、[正規化](lean/GeneralCounter.lean) と [小さいパラメータの評価](lean/DirectLimit.lean)、[位相を合わせた後の振動の評価](lean/OscillationLimit.lean) で処理し、[Stokes の矛盾](lean/CompactStokes.lean) につなげます。
+
 ## 主定理
 
-[main_linearization](lean/MainLinearization.lean) は同じ直線束の大域切断の共通零点集合 $Y$ を扱います。[IsTransverse](lean/CITransverse.lean) が $Y$ 上での消滅と微分の全射性を、[NoOtherZeros](lean/SliceZero.lean) が逆の包含を表します。$Y$ の次元を $q+1$、切断の本数を $r+1$ とし、[main_linearization_of_transverse](lean/V6Normal.lean) では $X$ の次元を独立に与えます。[横断性から余次元を導き](lean/V6NormalDimension.lean)、切断の微分の[核と像](lean/V6NormalExact.lean)を計算して、接束の商である法束を制限線束の直和と正則に同定します。
+[main_linearization](lean/MainLinearization.lean) は同じ直線束の大域切断の共通零点集合 $Y$ を扱います。[IsTransverse](lean/CITransverse.lean) が $Y$ 上での消滅と微分の全射性を、[NoOtherZeros](lean/SliceZero.lean) が逆の包含を表します。$Y$ の次元を $q+1$、切断の本数を $r+1$ とし、[main_linearization_of_transverse](lean/CINormalFormula.lean) では $X$ の次元を独立に与えます。[横断性から余次元を導き](lean/CINormalDimension.lean)、切断の微分の[核と像](lean/CINormalExact.lean)を計算して、接束の商である法束を制限線束の直和と正則に同定します。
 
 各次数で異なる被覆を許す [InfiniteType](lean/CIFrames.lean) と $L|_Y$ のユニタリ平坦性から、ある開近傍 $V$ 上で $L|_V$ がユニタリ平坦になることを [ANNS 定義2.123](lean/LinearFrameANNS.lean) の意味で証明します。指定された開近傍の中に $V$ を取る版が `main_linearization_inside` です。命題3.1に渡す [超曲面版](lean/LinearHypersurface.lean) は無限型を記述するために横断的な定義切断を使います。スライスへの適用時には証明内でこの切断を用意します。
 
-**系1.2**　[corollary_1_2](lean/V6Hypersurface.lean) は閉埋め込みから因子束の標準切断を構成し、共通零点の一致と横断性を証明します。無限型をこの切断で記述できるので、定義切断を別に与える必要はありません。
+**系1.2**　[corollary_1_2](lean/Corollary12.lean) は閉埋め込みから因子束の標準切断を構成し、共通零点の一致と横断性を証明します。無限型をこの切断で記述できるので、定義切断を別に与える必要はありません。
 
 ## 例2.1と定義2.3
 
-[例2.1](lean/V6Surface.lean) では、原稿のとおり、平面の相異なる8点をブローアップした次数1の del Pezzo 曲面を出発点とします。偏極が反標準束であることと、[滑らかで連結な反標準曲線](lean/V6SurfaceCurve.lean) の存在を示します。曲線上の点 $q$ が8本の例外曲線の外にあるとき、さらに $q$ をブローアップした曲面は [平面の相異なる9点のブローアップ](lean/V6SurfaceCenters.lean) であり、補正後の線束は反標準束です。当初の曲面が del Pezzo であることは仮定に含めています。
+[例2.1](lean/DPExample21.lean) では、原稿のとおり、平面の相異なる8点をブローアップした次数1の del Pezzo 曲面を出発点とします。偏極が反標準束であることと、[滑らかで連結な反標準曲線](lean/DPExampleCurve.lean) の存在を示します。曲線上の点 $q$ が8本の例外曲線の外にあるとき、さらに $q$ をブローアップした曲面は [平面の相異なる9点のブローアップ](lean/DPExampleCenters.lean) であり、補正後の線束は反標準束です。当初の曲面が del Pezzo であることは仮定に含めています。
 
-[定義2.3](lean/V6FiniteType.lean) では、横断性と制限線束の平坦性から1次の系を作ります。ある次数の系はより低い次数でも使えるので、有限型のときは系が存在する最大の正整数が一意に決まります。次の次数の系が存在しないという条件は、被覆間の移送により固定した積座標でも判定できます。[序論の曲線の場合](lean/V6CurveClasses.lean) には、コンパクト Kähler 曲面内で法束がユニタリ平坦な滑らかな曲線について、系1.2からクラス $\gamma$ が生じないことを導きます。
+[定義2.3](lean/CIFiniteType.lean) では、横断性と制限線束の平坦性から1次の系を作ります。ある次数の系はより低い次数でも使えるので、有限型のときは系が存在する最大の正整数が一意に決まります。次の次数の系が存在しないという条件は、被覆間の移送により固定した積座標でも判定できます。[序論の曲線の場合](lean/CurveClasses.lean) には、コンパクト Kähler 曲面内で法束がユニタリ平坦な滑らかな曲線について、系1.2からクラス $\gamma$ が生じないことを導きます。
 
 ## §2.2　ユニタリ平坦線束の局所表示
 
-[補題2.2](lean/V6Lemma22.lean) は自明束と正則1形式の零点の近傍を先に固定します。原稿が引用する Albanese 写像による引き戻しの箇所には、[ANNS III.2.138 の周期格子による商](lean/V6Picard.lean)と [Hodge 同型](lean/KahlerOne.lean)を用いました。正則1形式は固定計量の積分ノルムを持つ `KahlerOne.Space` で表し、`holomorphic` で正則余接切断と同定します。
+[補題2.2](lean/Lemma22.lean) は自明束と正則1形式の零点の近傍を先に固定します。原稿が引用する Albanese 写像による引き戻しの箇所には、[ANNS III.2.138 の周期格子による商](lean/FlatParameterPicard.lean)と [Hodge 同型](lean/KahlerOne.lean)を用いました。正則1形式は固定計量の積分ノルムを持つ `KahlerOne.Space` で表し、`holomorphic` で正則余接切断と同定します。
 
-[与えた線束上の局所枠](lean/V6FlatClass.lean)の係数が重なりで整合し、[遷移関数が局所定数で絶対値1](lean/V6Parallel.lean) であることを確かめます。[同一の単位枠での接続と Dolbeault 作用素の式](lean/V6Gauge.lean)は任意次数の形式に対する局所表示です。[任意の滑らかな単位枠から逆にポテンシャルを取る](lean/V6ArbitraryFrame.lean)ことで、枠を変えても小さい正則1形式が一意であることを示します。[逆写像の連続性](lean/V6Small.lean)から列全体の $L^2$ 収束と、十分大きい添字での非自明性の判定が従います。[零次元](lean/V6Point.lean)も含みます。
+[与えた線束上の局所枠](lean/FlatPotentialClass.lean)の係数が重なりで整合し、[遷移関数が局所定数で絶対値1](lean/FlatParallelFrames.lean) であることを確かめます。[同一の単位枠での接続と Dolbeault 作用素の式](lean/FlatGaugeOperators.lean)は任意次数の形式に対する局所表示です。[任意の滑らかな単位枠から逆にポテンシャルを取る](lean/FlatArbitraryFrame.lean)ことで、枠を変えても小さい正則1形式が一意であることを示します。[逆写像の連続性](lean/FlatSmallParameters.lean)から列全体の $L^2$ 収束と、十分大きい添字での非自明性の判定が従います。[零次元](lean/FlatParameterPoint.lean)も含みます。
 
 ## §2.4　Ueda 類と一段の補正
 
-$\mu=m+1$ と書きます。$t_{jk}w_k-w_j$ の $\mu+1$ 次の[係数](lean/V6UedaTerm.lean) から[コサイクル条件](lean/V6UedaClass.lean) を導きます。接束の商から得た[余法枠](lean/V6Conormal.lean) で $f_{jk,\mu+1}(dw_j|_Y)^{\otimes\mu}$ を表し、ANNS の Čech 比較写像により、与えた系の [Ueda 類](lean/V6Ueda.lean) を $H^1(Y,N_{Y/X}^{-\mu})$ に定めます。
+$\mu=m+1$ と書きます。$t_{jk}w_k-w_j$ の $\mu+1$ 次の[係数](lean/UedaLeadingTerm.lean) から[コサイクル条件](lean/UedaCocycleClass.lean) を導きます。接束の商から得た[余法枠](lean/UedaConormalFrame.lean) で $f_{jk,\mu+1}(dw_j|_Y)^{\otimes\mu}$ を表し、ANNS の Čech 比較写像により、与えた系の [Ueda 類](lean/HypersurfaceUedaClass.lean) を $H^1(Y,N_{Y/X}^{-\mu})$ に定めます。
 
-$1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/V6InverseClass.lean) です。したがって補正方程式の符号は $t_{jk}^{-\mu}F_k-F_j=f_{jk,\mu+1}$ となります。類の消滅は、$w_j=u_j+F_j u_j^{\mu+1}$ という[一段の補正](lean/V6UedaStep.lean) によって型を一つ上げ、逆冪を定数項まで貼り合わせられることと同値です。比較の対象は与えた系であり、任意の系の取り替えに対する不変性はこの定理には含めていません。
+$1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/UedaInverseClass.lean) です。したがって補正方程式の符号は $t_{jk}^{-\mu}F_k-F_j=f_{jk,\mu+1}$ となります。類の消滅は、$w_j=u_j+F_j u_j^{\mu+1}$ という[一段の補正](lean/UedaSingleCorrection.lean) によって型を一つ上げ、逆冪を定数項まで貼り合わせられることと同値です。比較の対象は与えた系であり、任意の系の取り替えに対する不変性はこの定理には含めていません。
 
 ## §5　半正値性と del Pezzo 多様体への応用
 
-[狭義変換の旗](lean/V6Flag.lean) の各段で、乗法と制限からなる短完全列を任意の整数冪について構成します。正の冪では帰納法で用いる写像と一致します。
+[狭義変換の旗](lean/DPFlagSequence.lean) の各段で、乗法と制限からなる短完全列を任意の整数冪について構成します。正の冪では帰納法で用いる写像と一致します。
 
 **系5.1**　[main_semipositive](lean/MainSemipositive.lean) は主定理と同じ仮定から、元の可逆層を表す正則線束と滑らかな Hermitian 計量を構成する。[曲率の条件](lean/SemiFromFlat.lean) は、各点で Chern 曲率行列が半正値であり、共通零集合の開近傍ではゼロになるというもの。線束の表示をあらかじめ指定する場合は同じファイルの `semipositive_in` を使う。
 
@@ -93,8 +110,8 @@ $1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/V6InverseClass
 
 1. [補題3.2](lean/SliceCompact.lean) では、局所枠によらない方程式で $\widehat S_v$ を定め、$Y$ を含む連結成分を取ります。全方向で $Y$ に沿う正則性が成り立ちます。外側での例外方向は比写像の臨界値です。[臨界値集合が第一類であること](lean/SliceLocusSard.lean) とコンパクト性から、正則方向全体が開稠密になります。測度零はこの証明では扱いません。
 2. [横断円板](lean/SliceDisk.lean) 上で切断の値は $t(1,v)$ です。第一成分の単純零点性と大域的な共通零点の仮定から、[因子と法束の同型](lean/SliceNormal.lean) を得ます。[引き戻した計量](lean/SliceAtlasMetric.lean) は Kähler で、さらに $Y$ に制限した計量も一致します。
-3. [無限型の移送](lean/SliceInfinite.lean) では、切断の一次微分と重なりの誤差が属するイデアルの冪を引き戻します。[共通因子](lean/SliceRadialFactor.lean) から、補題2.4の各有限打ち切りの逆関数もスライスを保ちます。[元の基底座標を保つ積被覆](lean/SliceLocusProductsCover.lean) で、[一変数の逆変換の係数](lean/SliceIdentification.lean) が $F^1_{j,\mu}(z;(1,v))$ と一致します。
-4. [補題3.3](lean/V6Baire.lean) では共通因子をもつ級数について、方向ごとに正則な和の芽があれば、各方向の収束半径が異なっても、全方向で共通の指数評価と[正規収束](lean/SliceConvergence.lean) が得られます。結論は内側の被覆の閉包上で一様です。
+3. [無限型の移送](lean/SliceInfinite.lean) では、切断の一次微分と重なりの誤差が属するイデアルの冪を引き戻します。[補題2.5の共通因子](lean/SliceRadialFactor.lean) により、補題2.4の各有限打ち切りの逆関数もスライスを保ちます。[元の基底座標を保つ積被覆](lean/SliceLocusProductsCover.lean) で、[一変数の逆変換の係数](lean/SliceIdentification.lean) が $F^1_{j,\mu}(z;(1,v))$ と一致します。
+4. [補題3.3](lean/Lemma33.lean) では共通因子をもつ級数について、方向ごとに正則な和の芽があれば、各方向の収束半径が異なっても、全方向で共通の指数評価と[正規収束](lean/SliceConvergence.lean) が得られます。結論は内側の被覆の閉包上で一様です。
 
 ### 命題3.1 の線形化
 
@@ -119,7 +136,7 @@ $1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/V6InverseClass
 
 ## 命題4.1を各次数に適用する
 
-§4.1 の[主部の差](lean/V6PrincipalGamma.lean) は重なりで正則に延長できると仮定し、その制限から障害類を構成します。非自明なユニタリ平坦線束では、この類の消滅と命題4.1の評価から[各開集合上の補正の一意性と上界](lean/V6PrincipalEstimate.lean) が従います。円周上で主部が $M$ 以下なら、補正は $CM$ 以下です。
+§4.1 の[主部の差](lean/PrincipalCorrectionGamma.lean) は重なりで正則に延長できると仮定し、その制限から障害類を構成します。非自明なユニタリ平坦線束では、この類の消滅と命題4.1の評価から[各開集合上の補正の一意性と上界](lean/PrincipalCorrectionEstimate.lean) が従います。円周上で主部が $M$ 以下なら、補正は $CM$ 以下です。
 
 [section_4_1_intrinsic](lean/Section41Intrinsic.lean) が §4.1 と §4.3 の接続点です。被覆と遷移関数を選び、命題4.1 の定数 $C,\rho$ と補正級数の収束半径 $r>0$ を固定してから、係数族を与えます。すでに被覆がある場合は [section_4_1_fixed](lean/Section41Fixed.lean) が使えます。
 
@@ -130,7 +147,7 @@ $1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/V6InverseClass
 
 ## 命題4.1の仮定と結論
 
-§4.2 Step 1 の [Green 作用素](lean/V6Green.lean) は補題4.3から零点での単射性を得て構成します。全次数に共通の近傍で滑らかな形式上の同一の逆作用素が各 Sobolev 逆作用素に一致し、各 $k\ge 0$ で $H^k$ から $H^{k+2}$ への[作用素ノルムで実 $C^\infty$ に依存](lean/V6GreenDependence.lean) します。
+§4.2 Step 1 の [Green 作用素](lean/TwistedGreen.lean) は補題4.3から零点での単射性を得て構成します。全次数に共通の近傍で滑らかな形式上の同一の逆作用素が各 Sobolev 逆作用素に一致し、各 $k\ge 0$ で $H^k$ から $H^{k+2}$ への[作用素ノルムで実 $C^\infty$ に依存](lean/TwistedGreenDependence.lean) します。
 
 [proposition_4_1_intrinsic](lean/Proposition41Intrinsic.lean) は、正の次元の連結な滑らかな超曲面の閉埋め込み、連結コンパクトな周囲の多様体の Kähler 計量、法束のユニタリ平坦性、正のテンソル冪の非延長条件から始めます。§2.3 の局所データを選び、この被覆で命題4.1の評価を証明します。定数を選ぶ順序は [BundleEstimate](lean/Proposition41Bundles.lean) で確認できます。
 

@@ -3,7 +3,7 @@ import LaurentUpdate
 import LogCoeff
 import Mathlib.Tactic.FieldSimp
 
-/-! # The coefficients of the inverse negative power, v5 (4.4) and (4.5)
+/-! # The coefficients of the inverse negative power in Lemma 4.2
 
 Write w = ξ S(ξ), S=1+A. For the formal inverse u(w), the quotient w/u
 is S(u(w)). We calculate the ordinary series w^m/(m u(w)^m) and then

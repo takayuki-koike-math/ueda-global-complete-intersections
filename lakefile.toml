@@ -1,0 +1,18 @@
+name = "GlobalCompleteIntersections"
+version = "0.1.0"
+defaultTargets = ["PaperImports"]
+
+# Resolve both libraries against the same ANNS and mathlib revisions.
+[[require]]
+name = "UedaTypeLinearization"
+git = "https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves.git"
+rev = "93f9337745c16a3e8a3b735a3163d0e5160443fc"
+subDir = "LeanProjects/UedaTypeLinearization"
+
+[[require]]
+name = "anns"
+git = "https://github.com/takayuki-koike-math/anns-lean.git"
+rev = "db020a5a968b6ebe8f1978a375ecc6f6dd8630af"
+
+[[lean_lib]]
+name = "PaperImports"

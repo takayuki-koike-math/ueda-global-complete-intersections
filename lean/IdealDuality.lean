@@ -2,7 +2,7 @@ import VanishingIdeal
 import IdealRank
 import CanonicalDual
 
-/-! # Both vanishings in v5, Lemma 4.3. -/
+/-! # Both vanishings in Lemma 4.3. -/
 open CategoryTheory TopologicalSpace Filter
 open scoped Topology Classical
 open ANNS.ChapterIII ANNS.ChapterIII.UedaEstimate ANNS.ChapterIII.UedaEstimate.Cech
