@@ -166,6 +166,7 @@ import Coordinates23
 import Corollary13
 import Corollary13Curve
 import Corollary13General
+import Corollary13KP
 import Corollary13Projective
 import Corollary13Selection
 import CorrectionAmbient
@@ -289,6 +290,74 @@ import DPHilbertPolynomial
 import DPHilbertSections
 import DPHilbertVanishing
 import DPHodge
+import DPKPBalance
+import DPKPBase
+import DPKPCancellation
+import DPKPCartierClass
+import DPKPCommon
+import DPKPCoprime
+import DPKPCoprimeFrame
+import DPKPCoprimeGlue
+import DPKPCoprimeLocal
+import DPKPCurveDifference
+import DPKPCut
+import DPKPCutKernel
+import DPKPCutRank
+import DPKPCutRestrict
+import DPKPDifference
+import DPKPDomain
+import DPKPEffective
+import DPKPEffectiveDegree
+import DPKPEffectiveProduct
+import DPKPEffectiveRestrict
+import DPKPEffectiveSections
+import DPKPEffectiveTrace
+import DPKPElliptic
+import DPKPEllipticIdeal
+import DPKPEllipticMass
+import DPKPEllipticParameter
+import DPKPEllipticRank
+import DPKPEulerCut
+import DPKPExcess
+import DPKPFactor
+import DPKPFinalDegree
+import DPKPFlag
+import DPKPFlagStep
+import DPKPFromSurface
+import DPKPHighBertini
+import DPKPHighCut
+import DPKPHilbertFunction
+import DPKPIncrement
+import DPKPIndependent
+import DPKPIndependentRatio
+import DPKPInduction
+import DPKPJet
+import DPKPJetBasis
+import DPKPLeading
+import DPKPMember
+import DPKPNumbers
+import DPKPParts
+import DPKPPencil
+import DPKPPositiveDifference
+import DPKPPositiveIncrement
+import DPKPProduct
+import DPKPProductCommute
+import DPKPProductTimes
+import DPKPQuotient
+import DPKPRank
+import DPKPRestriction
+import DPKPScale
+import DPKPScaleSlots
+import DPKPSecond
+import DPKPSurface
+import DPKPSurfaceDegree
+import DPKPSurfaceEuler
+import DPKPTestJet
+import DPKPThroughCut
+import DPKPThroughSystem
+import DPKPTotal
+import DPKPTwoPoints
+import DPKPUnsplit
 import DPKahler
 import DPKahlerCutoff
 import DPKahlerExtend
@@ -1726,6 +1795,8 @@ import VolumePoint
 #print axioms KT3.CI.corollary_1_3_of_curve
 #print axioms KT3.CI.selected_curve
 #print axioms KT3.CI.corollary_1_3_general
+#print axioms KT3.CI.corollary_1_3_surface
+#print axioms KT3.CI.corollary_1_3_of_later_cuts
 #print axioms KT3.CI.rank_of_representatives
 #print axioms KT3.CI.corollary_1_3_projective
 #print axioms KT3.CI.corollary_1_3_selection
@@ -2084,6 +2155,150 @@ import VolumePoint
 #print axioms KT3.CI.DP.Hilbert.upper
 #print axioms KT3.CI.DP.Hilbert.ample
 #print axioms KT3.CI.DP.trivial_zero_iff
+#print axioms KT3.CI.DP.Hilbert.Sequence.mono_first
+#print axioms KT3.CI.DP.Hilbert.Sequence.balance
+#print axioms KT3.CI.DP.Down.Bertini.point_of_simple
+#print axioms KT3.CI.DP.Down.Bertini.exists_base
+#print axioms KT3.CI.DP.Down.Bertini.point_of_curve
+#print axioms KT3.CI.DP.Hilbert.regular_of_cancel
+#print axioms KT3.CI.DP.Hilbert.point_of_cancellation
+#print axioms KT3.CI.DP.Hilbert.effective_hZero
+#print axioms KT3.CI.DP.Hilbert.effective_trivial
+#print axioms KT3.CI.DP.Hilbert.effective_ratio
+#print axioms KT3.CI.DP.Hilbert.coprime_of_unsplit
+#print axioms KT3.CI.DP.Hilbert.times_of_sheaf
+#print axioms KT3.CI.DP.Hilbert.coprime_cancel
+#print axioms KT3.CI.DP.Hilbert.Cancel.mul
+#print axioms KT3.CI.DP.Hilbert.Cancel.mul_res
+#print axioms KT3.CI.DP.Hilbert.Cancel.frames
+#print axioms KT3.CI.DP.Hilbert.Cancel.iso_pure
+#print axioms KT3.CI.DP.Hilbert.Cancel.read_mul
+#print axioms KT3.CI.DP.Hilbert.Cancel.unique_solution
+#print axioms KT3.CI.DP.Hilbert.Cancel.global_solution
+#print axioms KT3.CI.DP.Hilbert.Cancel.equation_germ
+#print axioms KT3.CI.DP.Hilbert.Cancel.local_solution
+#print axioms KT3.CI.DP.Hilbert.curve_step
+#print axioms KT3.CI.DP.Down.Bertini.simple_on_cut
+#print axioms KT3.CI.DP.Down.Bertini.point_step
+#print axioms KT3.CI.DP.Down.Bertini.cut_kernel_generator
+#print axioms KT3.CI.DP.Down.Bertini.cut_restricts_zero
+#print axioms KT3.CI.DP.Down.Bertini.cut_kernel
+#print axioms KT3.CI.DP.Down.Bertini.rank_in_kernel
+#print axioms KT3.CI.DP.Down.Bertini.rank_from_trace
+#print axioms KT3.CI.DP.Down.Bertini.trace_map
+#print axioms KT3.CI.DP.Down.Bertini.trace_surjective
+#print axioms KT3.CI.DP.Down.Bertini.trace_value
+#print axioms KT3.CI.DP.Down.Bertini.trace_vanishes
+#print axioms KT3.CI.DP.Down.Bertini.base_on_cut
+#print axioms KT3.CI.DP.Down.Bertini.same_base
+#print axioms KT3.CI.DP.Hilbert.back_step
+#print axioms KT3.CI.DP.Hilbert.back_high
+#print axioms KT3.CI.DP.Hilbert.back_difference
+#print axioms KT3.CI.DP.Hilbert.times_injective
+#print axioms KT3.CI.DP.Hilbert.restrict_nonneg
+#print axioms KT3.CI.DP.Hilbert.choose_point
+#print axioms KT3.CI.DP.Hilbert.trace_degree_zero
+#print axioms KT3.CI.DP.Hilbert.trace_degree_pos
+#print axioms KT3.CI.DP.Hilbert.hZero_add
+#print axioms KT3.CI.DP.Hilbert.choose_restriction
+#print axioms KT3.CI.DP.Hilbert.effective_rep
+#print axioms KT3.CI.DP.Hilbert.effective_section
+#print axioms KT3.CI.DP.Hilbert.effective_point
+#print axioms KT3.CI.DP.Hilbert.kernel_empty
+#print axioms KT3.CI.DP.Hilbert.effective_negative
+#print axioms KT3.CI.DP.Hilbert.effective_trace
+#print axioms KT3.CI.DP.Down.Bertini.point_of_elliptic
+#print axioms KT3.CI.DP.Down.Bertini.point_ideal_of_mass
+#print axioms KT3.CI.DP.Down.Bertini.elliptic_span
+#print axioms KT3.CI.DP.Down.Bertini.elliptic_sections
+#print axioms KT3.CI.DP.Down.Bertini.mass_one_single
+#print axioms KT3.CI.DP.Down.Bertini.elliptic_zero_iff
+#print axioms KT3.CI.DP.Down.Bertini.elliptic_parameter
+#print axioms KT3.CI.DP.Down.Bertini.elliptic_rank
+#print axioms KT3.CI.DP.Hilbert.restriction_total
+#print axioms KT3.CI.DP.Hilbert.group_finite
+#print axioms KT3.CI.DP.Hilbert.group_excess
+#print axioms KT3.CI.DP.Hilbert.push_finite
+#print axioms KT3.CI.DP.Hilbert.factor_zero
+#print axioms KT3.CI.DP.Hilbert.fundamental_unsplit
+#print axioms KT3.CI.DP.Hilbert.quotient_difference
+#print axioms KT3.CI.DP.Hilbert.degree_one_quotient
+#print axioms KT3.CI.DP.Down.Bertini.point_of_fullRank
+#print axioms KT3.CI.DP.Down.Bertini.point_of_flag
+#print axioms KT3.CI.DP.Down.Bertini.member_surface
+#print axioms KT3.CI.DP.Down.Bertini.point_of_higher_member
+#print axioms KT3.CI.DP.Hilbert.interpolation_avoids_base
+#print axioms KT3.CI.DP.Hilbert.interpolating_regular
+#print axioms KT3.CI.DP.Hilbert.interpolating_cut
+#print axioms KT3.CI.DP.Hilbert.high_cut
+#print axioms KT3.CI.DP.Hilbert.back_congr
+#print axioms KT3.CI.DP.Hilbert.hilb_eq_chiPower
+#print axioms KT3.CI.DP.Hilbert.high_difference
+#print axioms KT3.CI.DP.Hilbert.increment_cut
+#print axioms KT3.CI.DP.Hilbert.increment_surface
+#print axioms KT3.CI.DP.Hilbert.distinct_divisors
+#print axioms KT3.CI.DP.Hilbert.Cancel.local_ratio
+#print axioms KT3.CI.DP.Hilbert.Cancel.ratio_unique
+#print axioms KT3.CI.DP.Hilbert.Cancel.global_ratio
+#print axioms KT3.CI.DP.Down.Bertini.point_of_member
+#print axioms KT3.CI.DP.Hilbert.jetMap
+#print axioms KT3.CI.DP.Hilbert.jetMap_apply
+#print axioms KT3.CI.DP.Hilbert.jetMap_onto
+#print axioms KT3.CI.DP.Down.Bertini.simple_of_injective
+#print axioms KT3.CI.DP.Hilbert.leading
+#print axioms KT3.CI.DP.Down.Bertini.regular_member
+#print axioms KT3.CI.DP.Down.Bertini.regular_cut
+#print axioms KT3.CI.DP.Down.Bertini.member_cut
+#print axioms KT3.CI.DP.Hilbert.dimension_of_numbers
+#print axioms KT3.CI.DP.Hilbert.system_of_numbers
+#print axioms KT3.CI.DP.Hilbert.part_zero
+#print axioms KT3.CI.DP.Hilbert.part_step
+#print axioms KT3.CI.DP.Hilbert.quotient_zero
+#print axioms KT3.CI.DP.Hilbert.quotient_succ
+#print axioms KT3.CI.DP.Hilbert.pencil_cancel
+#print axioms KT3.CI.DP.Hilbert.positive_difference
+#print axioms KT3.CI.DP.Hilbert.positive_increment
+#print axioms KT3.CI.DP.Hilbert.sectionAt_coord
+#print axioms KT3.CI.DP.Hilbert.times_local
+#print axioms KT3.CI.DP.Hilbert.times_comm
+#print axioms KT3.CI.DP.Hilbert.part_le_comap
+#print axioms KT3.CI.DP.Hilbert.productSection
+#print axioms KT3.CI.DP.Hilbert.productSection_value
+#print axioms KT3.CI.DP.Hilbert.times
+#print axioms KT3.CI.DP.Hilbert.times_value
+#print axioms KT3.CI.DP.Hilbert.quotient_step
+#print axioms KT3.CI.DP.Hilbert.pair_test
+#print axioms KT3.CI.DP.Hilbert.Sequence.at_middle
+#print axioms KT3.CI.DP.Hilbert.Sequence.at_start
+#print axioms KT3.CI.DP.Hilbert.Sequence.at_end
+#print axioms KT3.CI.DP.Hilbert.restrict_chi
+#print axioms KT3.CI.DP.Hilbert.power_difference
+#print axioms KT3.CI.DP.Hilbert.top_of_class
+#print axioms KT3.CI.DP.Hilbert.top_power
+#print axioms KT3.CI.DP.Hilbert.top_restrict
+#print axioms KT3.CI.DP.Hilbert.power_slot
+#print axioms KT3.CI.DP.Hilbert.power_product
+#print axioms KT3.CI.DP.Hilbert.pair_coprime
+#print axioms KT3.CI.DP.Hilbert.second_cancel
+#print axioms KT3.CI.DP.Hilbert.first_two
+#print axioms KT3.CI.DP.Hilbert.point_of_later
+#print axioms KT3.CI.DP.Hilbert.point_surface
+#print axioms KT3.CI.DP.Hilbert.surface_scale
+#print axioms KT3.CI.DP.Hilbert.surface_add
+#print axioms KT3.CI.DP.Hilbert.surface_total
+#print axioms KT3.CI.DP.Hilbert.surface_difference
+#print axioms KT3.CI.DP.Hilbert.jet_kills
+#print axioms KT3.CI.DP.Hilbert.base_simple
+#print axioms KT3.CI.DP.Hilbert.through_regular
+#print axioms KT3.CI.DP.Hilbert.through_cut
+#print axioms KT3.CI.DP.Hilbert.through_value
+#print axioms KT3.CI.DP.Hilbert.through_jet
+#print axioms KT3.CI.DP.Hilbert.through_system
+#print axioms KT3.CI.DP.Hilbert.Sequence.partial_sum
+#print axioms KT3.CI.DP.Hilbert.Sequence.total_eq
+#print axioms KT3.CI.DP.Hilbert.base_unique
+#print axioms KT3.CI.DP.Hilbert.positive_factor
+#print axioms KT3.CI.DP.Hilbert.unsplit
 #print axioms KT3.CI.DP.Blow.Kahler.outerModel
 #print axioms KT3.CI.DP.Blow.Kahler.patch_cover
 #print axioms KT3.CI.DP.Blow.Kahler.patched

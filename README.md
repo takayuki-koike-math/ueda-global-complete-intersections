@@ -23,7 +23,7 @@ import MainLinearization
 
 [**Corollary 1.3**](lean/Corollary13Curve.lean) starts with a degree-one del Pezzo polarization and the transverse intersection curve in the statement. At any point of this curve it constructs a smooth Hermitian metric with semipositive Chern curvature on the anticanonical bundle of the point blow-up. [Bertini for the given curve](lean/DPBertiniReselect.lean) supplies the intermediate flag, and [Kodaira vanishing and Serre duality](lean/DPConnectFlag.lean) give connectedness.
 
-[**Choosing the members in §2.2**](lean/Corollary13Projective.lean) is a separate result. It assumes the degree-one base-point property of [Kuznetsov and Prokhorov, Proposition 2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper) and produces a nonempty open dense family in the product of the complete linear systems, in the complex topology. The [mapping](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application) explains this input. [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
+[**Choosing the members in §2.2**](lean/Corollary13KP.lean). For a smooth degree-one del Pezzo surface, the polarization alone gives a nonempty open dense family in the complete pencil, in the complex topology. The [unique base point and smoothness there](lean/DPKPSurface.lean) are proved for this case of [Kuznetsov and Prokhorov, Proposition 2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper). In all dimensions the numerical assumptions give [the dimension of the section space](lean/DPKPNumbers.lean) and [existence of a base point](lean/DPKPBase.lean). For dimension at least three, choosing the curve from the polarization still requires [a condition on the third and subsequent sections](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application). [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
 
 ## From the manuscript to the code
 
@@ -155,7 +155,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,195 project modules** against the prebuilt libraries above. The combined audit verified **3,718 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,264 project modules** against the prebuilt libraries above. The combined audit verified **3,864 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 
