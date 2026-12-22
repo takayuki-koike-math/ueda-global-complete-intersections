@@ -164,11 +164,13 @@ import CoordinateNested
 import CoordinateWindow
 import Coordinates23
 import Corollary13
+import Corollary13Complete
 import Corollary13Curve
 import Corollary13General
 import Corollary13KP
 import Corollary13Projective
 import Corollary13Selection
+import Corollary13Threefold
 import CorrectionAmbient
 import CorrectionBase
 import CorrectionBounds
@@ -422,6 +424,59 @@ import DPStrictLift
 import DPStrictMembers
 import DPStrictOrder
 import DPStrictTransverse
+import DPTACC
+import DPTAccDelta
+import DPTAll
+import DPTAux
+import DPTAuxRegular
+import DPTChain
+import DPTChainStep
+import DPTColon
+import DPTDelta
+import DPTDeltaOps
+import DPTDimension
+import DPTDimensionSecond
+import DPTFinal
+import DPTFlagChain
+import DPTFlagVanish
+import DPTGenericPencil
+import DPTGenericSeries
+import DPTGrowth
+import DPTIdeal
+import DPTInduction
+import DPTJoint
+import DPTKernel
+import DPTKernelConvex
+import DPTKernelRank
+import DPTMiddle
+import DPTPrefix
+import DPTProduct
+import DPTProductCoordinates
+import DPTProductFrame
+import DPTProductIso
+import DPTProductKernel
+import DPTProductKernelAlong
+import DPTProductKernelBound
+import DPTProductMul
+import DPTProductRestrict
+import DPTProductRestrictMap
+import DPTQdim
+import DPTRealize
+import DPTRealizePair
+import DPTRealizePairImage
+import DPTRealizePairRegular
+import DPTSeries
+import DPTSize
+import DPTSizePositive
+import DPTStart
+import DPTSwap
+import DPTThreefold
+import DPTUnit
+import DPTView
+import DPTViewAdd
+import DPTViewDivision
+import DPTViewRegular
+import DPTViewStep
 import DPTopNumber
 import DPTransformLine
 import DPUpFlag
@@ -1792,6 +1847,8 @@ import VolumePoint
 #print axioms KT3.LocalChoice.Selection.equations
 #print axioms KT3.LocalChoice.coordinates_2_3
 #print axioms KT3.CI.corollary_1_3
+#print axioms KT3.CI.corollary_1_3_of_numbers
+#print axioms KT3.CI.corollary_1_3_complete
 #print axioms KT3.CI.corollary_1_3_of_curve
 #print axioms KT3.CI.selected_curve
 #print axioms KT3.CI.corollary_1_3_general
@@ -1802,6 +1859,7 @@ import VolumePoint
 #print axioms KT3.CI.corollary_1_3_selection
 #print axioms KT3.CI.corollary_1_3_exists
 #print axioms KT3.CI.selection_of_polynomial
+#print axioms KT3.CI.corollary_1_3_threefold
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_solution
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_near
 #print axioms KT3.SerreRestriction.StepTwo.ProductCover.corrected_transition
@@ -2510,6 +2568,153 @@ import VolumePoint
 #print axioms KT3.CI.DP.Strict.change_ne
 #print axioms KT3.CI.DP.Strict.change_equations
 #print axioms KT3.CI.DP.Strict.transverse
+#print axioms KT3.CI.DP.Hilbert.Third.acc_end
+#print axioms KT3.CI.DP.Hilbert.Third.acc_up
+#print axioms KT3.CI.DP.Hilbert.Third.acc_delta
+#print axioms KT3.CI.DP.Hilbert.all_cuts
+#print axioms KT3.CI.DP.Hilbert.later_cuts
+#print axioms KT3.CI.DP.Hilbert.point_of_numbers
+#print axioms KT3.CI.DP.Hilbert.aux_points
+#print axioms KT3.CI.DP.Hilbert.basefree_of_interpolates
+#print axioms KT3.CI.DP.Hilbert.aux_regular
+#print axioms KT3.CI.DP.Hilbert.aux_cut
+#print axioms KT3.CI.DP.Hilbert.Third.change_cut
+#print axioms KT3.CI.DP.Hilbert.Third.lose_one
+#print axioms KT3.CI.DP.Hilbert.Third.next_delta
+#print axioms KT3.CI.DP.Hilbert.Third.pass_delta
+#print axioms KT3.CI.DP.Hilbert.Third.chain_acc
+#print axioms KT3.CI.DP.Hilbert.Third.mem_colon
+#print axioms KT3.CI.DP.Hilbert.Third.IdealOn.colon
+#print axioms KT3.CI.DP.Hilbert.Third.le_colon
+#print axioms KT3.CI.DP.Hilbert.Third.colon_mono
+#print axioms KT3.CI.DP.Hilbert.Third.delta
+#print axioms KT3.CI.DP.Hilbert.Third.delta_commute
+#print axioms KT3.CI.DP.Hilbert.Third.step_change
+#print axioms KT3.CI.DP.Hilbert.Third.step_one
+#print axioms KT3.CI.DP.Hilbert.Third.delta_mono
+#print axioms KT3.CI.DP.Hilbert.Third.dshift
+#print axioms KT3.CI.DP.Hilbert.Third.dsub
+#print axioms KT3.CI.DP.Hilbert.Third.dunshift
+#print axioms KT3.CI.DP.Hilbert.two_bound
+#print axioms KT3.CI.DP.Hilbert.independent_third
+#print axioms KT3.CI.DP.Hilbert.second_all
+#print axioms KT3.CI.DP.Hilbert.Third.third_of_chain
+#print axioms KT3.CI.DP.Hilbert.Third.chain_view
+#print axioms KT3.CI.DP.Hilbert.Third.high_chain
+#print axioms KT3.CI.DP.Hilbert.middle_flag
+#print axioms KT3.CI.DP.Hilbert.middle_top
+#print axioms KT3.CI.DP.Hilbert.MiddleZero.shift
+#print axioms KT3.CI.DP.Hilbert.pencil_injective
+#print axioms KT3.CI.DP.Hilbert.Third.avoid_pair
+#print axioms KT3.CI.DP.Hilbert.growth_dichotomy
+#print axioms KT3.CI.DP.Hilbert.Third.empty_ideal
+#print axioms KT3.CI.DP.Hilbert.Third.IdealOn.cut
+#print axioms KT3.CI.DP.Hilbert.Third.cut_comm
+#print axioms KT3.CI.DP.Hilbert.Third.all_cuts_of_unit
+#print axioms KT3.CI.DP.Hilbert.Third.joint
+#print axioms KT3.CI.DP.Hilbert.Third.third_regular
+#print axioms KT3.CI.DP.Hilbert.Third.Kernel.convex
+#print axioms KT3.CI.DP.Hilbert.Third.Kernel.outside
+#print axioms KT3.CI.DP.Hilbert.Third.Kernel.lower
+#print axioms KT3.CI.DP.Hilbert.Third.IdealOn.finite
+#print axioms KT3.CI.DP.Hilbert.Third.Kernel.layer_rank
+#print axioms KT3.CI.DP.Hilbert.target_zero
+#print axioms KT3.CI.DP.Hilbert.middle_cut
+#print axioms KT3.CI.DP.Hilbert.middle_restrict
+#print axioms KT3.CI.DP.Hilbert.Third.prefix
+#print axioms KT3.CI.DP.Hilbert.Third.prefix_zero
+#print axioms KT3.CI.DP.Hilbert.Third.prefix_step
+#print axioms KT3.CI.DP.Hilbert.Third.prefix_regular
+#print axioms KT3.CI.DP.Hilbert.Third.prefix_nonzero
+#print axioms KT3.CI.DP.Hilbert.encode_zero_const
+#print axioms KT3.CI.DP.Hilbert.const_mem
+#print axioms KT3.CI.DP.Hilbert.encode_zero_range
+#print axioms KT3.CI.DP.Hilbert.coordSec_mem
+#print axioms KT3.CI.DP.Hilbert.Graded.pick
+#print axioms KT3.CI.DP.Hilbert.Graded.point
+#print axioms KT3.CI.DP.Hilbert.Graded.read
+#print axioms KT3.CI.DP.Hilbert.Graded.read_injective
+#print axioms KT3.CI.DP.Hilbert.Graded.secOf
+#print axioms KT3.CI.DP.Hilbert.Graded.secOf_smul
+#print axioms KT3.CI.DP.Hilbert.coordSec
+#print axioms KT3.CI.DP.Hilbert.coordSec_proportional
+#print axioms KT3.CI.DP.Hilbert.encode
+#print axioms KT3.CI.DP.Hilbert.encode_injective
+#print axioms KT3.CI.DP.Hilbert.Rk
+#print axioms KT3.CI.DP.Hilbert.Graded.baseSheaf
+#print axioms KT3.CI.DP.Hilbert.Graded.base
+#print axioms KT3.CI.DP.Hilbert.Graded.frame
+#print axioms KT3.CI.DP.Hilbert.Graded.cover
+#print axioms KT3.CI.DP.Hilbert.Graded.read_step
+#print axioms KT3.CI.DP.Hilbert.Graded.change_frame
+#print axioms KT3.CI.DP.Hilbert.Graded.pairSheaf
+#print axioms KT3.CI.DP.Hilbert.Graded.pairFrame
+#print axioms KT3.CI.DP.Hilbert.Graded.read_pair
+#print axioms KT3.CI.DP.Hilbert.Graded.change_pair
+#print axioms KT3.CI.DP.Hilbert.Graded.pairCoord
+#print axioms KT3.CI.DP.Hilbert.Graded.pairMap
+#print axioms KT3.CI.DP.Hilbert.Graded.powerIso
+#print axioms KT3.CI.DP.Hilbert.Graded.read_power
+#print axioms KT3.CI.DP.Hilbert.restrict_kernel
+#print axioms KT3.CI.DP.Hilbert.along
+#print axioms KT3.CI.DP.Hilbert.mem_along
+#print axioms KT3.CI.DP.Hilbert.encoded_domain
+#print axioms KT3.CI.DP.Hilbert.exists_off_cut
+#print axioms KT3.CI.DP.Hilbert.Graded.vanishing_implies_kernel
+#print axioms KT3.CI.DP.Hilbert.Graded.liftLinear
+#print axioms KT3.CI.DP.Hilbert.Graded.along_bound
+#print axioms KT3.CI.DP.Hilbert.Graded.multiply
+#print axioms KT3.CI.DP.Hilbert.Graded.encode_at
+#print axioms KT3.CI.DP.Hilbert.Graded.encode_multiply
+#print axioms KT3.CI.DP.Hilbert.gm
+#print axioms KT3.CI.DP.Hilbert.encode_gm
+#print axioms KT3.CI.DP.Hilbert.gm_sheaf
+#print axioms KT3.CI.DP.Hilbert.encode_times
+#print axioms KT3.CI.DP.Hilbert.Graded.surjective_restrict
+#print axioms KT3.CI.DP.Hilbert.Graded.lift_shift
+#print axioms KT3.CI.DP.Hilbert.restrict_shift
+#print axioms KT3.CI.DP.Hilbert.encode_zero_iff
+#print axioms KT3.CI.DP.Hilbert.encode_zeros
+#print axioms KT3.CI.DP.Hilbert.Graded.restrictMap
+#print axioms KT3.CI.DP.Hilbert.Graded.restrict_eq
+#print axioms KT3.CI.DP.Hilbert.Graded.restrict_zeros
+#print axioms KT3.CI.DP.Hilbert.Third.qdim_step
+#print axioms KT3.CI.DP.Hilbert.Third.qdim_cut
+#print axioms KT3.CI.DP.Hilbert.Third.qdim_strict
+#print axioms KT3.CI.DP.Hilbert.Third.system
+#print axioms KT3.CI.DP.Hilbert.Third.third_nonzero
+#print axioms KT3.CI.DP.Hilbert.Third.oneCut
+#print axioms KT3.CI.DP.Hilbert.Third.twoCut
+#print axioms KT3.CI.DP.Hilbert.Third.oneCut_image
+#print axioms KT3.CI.DP.Hilbert.Third.twoCut_image
+#print axioms KT3.CI.DP.Hilbert.Third.dim_two
+#print axioms KT3.CI.DP.Hilbert.Third.reg_one
+#print axioms KT3.CI.DP.Hilbert.Third.reg_two
+#print axioms KT3.CI.DP.Hilbert.Third.reg_three
+#print axioms KT3.CI.DP.Hilbert.Third.cut_add
+#print axioms KT3.CI.DP.Hilbert.Third.cut_lt
+#print axioms KT3.CI.DP.Hilbert.Third.le_cut
+#print axioms KT3.CI.DP.Hilbert.Third.cut_mul
+#print axioms KT3.CI.DP.Hilbert.Third.chain_delta
+#print axioms KT3.CI.DP.Hilbert.Third.size_delta
+#print axioms KT3.CI.DP.Hilbert.Third.size_bound
+#print axioms KT3.CI.DP.Hilbert.Third.size_nonzero
+#print axioms KT3.CI.DP.Hilbert.Third.size_positive
+#print axioms KT3.CI.DP.Hilbert.Third.start_degree
+#print axioms KT3.CI.DP.Hilbert.Third.start_chain
+#print axioms KT3.CI.DP.Hilbert.Third.swap_first
+#print axioms KT3.CI.DP.Hilbert.Third.swap_second
+#print axioms KT3.CI.DP.Hilbert.third_threefold
+#print axioms KT3.CI.DP.Hilbert.point_threefold
+#print axioms KT3.CI.DP.Hilbert.Third.unit_regular
+#print axioms KT3.CI.DP.Hilbert.Third.view_id
+#print axioms KT3.CI.DP.Hilbert.Third.van_id
+#print axioms KT3.CI.DP.Hilbert.Third.mem_van
+#print axioms KT3.CI.DP.Hilbert.Third.restrict_zero
+#print axioms KT3.CI.DP.Hilbert.Third.View.divide_add
+#print axioms KT3.CI.DP.Hilbert.Third.View.division
+#print axioms KT3.CI.DP.Hilbert.Third.View.lift_cut
+#print axioms KT3.CI.DP.Hilbert.Third.View.step
 #print axioms KT3.CI.DP.Down.integral_on_flag
 #print axioms KT3.CI.DP.Down.degree_one
 #print axioms KT3.CI.DP.Down.from_top_number

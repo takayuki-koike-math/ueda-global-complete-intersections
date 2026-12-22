@@ -16,13 +16,15 @@
 
 **補題5.2・命題5.3**　[lemma_5_2 と proposition_5_3](lean/DPFlagResults.lean) は、ねじれの位数 $\ell$ を Picard 群の元の位数で表す。$a=0$ では [Kodaira 消滅](lean/DPFlagKodaira.lean)、[一点を越える正則1形式の延長](lean/DPDescent.lean)、[Hodge 対称性](lean/DPHodge.lean) によって [ブローアップの前後で両群の消滅](lean/DPModification.lean) を示す。正の指数では [切断から短完全列を作り](lean/DPFlagStep.lean)、[二重帰納](lean/DPFlag.lean) で $a<\ell$ の消滅を証明する。切断の持ち上げ、大域生成、[局所冪根](lean/DPFlagRoots.lean) から近傍平坦性と無限型を得る。
 
-**系1.3**　[corollary_1_3_of_curve](lean/Corollary13Curve.lean) は元の偏極 $(V_0,F)$ と、原稿の系で与えられた横断的交叉曲線 $C$ を使う。$C$ 上の任意の点でブローアップした空間の反標準束に、各点で Chern 曲率が半正値になる滑らかな Hermitian 計量を構成する。次元は $n=r+2$、切断は $r+1$ 本。全切断の共通零集合上でのみ微分の全射性を仮定し、[可逆な一次変換](lean/DPBertiniReselect.lean) で曲線を保ったまま中間の交叉も横断的にする。各段の [非空性と連結性](lean/DPConnectFlag.lean) は Kodaira 消滅と Serre 双対から導く。
+**系1.3**　[corollary_1_3_complete](lean/Corollary13Complete.lean) は偏極の仮定から一般の元を選び、交叉曲線上の各点でブローアップの座標を選んで反標準束の半正値性を示す。[corollary_1_3_of_curve](lean/Corollary13Curve.lean) は元の偏極 $(V_0,F)$ と、原稿の系で与えられた横断的交叉曲線 $C$ を使う。$C$ 上の任意の点でブローアップした空間の反標準束に、各点で Chern 曲率が半正値になる滑らかな Hermitian 計量を構成する。次元は $n=r+2$、切断は $r+1$ 本。全切断の共通零集合上でのみ微分の全射性を仮定し、[可逆な一次変換](lean/DPBertiniReselect.lean) で曲線を保ったまま中間の交叉も横断的にする。各段の [非空性と連結性](lean/DPConnectFlag.lean) は Kodaira 消滅と Serre 双対から導く。
 
-**§2.2 の一般の元の選択**　[曲面の場合](lean/Corollary13KP.lean) は元の仮定だけで、完全線形系の空でない開稠密集合を選び、各曲線上の任意の点で系1.3を適用できる。開稠密性は複素位相で示した。[Kuznetsov–Prokhorov 命題2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper) のうち、滑らかな次数1の曲面について [基点の一意性と全基本因子のそこでの滑らかさ](lean/DPKPSurface.lean) を証明した。
+**§2.2 の一般の元の選択**　[corollary_1_3_of_numbers](lean/Corollary13Complete.lean) では、全次元 $n\ge2$ で $|F|^{n-1}$ の空でない開稠密集合を複素位相で選ぶ。[Kuznetsov–Prokhorov 命題2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper) のうち、滑らかな次数1の場合に使う [基点の一意性と各基本因子のそこでの滑らかさ](lean/DPTAll.lean) を偏極の仮定から導く。
 
 - 全次元で [切断空間の次元は $n$](lean/DPKPNumbers.lean) であり、[基点が存在する](lean/DPKPBase.lean)。原稿どおり曲線 $C$ が既に与えられた場合は、[point_of_curve](lean/DPKPBase.lean) が一意性と滑らかさも与える。
 - [有効因子への分解の排除](lean/DPKPFactor.lean) と [局所商の貼り合わせ](lean/DPKPCoprime.lean) から、第2切断までの乗法の単射性が従う。曲面ではこれで切断環の商が高次数で1次元と分かる。[二点での値](lean/DPKPTwoPoints.lean) と [一点での値と方向微分](lean/DPKPTestJet.lean) の補間により、二つの基点も共通の非零接方向も生じない。
-- 次元3以上で曲線を選ぶ前に残るのは、ある順序付き基底について、先行する切断の生成するイデアルで割ったあとの第3切断以降の乗法が十分高い次数で単射になること。[LaterCuts](lean/DPKPSurface.lean) に明示した。別の十分条件は、次元3以上の各段で基点集合上滑らかな基本因子を一つずつ取れること。[滑らかな切り下げ](lean/DPKPFromSurface.lean) の場合の帰納を証明した。
+- [三次元](lean/DPTThreefold.lean) では最初の二切断で割った商の次元は高次数で一段ごとに1ずつ増える。[補助切断を二つ使った評価](lean/DPTKernel.lean) から第3切断による乗法の核が零と分かる。
+- [全次元の単射性](lean/DPTAll.lean) は任意の順序付き基底について、次数0を含むすべての次数で成り立つ。[高い冪の滑らかな旗](lean/DPTFlagChain.lean) と [切断の割り切れ方](lean/DPTViewDivision.lean) から補助正則列を構成する。基本切断を一つ加えるたびに [残る正則列の長さ](lean/DPTChain.lean) と [差分の階数](lean/DPTChainStep.lean) を一つ下げる。
+- 商の中の非零斉次イデアルには、次元の [最高階差分が正の整数になる](lean/DPTSizePositive.lean) ことを示した。乗法の核と像についてこの和が1になり、[像が非零なので核は零](lean/DPTUnit.lean)。これで [LaterCuts](lean/DPKPSurface.lean) を仮定から外した。証明の流れは [原稿対応表](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application) に記した。
 
 切る順の逆に切断を並べ、[各段への制限の横断性](lean/DPLowerJacobianRank.lean) と [元の旗](lean/DPLowerSelected.lean) を構成し、[最高自己交叉数](lean/DPDegreeTop.lean) を [順に制限して曲線の次数](lean/DPSelectedNumber.lean) を求める。
 

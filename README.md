@@ -21,9 +21,9 @@ import MainLinearization
 
 [**Corollary 5.1**](lean/MainSemipositive.lean) follows from the same assumptions as the main theorem. The metric has positive semidefinite Chern curvature everywhere and vanishing curvature on a neighborhood of the common zero set.
 
-[**Corollary 1.3**](lean/Corollary13Curve.lean) starts with a degree-one del Pezzo polarization and the transverse intersection curve in the statement. At any point of this curve it constructs a smooth Hermitian metric with semipositive Chern curvature on the anticanonical bundle of the point blow-up. [Bertini for the given curve](lean/DPBertiniReselect.lean) supplies the intermediate flag, and [Kodaira vanishing and Serre duality](lean/DPConnectFlag.lean) give connectedness.
+[**Corollary 1.3**](lean/Corollary13Complete.lean) starts with the degree-one del Pezzo polarization in any dimension $n\ge 2$. It gives a nonempty open dense family of tuples in the product of $n-1$ copies of the complete linear system, in the complex topology. For every point $q$ of the resulting curve it constructs a smooth Hermitian metric with semipositive Chern curvature on the anticanonical bundle of the point blow-up. [The version for a given transverse curve](lean/Corollary13Curve.lean) applies directly to the curve in the statement.
 
-[**Choosing the members in §2.2**](lean/Corollary13KP.lean). For a smooth degree-one del Pezzo surface, the polarization alone gives a nonempty open dense family in the complete pencil, in the complex topology. The [unique base point and smoothness there](lean/DPKPSurface.lean) are proved for this case of [Kuznetsov and Prokhorov, Proposition 2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper). In all dimensions the numerical assumptions give [the dimension of the section space](lean/DPKPNumbers.lean) and [existence of a base point](lean/DPKPBase.lean). For dimension at least three, choosing the curve from the polarization still requires [a condition on the third and subsequent sections](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application). [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
+[**Choosing the members in §2.2**](MANUSCRIPT_MAPPING.md#geometric-inputs-to-the-del-pezzo-application). The proof derives [the unique base point and smoothness of every fundamental divisor there](lean/DPTAll.lean), the smooth degree-one case of [Kuznetsov and Prokhorov, Proposition 2.2(ii)](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=9385&wshow=paper). The [threefold calculation](lean/DPTThreefold.lean) uses linear growth after the first two equations. The [argument in arbitrary dimension](lean/DPTInduction.lean) proves injectivity of multiplication modulo all preceding equations. [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) supply vanishing and global generation in the torsion case.
 
 ## From the manuscript to the code
 
@@ -76,6 +76,12 @@ After compiling the modules, add their output directory to `LEAN_PATH` and inspe
 import Lemma24Ambient
 import MainLinearization
 import Section4InfiniteType
+import Corollary13Complete
+
+#check KT3.CI.DP.Hilbert.all_cuts
+#check KT3.CI.DP.Hilbert.point_of_numbers
+#check KT3.CI.corollary_1_3_complete
+#print axioms KT3.CI.corollary_1_3_complete
 
 #check KT3.CI.coordinates_2_3
 #check KT3.CI.Cover.ambient_transfer
@@ -155,7 +161,7 @@ To compile the sources, use Linux or WSL and Lean `4.37.0-rc1` as specified in [
 python3 verify.py
 ```
 
-The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,264 project modules** against the prebuilt libraries above. The combined audit verified **3,864 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The [verifier](verify.py) compiles in dependency order and checks every declaration listed in [Audit.lean](Audit.lean). The optional `LEAN` environment variable selects the executable. A clean build compiled all **1,319 project modules** against the prebuilt libraries above. The combined audit verified **4,014 axiom reports**. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Manuscript checksums
 
