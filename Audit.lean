@@ -136,6 +136,7 @@ import CLPTVanishing
 import CLPTWindow
 import CanonicalDual
 import CanonicalExt
+import CanonicalReduction
 import CanonicalUntwist
 import CartesianPatch
 import CentralFiber
@@ -1833,6 +1834,8 @@ import VolumePoint
 #print axioms KT3.CanonicalDual.integral_eq
 #print axioms KT3.DolbeaultExt.project_apply
 #print axioms KT3.DolbeaultExt.project_ext
+#print axioms KT3.CI.hypersurface_of_canonical
+#print axioms KT3.CI.proposition_3_1_of_corollary
 #print axioms KT3.ResidueStalks.canonicalIso
 #print axioms ANNS.NormalTube.AngularFrame.CartesianPatch.toBase
 #print axioms KT3.LaurentFamily.Transverse.Fiber.center

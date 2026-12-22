@@ -9,6 +9,7 @@ import CIFiniteType
 import Lemma24Ambient
 import SliceRadialFactor
 import Proposition31Complete
+import CanonicalReduction
 import SliceCompact
 import Lemma33
 import Proposition41Geometric
@@ -51,6 +52,7 @@ import DPFlagResults
 #check KT3.CI.Cover.common_factor
 
 -- Proposition 3.1
+#check KT3.CI.proposition_3_1_of_corollary
 #check KT3.CI.proposition_3_1_complete
 
 -- Lemma 3.2
@@ -78,6 +80,11 @@ import DPFlagResults
 
 -- Proposition 5.3
 #check KT3.CI.DP.proposition_5_3
+
+-- Check that Corollary 1.2 itself supplies the canonical premise.
+example : KT3.CI.CanonicalHypersurfaceAssertion := by
+  intro Z Y _ _ _ _ _ B A a q ha bs by' g hk flat h
+  exact KT3.CI.corollary_1_2 ha bs by' g hk flat h
 
 -- The three main results
 #print axioms KT3.CI.main_linearization_of_transverse

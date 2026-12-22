@@ -34,7 +34,7 @@ import CINormalFormula
 ## How the proof is organized
 
 1. [Formal corrections](lean/Lemma24Ambient.lean) in §2 give a unique family of coefficients when the restricted line is non-torsion. Each order of infinite type may use a different cover.
-2. [Proposition 3.1](lean/Proposition31Complete.lean) reduces the problem to hypersurfaces. In the non-torsion case, convergence on [compact slices](lean/SliceCompact.lean) gives a common convergence radius in all normal directions. The [torsion case](lean/K2Torsion.lean) uses a normalized inverse.
+2. [Proposition 3.1](lean/CanonicalReduction.lean) reduces the problem to Corollary 1.2, stated using the canonical divisor section. In the non-torsion case, convergence on [compact slices](lean/SliceCompact.lean) gives a common convergence radius in all normal directions. The [torsion case](lean/K2Torsion.lean) uses a normalized inverse.
 3. [Proposition 4.1](lean/Proposition41Geometric.lean) bounds the constant terms of local meromorphic sections by their principal parts. The constants are uniform in the nontrivial flat coefficient line and the pole order. [The convergence argument](lean/Section4InfiniteType.lean) uses this estimate when no positive power of the normal line extends. [The extending-power case](MANUSCRIPT_MAPPING.md#the-extending-power-case) is proved separately.
 4. [Section 5](lean/MainSemipositive.lean) constructs a semipositive metric. For the del Pezzo application, [Lemma 5.2 and Proposition 5.3](lean/DPFlagResults.lean) give the vanishing and global generation used in the torsion case.
 
@@ -57,9 +57,9 @@ lake env sh -c 'LEAN_PATH="$PWD/.build/lean:$LEAN_PATH" lean Inspect.lean'
 
 - **Check the source files.** `--check` verifies the hashes, imports and audit list offline. It does not run Lean.
 - **Build the dependencies.** The cache supplies mathlib. Lake compiles the dependencies listed in [PaperImports.lean](PaperImports.lean). This first build can take several hours. On a machine with limited memory, reduce `LEAN_NUM_THREADS` and use `-j 1`.
-- **Verify the paper.** [verify.py](verify.py) compiles all 1,366 project modules in dependency order, then runs the 4,158 axiom checks in [Audit.lean](Audit.lean). The last command prints types and sample axiom reports. For another clean run, choose a new output directory or omit `--output` to use a temporary directory.
+- **Verify the paper.** [verify.py](verify.py) compiles all 1,367 project modules in dependency order, then runs the 4,160 axiom checks in [Audit.lean](Audit.lean). The last command prints types and sample axiom reports. For another clean run, choose a new output directory or omit `--output` to use a temporary directory.
 
-A successful verification ends with `Verified 1366 modules and 4158 axiom reports.` The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The audit concerns the formal statements. Comparing those statements with the paper requires mathematical judgment.
+A successful verification ends with `Verified 1367 modules and 4160 axiom reports.` The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. The audit concerns the formal statements. Comparing those statements with the paper requires mathematical judgment.
 
 ## Funding
 

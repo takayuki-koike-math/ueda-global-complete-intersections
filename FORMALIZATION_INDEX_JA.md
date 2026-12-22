@@ -11,11 +11,11 @@
 | 定理1.1、系1.2 | [余次元を横断性から導く主定理](lean/CINormalFormula.lean) と [超曲面の標準切断を使う系](lean/Corollary12.lean) |
 | 系1.3 | [与えた横断的な交叉曲線](lean/Corollary13Curve.lean) と [一般の元の選択を含む定式化](lean/Corollary13Complete.lean)。後者の開稠密性は複素位相に関するものです。 |
 | §2 | [例2.1](lean/DPExample21.lean)・[補題2.2](lean/Lemma22.lean)・[定義2.3](lean/CIFiniteType.lean)・[補題2.4](lean/Lemma24Ambient.lean)・[補題2.5](lean/SliceRadialFactor.lean) |
-| §3 | [命題3.1](lean/Proposition31Complete.lean)・[補題3.2](lean/SliceCompact.lean)・[補題3.3](lean/Lemma33.lean) |
+| §3 | [命題3.1](lean/CanonicalReduction.lean)・[補題3.2](lean/SliceCompact.lean)・[補題3.3](lean/Lemma33.lean) |
 | §4 | [命題4.1](lean/Proposition41Geometric.lean)・[補題4.2](lean/Lemma42.lean)・[補題4.3](lean/CLPTIdeal.lean)・[補題4.4](lean/PanelNormalization.lean) |
 | §5 | [系5.1](lean/MainSemipositive.lean)・[補題5.2と命題5.3](lean/DPFlagResults.lean) |
 
-命題3.1の入力は、任意の横断的な定義切断を用いた[超曲面版](lean/LinearHypersurface.lean)です。[§4の証明](lean/CLPTExtension.lean)でこの入力を用意するため、主定理に超曲面版を仮定として残していません。系1.2ではこれを標準切断に適用します。
+[命題3.1](lean/CanonicalReduction.lean) は標準切断で述べた系1.2を仮定します。[途中の帰着](lean/Proposition31Complete.lean) では任意の横断的な定義切断を用いますが、同じイデアルの生成元に合わせて枠を選ぶと、二つの表示で各次数の解を共有できます。[Inspect.lean](Inspect.lean) で実際の系1.2の型がこの仮定に合うことを検査できます。主定理では [§4の証明](lean/CLPTExtension.lean) から超曲面版が従います。
 
 原稿の手順と異なる箇所もあります。§3の正則方向の存在には Baire のカテゴリーの議論を用います。命題4.1の反証法では、Montel の定理で部分列を取る箇所を、[正規化](lean/GeneralCounter.lean) と [小さいパラメータの評価](lean/DirectLimit.lean)、[位相を合わせた後の振動の評価](lean/OscillationLimit.lean) で処理し、[Stokes の矛盾](lean/CompactStokes.lean) につなげます。
 
