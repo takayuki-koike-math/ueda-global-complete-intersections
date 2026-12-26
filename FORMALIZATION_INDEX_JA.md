@@ -40,7 +40,9 @@ Lean による形式化は論文の主要な証明方針に沿っています。
 
 ## 検証手順
 
-Linux または WSL で Git、Python 3.10 以降、[Elan](https://github.com/leanprover/elan) を用意します。[Lean の版](lean-toolchain) は `4.37.0-rc1` です。ANNS、Oka、特異曲線リポジトリの SiegelMajorant と UedaTypeLinearization、mathlib のリビジョンは [Lake の設定](lake-manifest.json) で固定しています。
+Linux または WSL で Git、Python 3.10 以降、[Elan](https://github.com/leanprover/elan) を用意します。[Lean の版](lean-toolchain) は `4.37.0-rc1` です。[Lake の直接の依存先](lakefile.toml)は [ANNS v0.89.0](https://github.com/takayuki-koike-math/anns-lean/tree/113fc6c5c06e11cce6272a2432dfe3c3284423e9)（`113fc6c5c06e11cce6272a2432dfe3c3284423e9`）だけです。mathlib の版も [依存先の一覧](lake-manifest.json)で固定しています。
+
+Oka、[特異曲線の補足資料に由来する補助モジュール](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/UEDA_SOURCES.md)、[Siegel の優級数評価](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/ANNS/ChapterII/Siegel/GeneralMajorantConvergence.lean)は ANNS に収録されており、別途インストールする必要はありません。[9点爆発の用例](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/papers/nine/NinePoint.lean)は本論文の成果を利用する独立の応用です。ANNS 本体と本論文の証明はこの用例を読み込みません。
 
 ```sh
 git clone https://github.com/takayuki-koike-math/ueda-global-complete-intersections.git
@@ -53,7 +55,7 @@ LEAN_NUM_THREADS=1 lake env python3 verify.py -j 2 --output .build/lean
 lake env sh -c 'LEAN_PATH="$PWD/.build/lean:$LEAN_PATH" lean Inspect.lean'
 ```
 
-- `--check` はソースのハッシュ、インポートと検査対象の一覧をオフラインで検査します。この時点では Lean は実行しません。
+- `--check` は依存先の一覧にある ANNS の版、ソースのハッシュ、インポートと検査対象の一覧をオフラインで検査します。論文内の読み込み関係に循環がないことと、[定理1.1と系1.2](PROOF_GUIDE_JA.md)の証明モジュールが互いを間接的にも読み込まないことを確認します。この時点では Lean は実行しません。
 - mathlib のキャッシュを取得した後、`lake build PaperImports` が[外部依存先](PaperImports.lean)をビルドします。初回は数時間かかることがあります。メモリが限られる場合は最初の `LEAN_NUM_THREADS` を小さくして、検証には `-j 1` を指定できます。
 - [verify.py](verify.py) が本論文の1,367モジュールを依存順にコンパイルし、[Audit.lean](Audit.lean) の4,160件の公理検査を行います。結果は `.build/audit.log` に保存されます。再実行時は新しい出力先を指定します。`--output` を省略すると一時ディレクトリを使うため、次の型表示用にファイルは残りません。
 - 最後のコマンドで [Inspect.lean](Inspect.lean) の型と公理の例を表示します。例えば定理1.1については次の宣言を確認できます。
@@ -65,7 +67,9 @@ import CINormalFormula
 #print axioms KT3.CI.main_linearization_of_transverse
 ```
 
-WSL 上の Ubuntu で固定した依存先と mathlib のキャッシュを使い、新しい作業領域から検証し、`Verified 1367 modules and 4160 axiom reports.` を確認しました。特異曲線リポジトリの固定版のビルド時に、Lake がリンターの警告を表示します。本論文のモジュールの検査では警告もエラーとして扱います。
+ANNS v0.89.0 への移行時には、検証済みの依存先を使って論文の全1,367モジュールを再コンパイルしました。公理検査4,160件はすべて下記の標準3公理の範囲内で、公開宣言の型は移行前と一致しました。定理1.1と系1.2について証明の依存先をたどり、両方が第4節の `KT3.CI.non_torsion_extension` を使い、互いの結論に依存しないことも確認しました。[9点のブローアップの用例](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/docs/papers/nine/NinePoint.lean)は、論文側の検証後に別途コンパイルしました。
+
+検証に成功すると `Verified 1367 modules and 4160 axiom reports.` と表示されます。本論文のモジュールの検査では警告もエラーとして扱います。以前の版から移行する場合は、古いビルド済みファイルの混入を防ぐため、上記の手順で新しいディレクトリに取得してください。
 
 公理検査で許容するのは `propext`、`Classical.choice`、`Quot.sound` です。定理の仮定は型に現れます。論文と Lean の命題が対応しているかどうかは、仮定と結論を読み比べて数学的に判断する必要があります。
 

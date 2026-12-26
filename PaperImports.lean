@@ -71,6 +71,7 @@ import ANNS.ChapterII.RingedFrame
 import ANNS.ChapterII.RingedGlue
 import ANNS.ChapterII.RingedPic
 import ANNS.ChapterII.RingedRankLinear
+import ANNS.ChapterII.Siegel.GeneralMajorantConvergence
 import ANNS.ChapterII.SplittingSheaf
 import ANNS.ChapterII.StalkBasisFree
 import ANNS.ChapterII.StalkHomDual
@@ -384,7 +385,6 @@ import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Topology.UniformSpace.UniformConvergence
 import Oka.Family
 import Oka.Removable
-import SiegelMajorant.GeneralMajorantConvergence
 import UedaTypeLinearization.CoverConstruction.RegularSliceTaylor
 import UedaTypeLinearization.LocalExtension.CompactWidths
 import UedaTypeLinearization.Main.LocalRoots

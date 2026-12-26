@@ -2,7 +2,9 @@
 
 [日本語の案内](FORMALIZATION_INDEX_JA.md) · [英語の対応表](MANUSCRIPT_MAPPING.md) · [arXiv:2612.34962v1](https://arxiv.org/abs/2612.34962v1)
 
-[命題3.1](lean/CanonicalReduction.lean) は標準切断で述べた系1.2を仮定します。[途中の帰着](lean/Proposition31Complete.lean) では任意の横断的な定義切断を用いますが、同じイデアルの生成元に合わせて枠を選ぶと、二つの表示で各次数の解を共有できます。[Inspect.lean](Inspect.lean) で実際の系1.2の型がこの仮定に合うことを検査できます。主定理では [§4の証明](lean/CLPTExtension.lean) から超曲面版が従います。
+[命題3.1](lean/CanonicalReduction.lean) は標準切断で述べた系1.2を仮定します。[途中の帰着](lean/Proposition31Complete.lean) では任意の横断的な定義切断を用いますが、同じイデアルの生成元に合わせて枠を選ぶと、二つの表示で各次数の解を共有できます。[Inspect.lean](Inspect.lean) で実際の系1.2の型がこの仮定に合うことを検査できます。この型の照合は証明が済んだ後に行います。
+
+[定理1.1](lean/CINormalFormula.lean) と [系1.2](lean/Corollary12.lean) の証明はともに [§4 の `non_torsion_extension`](lean/CLPTExtension.lean#L68-L76) を使います。定理1.1では [`main_linearization_inside`](lean/MainLinearization.lean#L40-L47) から [`linearization_of_nontorsion_extension`](lean/NonTorsionExtension.lean#L61-L75) を通じて命題3.1の仮定を満たします。系1.2では同じ延長結果から得た `hypersurface_assertion` を標準切断に適用します。一方の最終定理を他方の証明に読み込む箇所はありません。
 
 原稿の手順と異なる箇所もあります。§3の正則方向の存在には Baire のカテゴリーの議論を用います。命題4.1の反証法では、Montel の定理で部分列を取る箇所を、[正規化](lean/GeneralCounter.lean) と [小さいパラメータの評価](lean/DirectLimit.lean)、[位相を合わせた後の振動の評価](lean/OscillationLimit.lean) で処理し、[Stokes の矛盾](lean/CompactStokes.lean) につなげます。
 
@@ -50,7 +52,7 @@ $1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/UedaInverseCla
 | 原稿の段階 | Lean での構成 |
 | --- | --- |
 | §2.3 の枠と座標 | [平坦枠に合わせた局所枠](lean/CILine.lean) を選び、[積座標](lean/CIProduct.lean) の最後の $r$ 成分を同じ枠での切断の表示に取ります。[共通の比](lean/CICommonRatio.lean) は成分で割らず、ベクトルの等式として示します。 |
-| 被覆の選択 | [三重に入れ子にした有限被覆](lean/CIProductSelection.lean) と共通半径を選び、[開集合の像と閉包の包含](lean/CIProductDomains.lean) を示します。有限部分被覆と共通半径の同時選択には、特異曲線リポジトリの [CompactWidths](https://github.com/takayuki-koike-math/ueda-type-linearization-for-singular-curves/blob/93f9337745c16a3e8a3b735a3163d0e5160443fc/LeanProjects/UedaTypeLinearization/UedaTypeLinearization/LocalExtension/CompactWidths.lean) を使います。 |
+| 被覆の選択 | [三重に入れ子にした有限被覆](lean/CIProductSelection.lean) と共通半径を選び、[開集合の像と閉包の包含](lean/CIProductDomains.lean) を示します。有限部分被覆と共通半径の同時選択には、ANNS に収録された [CompactWidths](https://github.com/takayuki-koike-math/anns-lean/blob/113fc6c5c06e11cce6272a2432dfe3c3284423e9/UedaTypeLinearization/LocalExtension/CompactWidths.lean) を使います。 |
 | 無限型 | [HasType と InfiniteType](lean/CIFrames.lean) では次数ごとに被覆・枠・定義関数を選べます。全微分は [許容座標に依存せず](lean/CINormalized.lean)、遷移差の次数は [定義イデアルの茎の冪](lean/CIOverlapVanishing.lean) で判定します。 |
 | 被覆間の移送 | [異なる平坦枠の比の局所定数性](lean/CILineRigidity.lean) を使い、[有限次数の係数を貼り合わせます](lean/JetTransportGlue.lean)。[ambient_transfer](lean/CIAmbientTransfer.lean) では新旧パッチの重なりすべてでジェットが一致します。[infinite_iff](lean/CITransport.lean) により、無限型を任意の適合積被覆で検査できます。 |
 | 一意性と延長 | [制限直線束の非捩れ性](lean/CIFormal.lean) から一意性を導きます。[Equations](lean/CIEquations.lean) は原稿にある片側の打ち切り方程式です。[Solutions](lean/CISelectedJets.lean) は実際に選んだ積領域内で開近傍と逆関数を与えます。全次数の係数は共通の大きい被覆へ延長されます。 |
@@ -82,7 +84,7 @@ $1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/UedaInverseCla
 
 1. [各スライスで超曲面版を適用](lean/LinearHypersurface.lean) し、[一次微分を指定した定義関数](lean/LinearFrameExact.lean) を作ります。基点を固定して逆変換を展開すると、[一変数の収束条件](lean/LinearScalarFlat.lean) が得られます。係数は一意性から元の多変数係数を制限したものに一致します。
 2. [収束した級数と共通因子](lean/LinearSeries.lean) から [局所逆](lean/LinearInverse.lean) を構成します。基点も動かして両側の逆写像の等式を示し、[すべての打ち切りの逆変換と比較](lean/LinearInverseJets.lean) します。遷移式の差がイデアルの全冪に入るので、[局所環での分離性](lean/LinearSeparation.lean) から芽が一致します。
-3. [特異曲線版の有限被覆の縮小定理を適用](lean/LinearRealize.lean) して、すべての重なりで同時に式を成立させます。$w_j=\lambda_j u_j$ の単元で [枠を取り直す](lean/LinearGluing.lean) と、大域切断の成分が $u_j$ となります。$Y$ 上では $\lambda_j=1$、外では少なくとも一成分が零でないことから遷移係数の絶対値は 1 です。
+3. [ANNS に収録された有限被覆の縮小定理を適用](lean/LinearRealize.lean) して、すべての重なりで同時に式を成立させます。$w_j=\lambda_j u_j$ の単元で [枠を取り直す](lean/LinearGluing.lean) と、大域切断の成分が $u_j$ となります。$Y$ 上では $\lambda_j=1$、外では少なくとも一成分が零でないことから遷移係数の絶対値は 1 です。
 
 ### §2 の有限位数の場合と命題3.1の結論
 
@@ -90,7 +92,7 @@ $1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/UedaInverseCla
 
 1. [有限次の解を低次から揃え](lean/K2Align.lean)、次数 $n\ge 2$ で $(L|_Y)^{1-n}$ が自明なときは、固定した一つの局所枠の一点で逆変換の $n$ 次係数を零にします。[平行な補正](lean/K2Pivot.lean) は [低次の係数を変えません](lean/K2AlignShift.lean)。この操作を繰り返して [一つの形式解](lean/K2Formal.lean) を作り、[各斉次項が法変数のスカラー倍](lean/K2Radial.lean) になることを示します。
 2. [ANNS の Čech 評価](lean/K2EstimateOrbit.lean) では、自明な冪で一点正規化を使います。他の冪の類は有限個なので、零からの距離に共通の正の下界があります。[内側の被覆との重なり](lean/K2Estimate.lean) での誤差から、固定した束について次数によらない評価が得られます。
-3. [法方向の直線上の式](lean/K2Ray.lean) で、基点の移動による $n$ 次係数の変化は $n+1$ 次以上です。[特異曲線版の Cauchy 評価](lean/K2Taylor.lean) を使い、[低次の係数だけで誤差を評価](lean/K2Compose.lean) します。[優級数](lean/K2Majorant.lean) で [各方向の指数評価](lean/K2Growth.lean) を得てから、[多変数の共通評価](lean/K2Directions.lean) に戻します。
+3. [法方向の直線上の式](lean/K2Ray.lean) で、基点の移動による $n$ 次係数の変化は $n+1$ 次以上です。[ANNS に収録された Cauchy 評価](lean/K2Taylor.lean) を使い、[低次の係数だけで誤差を評価](lean/K2Compose.lean) します。[優級数](lean/K2Majorant.lean) で [各方向の指数評価](lean/K2Growth.lean) を得てから、[多変数の共通評価](lean/K2Directions.lean) に戻します。
 4. [torsion_realization](lean/K2Torsion.lean) は収束した逆級数と実際の局所逆、その貼り合わせを与えます。第1成分を取り出せば §2 の局所方程式が得られ、[元の束への移行](lean/LinearFirstDivisor.lean) に使えます。直接の結論 `linearization_finite_order` は余次元1と位数1も含みます。
 
 ### §4 からの接続
@@ -104,7 +106,7 @@ $1/(\mu w_j^\mu)$ の差が定める類は [この類の負](lean/UedaInverseCla
 1. [補題4.3](lean/CLPTIdeal.lean) の消滅から [Green 分解](lean/CLPTGreen.lean) によって、[十分小さい摂動での完全性](lean/CLPTSolvable.lean) を得ます。
 2. [双対枠](lean/CLPTBundle.lean) と [実ポテンシャルの指数関数](lean/CLPTAtlas.lean) を使います。[大域形式の同値](lean/CLPTInverse.lean) が [微分と両立](lean/CLPTComparison.lean) することを示し、Serre 双対から小さい平坦な捩り $F$ について $H^1(X,F\otimes\mathcal I_Y)=0$ を得ます。
 3. [与えられた延長線束の双対の正のテンソル冪](lean/CLPTSmallExtension.lean) を使い、この消滅が成立し、$F|_Y\cong N_{Y/X}^{-m}$ となる $m>0$ と $F$ を選びます。[無限型から取った有限次の系](lean/CLPTVanishing.lean) で [分子の差の消滅次数](lean/CLPTOverlap.lean) を確認します。
-4. [切断の持ち上げ](lean/CLPTLiftDivisor.lean) により $F\otimes[mY]$ の $Y$ 上で消えない大域切断を得ます。特異曲線版の [局所冪根](lean/CLPTRoot.lean) を適用して $[Y]$ のユニタリ平坦な枠を構成します。
+4. [切断の持ち上げ](lean/CLPTLiftDivisor.lean) により $F\otimes[mY]$ の $Y$ 上で消えない大域切断を得ます。ANNS に収録された [局所冪根](lean/CLPTRoot.lean) を適用して $[Y]$ のユニタリ平坦な枠を構成します。
 
 この証明が扱うのは主定理で使う帰結です。命題4.1には原稿どおり非延長の仮定があります。
 

@@ -1,4 +1,4 @@
-import SiegelMajorant.GeneralMajorantConvergence
+import ANNS.ChapterII.Siegel.GeneralMajorantConvergence
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Interval.Finset.Nat

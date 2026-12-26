@@ -1,6 +1,7 @@
 """Clean Lean build and axiom audit for the paper."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
@@ -13,6 +14,16 @@ from contextlib import nullcontext
 import heapq
 
 root = Path(__file__).resolve().parent
+# The paper has one direct package dependency. In particular, the old
+# stand-alone packages would provide a second copy of shared declarations.
+anns_rev = "113fc6c5c06e11cce6272a2432dfe3c3284423e9"
+anns_url = "https://github.com/takayuki-koike-math/anns-lean.git"
+packages = json.loads((root / "lake-manifest.json").read_text(encoding="utf-8"))["packages"]
+direct = [p for p in packages if not p["inherited"]]
+if (len(direct) != 1 or direct[0]["name"] != "anns" or direct[0].get("url") != anns_url
+        or direct[0].get("rev") != anns_rev or direct[0].get("inputRev") != anns_rev
+        or any(p["name"] in {"SiegelMajorant", "UedaTypeLinearization"} for p in packages)):
+    sys.exit("Expected the single ANNS v0.89.0 dependency in lake-manifest.json")
 src = root / "lean"
 sources = {p.stem: p for p in sorted(src.glob("*.lean"), key=lambda p: p.stem)}
 graph, checks, hashes = {}, [], []
@@ -20,7 +31,12 @@ external = set()
 for name, path in sources.items():
     text = path.read_text(encoding="utf-8")
     deps = re.findall(r"^(?:public )?import ([\w.]+)\s*$", text, re.M)
-    external.update(d for d in deps if d.split(".")[0] in {"ANNS", "Oka", "UedaTypeLinearization", "SiegelMajorant", "Mathlib"})
+    for dep in deps:
+        if dep in sources:
+            continue
+        if dep.split(".")[0] not in {"ANNS", "Oka", "UedaTypeLinearization", "Mathlib"}:
+            sys.exit(f"Unexpected import in {name}: {dep}")
+        external.add(dep)
     graph[name] = [d for d in deps if d in sources]
     audit = re.findall(r"^#print axioms (\S+)\s*$", text, re.M)
     if not audit:
@@ -30,6 +46,23 @@ for name, path in sources.items():
 if not checks or len(checks) != len(set(checks)):
     sys.exit("Empty or duplicate audit entries")
 order = list(TopologicalSorter(graph).static_order())
+
+# Distinguish the logical reduction in Proposition 3.1 from an import of
+# the final corollary. Both proof modules use the argument in Section 4.
+def prerequisites(name):
+    pending = [name]
+    seen = set()
+    while pending:
+        module = pending.pop()
+        if module not in seen:
+            seen.add(module)
+            pending.extend(graph[module])
+    return seen
+
+for result, other in [("CINormalFormula", "Corollary12"), ("Corollary12", "CINormalFormula")]:
+    if other in prerequisites(result):
+        sys.exit(f"{result} now imports {other} directly or indirectly")
+
 lines = [f"import {n}" for n in sources] + [f"#print axioms {n}" for n in checks]
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
